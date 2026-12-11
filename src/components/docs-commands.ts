@@ -442,18 +442,18 @@ export function buildCommandGroups(
         {
           name: "vrchat",
           arg: T(
-            "on|off|chatbox on|off|status",
-            "on|off|chatbox on|off|status",
-            "on|off|chatbox on|off|status",
-            "on|off|chatbox on|off|status",
-            "on|off|chatbox on|off|status",
+            "on|off|chatbox on|off|sleep on|off|diary|status",
+            "on|off|chatbox on|off|sleep on|off|diary|status",
+            "on|off|chatbox on|off|sleep on|off|diary|status",
+            "on|off|chatbox on|off|sleep on|off|diary|status",
+            "on|off|chatbox on|off|sleep on|off|diary|status",
           ),
           help: T(
-            "VRChat アバター連携(OSC 9000/9001・VRAM=0 ガード)",
-            "VRChat avatar link (OSC 9000/9001 with zero-VRAM guard)",
-            "VRChat 虚拟形象联动(OSC 9000/9001・显存零占用保护)",
-            "VRChat 虛擬形象聯動(OSC 9000/9001・顯存零佔用保護)",
-            "VRChat 아바타 연동(OSC 9000/9001·VRAM 0 가드)",
+            "VRChat アバター連携(OSC・おやすみ・日記・VRAM=0 ガード)",
+            "VRChat avatar link (OSC, sleep mode, outing diary, zero-VRAM guard)",
+            "VRChat 虚拟形象联动(OSC・睡眠模式・外出日记・显存零占用保护)",
+            "VRChat 虛擬形象聯動(OSC・睡眠模式・外出日記・顯存零佔用保護)",
+            "VRChat 아바타 연동(OSC·취침 모드·외출 일기·VRAM 0 가드)",
           ),
         },
         {
