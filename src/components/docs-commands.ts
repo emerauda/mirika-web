@@ -32,18 +32,18 @@ export function buildCommandGroups(
         {
           name: "brain",
           arg: T(
-            "embedded|external|local|model|chatgpt|claude|gemini|grok|antigravity|codex [APIキー]",
-            "embedded|external|local|model|chatgpt|claude|gemini|grok|antigravity|codex [API key]",
-            "embedded|external|local|model|chatgpt|claude|gemini|grok|antigravity|codex [API 密钥]",
-            "embedded|external|local|model|chatgpt|claude|gemini|grok|antigravity|codex [API 金鑰]",
-            "embedded|external|local|model|chatgpt|claude|gemini|grok|antigravity|codex [API 키]",
+            "embedded|external|local|model|chatgpt|claude|gemini|grok|openrouter|custom|antigravity|codex [APIキー]",
+            "embedded|external|local|model|chatgpt|claude|gemini|grok|openrouter|custom|antigravity|codex [API key]",
+            "embedded|external|local|model|chatgpt|claude|gemini|grok|openrouter|custom|antigravity|codex [API 密钥]",
+            "embedded|external|local|model|chatgpt|claude|gemini|grok|openrouter|custom|antigravity|codex [API 金鑰]",
+            "embedded|external|local|model|chatgpt|claude|gemini|grok|openrouter|custom|antigravity|codex [API 키]",
           ),
           help: T(
-            "頭脳の切替(ローカル/クラウド。claude/antigravity/codex は各 CLI のサブスクで使える)",
-            "Switch brains (local/cloud; claude/antigravity/codex work through each CLI's subscription)",
-            "切换头脑(本地/云端。claude/antigravity/codex 可通过各自 CLI 的订阅使用)",
-            "切換頭腦(本地/雲端。claude/antigravity/codex 可透過各自 CLI 的訂閱使用)",
-            "두뇌 전환(로컬/클라우드. claude/antigravity/codex 는 각 CLI 구독으로 사용 가능)",
+            "頭脳の切替(ローカル/クラウド・OpenRouter/カスタムLLM。詳細設定や右メニューからも登録・切替でき、claude/antigravity/codex は各 CLI のサブスクで使える)",
+            "Switch brains (local/cloud, OpenRouter, custom LLM; also configurable from Settings or the right-click menu; claude/antigravity/codex work through each CLI's subscription)",
+            "切换头脑(本地/云端・OpenRouter・自定义 LLM。也可在详细设置或右键菜单直接配置/切换；claude/antigravity/codex 可通过各自 CLI 的订阅使用)",
+            "切換頭腦(本地/雲端・OpenRouter・自訂 LLM。也可在詳細設定或右鍵選單直接設定/切換；claude/antigravity/codex 可透過各自 CLI 的訂閱使用)",
+            "두뇌 전환(로컬/클라우드·OpenRouter·커스텀 LLM. 상세 설정이나 우클릭 메뉴에서도 등록/전환 가능하며 claude/antigravity/codex는 각 CLI 구독으로 사용)",
           ),
         },
         {

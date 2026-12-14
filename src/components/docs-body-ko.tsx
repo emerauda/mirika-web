@@ -71,7 +71,8 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <H3>클라우드(임의·옵트인)</H3>
             <P>
-              <C>/brain chatgpt &lt;API 키&gt;</C>처럼 명령어 하나로. Claude·Gemini·Grok도 같은 형식입니다.
+              <C>/brain chatgpt &lt;API 키&gt;</C>처럼 명령어 하나로. Claude·Gemini·Grok·OpenRouter도 같은 형식이며,
+              <B>상세 설정 → 두뇌</B> GUI에서 키를 등록하거나 커스텀 OpenAI 호환 LLM(<C>/brain custom</C>)을 추가하고 우클릭 호버 메뉴에서 모델을 바로 고를 수 있습니다.
               <B>구독 CLI는 3계통</B> — <C>/brain claude</C>(Claude Code)·<C>/brain antigravity</C>(agy)·
               <C>/brain codex</C>는 CLI를 설치해 로그인해 두면 API 키 없이 그대로 두뇌가 됩니다
               (<B>WSL 안에 있는 CLI도 자동으로 찾습니다</B>).

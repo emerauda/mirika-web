@@ -71,7 +71,8 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
             </P>
             <H3>雲端(可選・自行啟用)</H3>
             <P>
-              像 <C>/brain chatgpt &lt;API金鑰&gt;</C> 這樣一條指令即可。Claude・Gemini・Grok 也是同樣的形式。
+              像 <C>/brain chatgpt &lt;API金鑰&gt;</C> 這樣一條指令即可。Claude・Gemini・Grok・OpenRouter 也是同樣的形式，
+              同時也可在<B>詳細設定 → 頭腦</B> GUI 中直接填寫金鑰或自訂 OpenAI 相容 LLM(<C>/brain custom</C>)，並從右鍵選單懸停列表直選模型。
               <B>訂閱制 CLI 有 3 條線</B> — <C>/brain claude</C>(Claude Code)、<C>/brain antigravity</C>(agy)、
               <C>/brain codex</C>:裝好 CLI 並登入後,無需 API 金鑰即可直接作為頭腦使用
               (<B>就算 CLI 裝在 WSL 裡也會自動找到</B>)。

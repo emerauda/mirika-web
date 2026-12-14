@@ -82,7 +82,9 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <H3>クラウド(任意・オプトイン)</H3>
             <P>
-              <C>/brain chatgpt &lt;APIキー&gt;</C> のように1コマンドで。Claude・Gemini・Grok も同じ形です。
+              <C>/brain chatgpt &lt;APIキー&gt;</C> のように1コマンドで。Claude・Gemini・Grok・OpenRouter も同じ形で、
+              <B>詳細設定 →「頭脳」GUI</B> からのキー登録やカスタム OpenAI 互換 LLM(<C>/brain custom</C>)にも対応しています。
+              右クリック『頭脳』メニューからはホバー階層でモデルまで直接選べます。
               <B>サブスクリプションの CLI は3系統</B> —— <C>/brain claude</C>(Claude Code)・
               <C>/brain antigravity</C>(agy)・<C>/brain codex</C> は、CLI を入れてログインしていれば
               API キー不要でそのまま頭脳になります(<B>CLI が WSL の中にあっても自動で見つけます</B>)。

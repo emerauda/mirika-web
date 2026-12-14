@@ -71,7 +71,8 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             </P>
             <H3>云端(可选・自愿开启)</H3>
             <P>
-              像 <C>/brain chatgpt &lt;API密钥&gt;</C> 这样一条命令即可。Claude・Gemini・Grok 也是同样的形式。
+              像 <C>/brain chatgpt &lt;API密钥&gt;</C> 这样一条命令即可。Claude・Gemini・Grok・OpenRouter 也是同样的形式，
+              同时也可在<B>详细设置 → 头脑</B> GUI 中直接填写密钥或自定义 OpenAI 兼容 LLM(<C>/brain custom</C>)，并从右键菜单悬停列表直选模型。
               <B>订阅制 CLI 有 3 条线</B> — <C>/brain claude</C>(Claude Code)、<C>/brain antigravity</C>(agy)、
               <C>/brain codex</C>:装好 CLI 并登录后,无需 API 密钥即可直接作为头脑使用
               (<B>就算 CLI 装在 WSL 里也会自动找到</B>)。

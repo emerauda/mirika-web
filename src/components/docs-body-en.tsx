@@ -76,7 +76,8 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <H3>Cloud (optional, opt-in)</H3>
             <P>
-              A single command, like <C>/brain chatgpt &lt;API key&gt;</C>. Claude, Gemini, and Grok take the same form.
+              A single command, like <C>/brain chatgpt &lt;API key&gt;</C>. Claude, Gemini, Grok, and OpenRouter take the same form,
+              and you can also register Cloud API keys or a Custom OpenAI-compatible LLM (<C>/brain custom</C>) directly in <B>Settings → Brain</B> or pick models from the hover submenu.
               <B>Three subscription CLIs</B> work with no API key at all — <C>/brain claude</C> (Claude Code),
               <C>/brain antigravity</C> (agy) and <C>/brain codex</C>: install the CLI, log in, and it becomes the
               brain as-is (<B>CLIs living inside WSL are found automatically</B>).
