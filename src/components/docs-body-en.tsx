@@ -174,6 +174,31 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               <C>/summon</C> brings the partner to stand alongside, and it becomes banter between the two. Send her home with <C>/dismiss</C>.
               The partner's body is chosen separately with <C>/partner shell</C> (VRM / Live2D / MMD).
             </P>
+            <H3>Setting up the VRChat prefab (unreleased test build 0.1.0)</H3>
+            <P>
+              Mirika VRChat Shell starts with a standard Unity sphere.
+              <B>Komane and Chise are bundled exclusively with the desktop app.</B> Do not include them in VRChat packages or redistribute them as standalone models or assets.
+            </P>
+            <Steps
+              items={[
+                <>
+                  Once the package is released, use VRChat Creator Companion (VCC) to add Modular Avatar and Mirika VRChat Shell to an Avatars project.
+                  Use Unity 2022.3, Avatars SDK 3.7.0 or later, and Modular Avatar 1.10.0 or later.
+                </>,
+                <>
+                  In Unity, open <B>Packages → Mirika VRChat Shell (Modular Avatar) → Prefabs</B>.
+                  Drag one <C>Mirika_ShellRoot.prefab</C> directly under the root of an avatar with a Chest bone.
+                </>,
+                <>
+                  To change the appearance, disable <C>Mirika_PlaceholderOrb</C> inside <C>MirikaVisualSlot</C>.
+                  Add a model you have permission to use in VRChat under the same parent.
+                </>,
+                <>
+                  Enable OSC in VRChat and run <C>/vrchat on</C> in the desktop app.
+                  Use <B>Mirika → Show Mirika</B> on the avatar to toggle visibility.
+                </>,
+              ]}
+            />
           </section>
 
           {/* --- 人格と記憶 --- */}
@@ -223,13 +248,20 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <H3>Memories and all, to another machine (sync)</H3>
             <P>
-              <C>/sync export</C> turns memories, name, and personality into a single file encrypted with a passphrase,
-              and <C>/sync import</C> on another PC takes it in. Importing is a merge, so
-              conversations that exist on only one side are never lost. Switch to <C>/sync cloud &lt;passphrase&gt;</C> and
-              they reconcile automatically every 15 minutes (free if the place is your own cloud drive's sync folder;
-              our hosted shelf is Pro — an org device key works too; a shelf holds 256MB across up to 5 devices). <B>The passphrase is never stored anywhere</B> —
-              lose it and the file can no longer be opened.
+              Run <C>/sync export &lt;passphrase&gt;</C> to encrypt memories, name, and personality in one file.
+              On the other PC, run <C>/sync import &lt;passphrase&gt;</C> and select the file to merge both sets of memories.
+              Choose at least eight characters and keep the passphrase safe. Mirika cannot recover it.
             </P>
+            <P>
+              For automatic sync every 15 minutes, use the same destination and passphrase on both PCs.
+              Select your own shared folder for free under Memory sync in advanced settings.
+              To use Mirika’s hosted storage (256 MB total, up to five devices), run <C>/sync cloud &lt;passphrase&gt;</C>
+              with a personal Pro key or a valid device key from your organization. Check the result with <C>/status</C>.
+            </P>
+            <Note>
+              Automatic sync can save your passphrase locally. Version 0.6.9-beta.11 may store it in plain text if the OS keyring is unavailable.
+              In the unreleased build, a passphrase that cannot be encrypted lasts only until you quit the app.
+            </Note>
             <Shot src="/shots/settings-sync.webp" alt="Memory sync in the advanced settings: the passphrase, export and import, and where memories are kept" caption={<>"Memory sync" in the advanced settings. Export, import, and choosing where memories are kept can also be done from here</>} />
           </section>
 
@@ -539,9 +571,19 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               ]}
             />
             <P>
-              Verification is fully offline (an Ed25519 signature), so once unlocked it works without an internet connection.
-              For rolling it out across an organization there is Enterprise, with managed policy (policy.json) and an audit log.
+              The desktop app checks the signature on your personal Pro key offline. Discord and cloud sync require an internet connection.
             </P>
+            <H3>Registering a device with an organization key (Enterprise)</H3>
+            <P>
+              Ask your administrator for an organization key and run <C>/org join &lt;org key&gt; [user ID]</C> in the app.
+              Registration issues a device key for your seat and applies your organization’s policy. Use <C>/org leave</C> to return the seat.
+            </P>
+            <Note>
+              <B>In the unreleased build,</B> cloud sync for an organization stops once Mirika confirms that a seat has been revoked, returned, or expired.
+              On a registered device, entering a valid personal key with <C>/pro &lt;key&gt;</C> or running <C>/pro off</C> disconnects the device and starts returning the seat.
+              Local memories, files already in cloud storage, and folder sync settings stay in place.
+              Ask your administrator to check the seat. Once it is active again, confirm the organization and user ID, then re-enter your passphrase under Memory sync.
+            </Note>
           </section>
 
           {/* --- Discord --- */}
@@ -564,17 +606,38 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
                   Bought on Booth? <C>/order</C> with your order number and date hands you the license key on the spot
                 </>,
                 <>
-                  Show the key with <C>/verify</C> — it links you, grants the official role, and (for server admins) opens the server, all in one go
+                  Enter your key in the <C>/verify</C> form to link your account. Keep keys out of chat.
+                  When a server admin runs this command in the server, everyone there can use <C>/talk</C>.
                 </>,
               ]}
             />
             <P>
-              <C>/talk</C> is a conversation with Mirika. How-to questions are answered from the official docs
-              with source links. The button under her replies turns on <B>memory</B>{' '}
-              (yours only, wipeable anytime). <C>/todo</C> stays in{' '}
-              <B>two-way sync with the desktop app</B>, and deadlines ping your
-              DMs in three stages (24 h → 1 h → overdue).
+              Ask <C>/talk</C> how to use Mirika and get links to the official docs.
+              Use the button below a reply to turn on memory for your Discord conversations. You can clear your memories at any time.
             </P>
+            <Note>
+              Each key links to one Discord account and can activate up to three servers.
+              The bot stores a fingerprint of your key and discards the key itself. If you see a button to link your official role, follow the prompts. Use <C>/ticket</C> for help.
+            </Note>
+            <H3>Syncing TODOs between Discord and the desktop app</H3>
+            <P>
+              Run <C>/verify</C> yourself to use your personal <C>/todo</C> list. You can get DM reminders 24 hours before a deadline, one hour before, and when overdue.
+              For two-way sync, use the same personal Pro key in Discord and the desktop app, then run <C>/todo sync on</C> in the app.
+              Sync is off by default and sends only tasks. Your conversations and memories stay separate. Use <C>/todo sync off</C> to stop.
+            </P>
+            <H3>Relinking an organization or device key on Discord (unreleased bot update)</H3>
+            <P>
+              After the update, run <C>/verify</C> again for existing organization or device links.
+              An admin must also relink in each server activated with your organization's credentials.
+              If you register a device again with the same organization and user ID, relink from your original Discord account to keep your previous data.
+            </P>
+            <P>
+              The updated bot will pause organization features while it cannot confirm a contract or seat.
+              It will accept personal Pro keys and valid device keys for personal TODO sync. Shared organization keys cannot sync personal tasks.
+              The desktop app in 0.6.9-beta.11 requires a personal Pro key for TODO sync.
+              Existing personal Pro links usually carry over. If the bot cannot confirm an older server link, an admin should relink there.
+            </P>
+            <H3>Reading messages aloud on Discord</H3>
             <P>
               Reading aloud covers the voice channels you <C>/voice bind</C>, spoken through VOICEVOX
               (voices come straight from the engines you connect; up to 136 with Nemo added). Pick yours with <C>/voice speaker</C> — search or browse the full list.
@@ -590,11 +653,6 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               whether posts from people who are not in the voice channel are read too (<C>/voice absent</C>),
               and which voice Mirika herself uses (<C>/voice mirika</C>).
             </P>
-            <Note>
-              One key opens up to three servers. Personal data (TODO, memory, voice preference) is kept per
-              one-way key fingerprint, and the key itself is never stored on Discord.
-              If anything breaks, <C>/ticket</C> (screenshots welcome) is the way in.
-            </Note>
           </section>
 
           {/* --- コマンド一覧 --- */}
@@ -619,8 +677,12 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             <P>
               The distribution format <C>.mirika</C> is a plain zip (<C>mirika.json</C> + <C>shell/</C>) that
               bundles name, personality, first-person pronoun, partner, lore notes, and body into one.
-              Even without launching the app, the bundled script covers everything from scaffolding to validation:
+              Keep the desktop models Komane and Chise out of <C>shell/</C>.
             </P>
+            <Note>
+              The <C>mirika-sdk.zip</C> archives for v0.6.8 and v0.6.9-beta.11 omit <C>ghost-package.ts</C>,
+              so <C>mirika-package.mjs</C> cannot run from those archives alone. The steps below use the unreleased fix with that code built in.
+            </Note>
             <Steps
               items={[
                 <><C>node scripts/mirika-package.mjs init {'<folder>'}</C> — create the scaffold (mirika.json and shell/)</>,
@@ -648,8 +710,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               ]}
             />
             <Note>
-              The script also ships in <C>mirika-sdk.zip</C> attached to the release (together with
-              mirika-package.mjs for scaffolding and validation).
+              The release archive <C>mirika-sdk.zip</C> includes <C>mirika-test.mjs</C> for persona regression tests.
             </Note>
 
             <H3>Talking to her over SSTP (Ukagaka compatible)</H3>

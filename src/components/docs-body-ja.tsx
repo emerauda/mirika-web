@@ -180,6 +180,31 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               <C>/summon</C> で相方が並び、二人の掛け合いになります。帰すのは <C>/dismiss</C>。
               相方の身体は <C>/partner shell</C> で別に選べます(VRM / Live2D / MMD)。
             </P>
+            <H3>VRChat 用プレハブの配置（未公開の検証版 0.1.0）</H3>
+            <P>
+              Mirika VRChat Shell の初期表示は Unity 標準の球です。
+              <B>コマネとチセはデスクトップ版専用です。</B>VRChat 用パッケージへの同梱や、モデル単体・素材としての再配布はできません。
+            </P>
+            <Steps
+              items={[
+                <>
+                  公開後、VRChat Creator Companion（VCC）の Avatars プロジェクトに Modular Avatar と Mirika VRChat Shell を追加します。
+                  Unity 2022.3、Avatars SDK 3.7.0 以上、Modular Avatar 1.10.0 以上を使います。
+                </>,
+                <>
+                  Unity の <B>Packages → Mirika VRChat Shell (Modular Avatar) → Prefabs</B> から
+                  <C>Mirika_ShellRoot.prefab</C> を、胸（Chest）のあるアバターのルート直下に一つ置きます。
+                </>,
+                <>
+                  見た目を変えるには、<C>MirikaVisualSlot</C> の中の <C>Mirika_PlaceholderOrb</C> を無効にし、
+                  VRChat での使用が許可されたモデルを同じ親の下に置きます。
+                </>,
+                <>
+                  VRChat で OSC を有効にし、デスクトップ版で <C>/vrchat on</C> を実行します。
+                  アバターの表示切替は <B>Mirika → Show Mirika</B> です。
+                </>,
+              ]}
+            />
           </section>
 
           {/* --- 人格と記憶 --- */}
@@ -227,13 +252,20 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <H3>記憶ごと、別の端末へ(同期)</H3>
             <P>
-              <C>/sync export</C> で記憶も名前・性格も、合言葉で暗号化した1ファイルになり、
-              別の PC の <C>/sync import</C> で取り込めます。取り込みは突き合わせなので、
-              どちらかにしかない会話も消えません。<C>/sync cloud &lt;合言葉&gt;</C> にすると
-              15分ごとに自動で合います(置き場は自分のクラウドの同期フォルダなら無料、
-              こちらの預かり棚は Pro。組織の端末キーでも使え、棚は 256MB・端末5台まで)。<B>合言葉はどこにも保存されません</B> —
-              忘れると開けなくなります。
+              <C>/sync export &lt;合言葉&gt;</C> で記憶・名前・性格を暗号化して書き出し、
+              別の PC で <C>/sync import &lt;合言葉&gt;</C> を実行してファイルを選ぶと、両方の記憶が合流します。
+              合言葉は8文字以上で、忘れると再発行できません。
             </P>
+            <P>
+              15分ごとの自動同期には、両方の PC で同じ保存先と合言葉を使います。
+              自分の共有フォルダは詳細設定の「記憶の同期」で無料で指定できます。
+              <C>/sync cloud &lt;合言葉&gt;</C> は個人 Pro または有効な組織の端末キーで使える預かり棚（計256 MB、最大5台）を選びます。
+              結果は <C>/status</C> で確認できます。
+            </P>
+            <Note>
+              自動同期の合言葉は端末に保存されることがあります。0.6.9-beta.11 では OS の鍵輪が使えないと平文で残る場合があります。
+              未公開の開発版では、暗号化できない合言葉を保持するのはアプリを終了するまでです。
+            </Note>
             <Shot src="/shots/settings-sync.webp" alt="詳細設定の記憶の同期。合言葉、書き出しと取り込み、記憶の置き場" caption={<>詳細設定の「記憶の同期」。書き出し・取り込み・置き場の選択は、ここからも操作できます</>} />
           </section>
 
@@ -538,9 +570,19 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               ]}
             />
             <P>
-              検証は完全オフライン(Ed25519 署名)なので、アンロック後はネット接続なしで使えます。
-              組織で配る場合は管理ポリシー(policy.json)と監査ログのある Enterprise があります。
+              デスクトップ版は個人 Pro キーの署名をオフラインで確認します。Discord とクラウド同期にはネット接続が必要です。
             </P>
+            <H3>組織キーで端末を登録する（Enterprise）</H3>
+            <P>
+              管理者から組織キーを受け取り、アプリで <C>/org join &lt;組織キー&gt; [利用者ID]</C> を実行します。
+              登録した席に端末キーが発行され、管理方針が適用されます。席を返すときは <C>/org leave</C> を使います。
+            </P>
+            <Note>
+              <B>未公開の開発版</B>では、席の失効・返却・期限切れを確認すると組織のクラウド同期を停止します。
+              組織に登録した端末で <C>/pro &lt;個人 Pro キー&gt;</C> または <C>/pro off</C> を実行すると、端末の登録を解除して席の返却を開始します。
+              端末の記憶、預かり済みのファイル、フォルダ同期の設定は残ります。
+              管理者に席の状態を確認し、復旧後は組織名と利用者 ID を確かめて「記憶の同期」で合言葉を入れ直してください。
+            </Note>
           </section>
 
           {/* --- Discord --- */}
@@ -563,17 +605,38 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
                   Booth で購入済みなら <C>/order</C> に注文番号と注文日 — その場でライセンスキーを受け取れます
                 </>,
                 <>
-                  <C>/verify</C> でキーを見せる。本人の紐づけ・公式ロール・(サーバー管理者なら)サーバーの解放まで1回で済みます
+                  <C>/verify</C> の入力画面にキーを貼って本人のアカウントと連携します。キーはチャンネルに投稿しないでください。
+                  サーバー管理者が対象サーバーで実行すると、メンバー全員が <C>/talk</C> を使えます。
                 </>,
               ]}
             />
             <P>
-              <C>/talk</C> はミリカとの会話です。使い方の質問には公式ドキュメントを根拠に、出典リンク付きで答えます。
-              返事の下のボタンで<B>記憶</B>をオンにすると会話を覚えます
-              (あなたの分だけ・いつでも全部消せます)。<C>/todo</C> は
-              <B>デスクトップの TODO と双方向同期</B>で、
-              期限が近づくと DM にも3段階(24時間前 → 1時間前 → 超過)で知らせます。
+              <C>/talk</C> で使い方を聞くと、公式ドキュメントへのリンク付きで答えます。
+              返事の下のボタンで Discord での会話の記憶をオンにできます。自分の記憶はいつでも消せます。
             </P>
+            <Note>
+              1本のキーを連携できるのは1つの Discord アカウントです。サーバーは最大3件まで有効にできます。
+              Bot はキーの指紋を保存し、キー本体は保存しません。公式ロールの連携ボタンが表示されたら、案内に沿ってください。困ったときは <C>/ticket</C> で相談できます。
+            </Note>
+            <H3>Discord とデスクトップの TODO を同期する</H3>
+            <P>
+              個人の <C>/todo</C> には本人の <C>/verify</C> が必要です。期限の24時間前、1時間前、超過時に DM で知らせます。
+              デスクトップと双方向で同期するには、両方で同じ個人 Pro キーを使い、アプリで <C>/todo sync on</C> を実行します。
+              既定はオフです。同期するのはタスクだけで、会話や記憶は送りません。<C>/todo sync off</C> で停止できます。
+            </P>
+            <H3>組織・端末キーでの Discord 再連携（未公開の Bot 更新内容）</H3>
+            <P>
+              更新後、以前の組織・端末キーの連携は本人が <C>/verify</C> をやり直してください。
+              組織のキーで有効にしたサーバーでは管理者もそのサーバー内で再連携します。
+              端末を再登録した場合は、同じ組織・利用者 ID で元の Discord アカウントから再連携すると以前のデータを引き継げます。
+            </P>
+            <P>
+              更新後の Bot は組織の契約や席を確認できない間、組織向けの機能を保留します。
+              個人 TODO の同期には個人 Pro キーと有効な端末キーを受け付け、共有の組織キーは使えません。
+              デスクトップ版 0.6.9-beta.11 の TODO 同期には個人 Pro キーが必要です。
+              個人 Pro の連携は原則そのまま使えます。旧サーバー設定の連携を確認できない場合は、管理者が再連携してください。
+            </P>
+            <H3>Discord での読み上げ</H3>
             <P>
               読み上げは <C>/voice bind</C> したボイスチャンネルを VOICEVOX で読みます
               (声は繋いだエンジンから自動で拾います。複数エンジンを束ねれば Nemo 込み136声まで)。
@@ -589,11 +652,6 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               ボイスチャンネルに居ない人の投稿も読むか(<C>/voice absent</C>)、
               ミリカ自身の声(<C>/voice mirika</C>)を決められます。
             </P>
-            <Note>
-              サーバーの解放は1キー3サーバーまで。個人のデータ(TODO・記憶・声の好み)はキー由来の
-              一方向指紋の単位で分かれ、キーそのものは Discord 側に保存されません。
-              困ったら <C>/ticket</C>(スクショ添付可)からどうぞ。
-            </Note>
           </section>
 
           {/* --- コマンド一覧 --- */}
@@ -618,8 +676,12 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             <P>
               配布形式 <C>.mirika</C> は素の zip(<C>mirika.json</C> + <C>shell/</C>)で、
               名前・性格・一人称・相方・設定メモ・身体をひとつにまとめます。
-              アプリを起動しなくても、同梱スクリプトで雛形作成から検証までできます:
+              デスクトップ版に同梱のコマネとチセは <C>shell/</C> に入れないでください。
             </P>
+            <Note>
+              v0.6.8 と v0.6.9-beta.11 の <C>mirika-sdk.zip</C> には <C>ghost-package.ts</C> が欠けており、
+              ZIP の中身だけでは <C>mirika-package.mjs</C> が動きません。次の手順は必要な処理を組み込んだ未公開の修正版向けです。
+            </Note>
             <Steps
               items={[
                 <><C>node scripts/mirika-package.mjs init {'<フォルダ>'}</C> — 雛形(mirika.json と shell/)を作る</>,
@@ -647,8 +709,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               ]}
             />
             <Note>
-              スクリプトはリリース添付の <C>mirika-sdk.zip</C> にも入っています(雛形作成・検証の
-              mirika-package.mjs と一緒に)。
+              人格回帰テスト用の <C>mirika-test.mjs</C> は、リリース添付の <C>mirika-sdk.zip</C> に入っています。
             </Note>
 
             <H3>SSTP で話しかける(伺か互換)</H3>

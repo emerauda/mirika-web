@@ -168,6 +168,31 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               用 <C>/summon</C> 让搭档并肩站好,变成两人你一言我一语的互动。送她回去用 <C>/dismiss</C>。
               搭档的身体可用 <C>/partner shell</C> 另行选择(VRM / Live2D / MMD)。
             </P>
+            <H3>安装 VRChat 预制体（未发布的测试版 0.1.0）</H3>
+            <P>
+              Mirika VRChat Shell 默认显示 Unity 自带的球体。
+              <B>Komane 和 Chise 仅随桌面版提供。</B>请勿将它们打包进 VRChat 软件包，也不得将其作为独立模型或素材再分发。
+            </P>
+            <Steps
+              items={[
+                <>
+                  软件包发布后，在 VRChat Creator Companion（VCC）的 Avatars 项目中添加 Modular Avatar 和 Mirika VRChat Shell。
+                  请使用 Unity 2022.3、Avatars SDK 3.7.0 或更高版本，以及 Modular Avatar 1.10.0 或更高版本。
+                </>,
+                <>
+                  在 Unity 中打开 <B>Packages → Mirika VRChat Shell (Modular Avatar) → Prefabs</B>。
+                  选择带有 Chest 骨骼的虚拟形象，将一个 <C>Mirika_ShellRoot.prefab</C> 直接拖到根节点下。
+                </>,
+                <>
+                  如需更换外观，在 <C>MirikaVisualSlot</C> 中禁用 <C>Mirika_PlaceholderOrb</C>，
+                  再将获准在 VRChat 中使用的模型放在同一个父节点下。
+                </>,
+                <>
+                  在 VRChat 中启用 OSC，在桌面版执行 <C>/vrchat on</C>。
+                  通过虚拟形象菜单中的 <B>Mirika → Show Mirika</B> 切换显示和隐藏。
+                </>,
+              ]}
+            />
           </section>
 
           {/* --- 人格と記憶 --- */}
@@ -214,13 +239,20 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             </P>
             <H3>连同记忆,搬去另一台设备(同步)</H3>
             <P>
-              用 <C>/sync export</C>,记忆连同名字・性格会变成一个以口令加密的文件,
-              在另一台 PC 上用 <C>/sync import</C> 导入。导入是相互比对合并,
-              只存在于其中一边的对话也不会消失。设为 <C>/sync cloud &lt;口令&gt;</C> 后,
-              每 15 分钟自动对齐一次(存放处若用你自己云盘的同步文件夹则免费,
-              寄放在我们这边的保管架则属于 Pro)。<B>口令不会保存在任何地方</B> —
-              忘记就再也打不开了。
+              用 <C>/sync export &lt;口令&gt;</C> 将记忆、名字和性格加密导出为一个文件。
+              在另一台电脑上执行 <C>/sync import &lt;口令&gt;</C> 并选择文件，即可合并两边的记忆。
+              口令至少需要 8 个字符，遗忘后无法找回。
             </P>
+            <P>
+              如需每 15 分钟自动同步一次，请在两台电脑上使用相同的存储位置和口令。
+              在详细设置的「记忆同步」中可以免费选择自己的共享文件夹。
+              使用个人 Pro 密钥或组织的有效设备密钥时，可用 <C>/sync cloud &lt;口令&gt;</C> 选择 Mirika 的云存储（总计 256 MB，最多 5 台设备）。
+              用 <C>/status</C> 查看同步结果。
+            </P>
+            <Note>
+              自动同步可能会在本机保存口令。系统密钥环不可用时，0.6.9-beta.11 可能会以明文保存口令。
+              在尚未发布的开发版中，无法加密的口令仅在本次运行期间有效。
+            </Note>
             <Shot src="/shots/settings-sync.webp" alt="详细设置中的记忆同步。口令、导出与导入、记忆的存放处" caption={<>详细设置的「记忆同步」。导出・导入・存放处的选择,也都能在这里操作</>} />
           </section>
 
@@ -509,9 +541,19 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               ]}
             />
             <P>
-              验证完全离线(Ed25519 签名),解锁后无需联网即可使用。
-              面向组织分发,则有带管理策略(policy.json)与审计日志的 Enterprise。
+              桌面版可离线验证个人 Pro 密钥的签名。使用 Discord 和云同步需要联网。
             </P>
+            <H3>用组织密钥注册设备（Enterprise）</H3>
+            <P>
+              向管理员领取组织密钥，在应用中执行 <C>/org join &lt;组织密钥&gt; [用户 ID]</C>。
+              注册后，系统会为该席位签发设备密钥并应用组织策略。用 <C>/org leave</C> 归还席位。
+            </P>
+            <Note>
+              <B>尚未发布的开发版</B>在确认席位被撤销、归还或到期后，会停止组织的云同步。
+              在已注册的设备上执行 <C>/pro &lt;有效的个人 Pro 密钥&gt;</C> 或 <C>/pro off</C> 会解除设备注册并开始归还席位。
+              本机记忆、已保存在云端的文件和文件夹同步设置都会保留。
+              请联系管理员确认席位状态。席位恢复后，核对组织名称和用户 ID，然后在「记忆同步」中重新输入口令。
+            </Note>
           </section>
 
           {/* --- Discord --- */}
@@ -534,17 +576,38 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
                   在 Booth 购买过?在 <C>/order</C> 输入订单号和下单日期 — 当场领取许可证密钥
                 </>,
                 <>
-                  用 <C>/verify</C> 出示密钥。本人绑定、官方身份组、(服务器管理员的话)服务器开通,一次完成
+                  在 <C>/verify</C> 弹出的表单中输入密钥，绑定本人账号。请勿在频道中发布密钥。
+                  服务器管理员在目标服务器中执行该命令后，所有成员均可使用 <C>/talk</C>。
                 </>,
               ]}
             />
             <P>
-              <C>/talk</C> 是与 Mirika 的对话。关于用法的提问,她会以官方文档为依据、附来源链接作答。
-              用回复下方的按钮打开<B>记忆</B>后,她会记住对话
-              (只属于你,随时可全部删除)。<C>/todo</C> 与
-              <B>桌面版 TODO 双向同步</B>,临近期限时也会在私信里
-              分三档提醒(24 小时前 → 1 小时前 → 已超期)。
+              用 <C>/talk</C> 询问使用方法，回复中会附上官方文档链接。
+              点击回复下方的按钮可开启 Discord 对话记忆。你可以随时清除自己的记忆。
             </P>
+            <Note>
+              每把密钥只能绑定一个 Discord 账号，最多可开通 3 个服务器。
+              Bot 保存密钥指纹，不保存密钥本身。如果看到官方身份组关联按钮，请按照提示操作。需要帮助时可使用 <C>/ticket</C>。
+            </Note>
+            <H3>在 Discord 和桌面版之间同步 TODO</H3>
+            <P>
+              使用个人 <C>/todo</C> 前，请本人执行 <C>/verify</C>。截止前 24 小时、1 小时以及逾期后，Bot 会通过私信提醒你。
+              如需双向同步，请在两边使用相同的个人 Pro 密钥，然后在桌面版执行 <C>/todo sync on</C>。
+              此功能默认关闭，仅同步任务，不会发送对话和记忆。执行 <C>/todo sync off</C> 即可停止。
+            </P>
+            <H3>在 Discord 上重新绑定组织或设备密钥（尚未发布的 Bot 更新）</H3>
+            <P>
+              更新后，之前已绑定组织或设备密钥的用户需再次执行 <C>/verify</C>。
+              使用组织授权开通的服务器，还需管理员在相应服务器内重新绑定。
+              如以相同的组织和用户 ID 重新注册设备，请用原来的 Discord 账号重新绑定，以沿用之前的数据。
+            </P>
+            <P>
+              更新后的 Bot 在无法确认组织合同或席位状态时，会暂停组织功能。
+              个人 TODO 同步可使用个人 Pro 密钥或有效设备密钥，共用的组织密钥无法直接同步个人任务。
+              桌面版 0.6.9-beta.11 的 TODO 同步需要个人 Pro 密钥。
+              已有的个人 Pro 绑定通常会保留。如果 Bot 无法确认旧版服务器的绑定，请管理员在该服务器内重新绑定。
+            </P>
+            <H3>在 Discord 上朗读消息</H3>
             <P>
               朗读会用 VOICEVOX 读出(声音直接来自你接入的引擎;叠加 Nemo 可达 136 种) <C>/voice bind</C> 绑定的语音频道。
               自己的声音用 <C>/voice speaker</C> 挑选(可搜索,也可从完整列表里浏览)。
@@ -559,10 +622,6 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               是否连不在语音频道里的人的发言也读(<C>/voice absent</C>),
               以及 Mirika 自己的声音(<C>/voice mirika</C>)。
             </P>
-            <Note>
-              一把密钥最多开通三个服务器。个人数据(TODO・记忆・声音偏好)按密钥派生的单向指纹分开保存,
-              密钥本身不会存放在 Discord。遇到问题请走 <C>/ticket</C>(可附截图)。
-            </Note>
           </section>
 
           {/* --- コマンド一覧 --- */}
@@ -587,8 +646,12 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             <P>
               分发格式 <C>.mirika</C> 是普通的 zip(<C>mirika.json</C> + <C>shell/</C>),
               把名字・性格・自称・搭档・设定备忘・身体打包为一。
-              即使不启动应用,也能用随附脚本完成从生成模板到校验的全过程:
+              请勿将桌面版附带的 Komane 和 Chise 放入 <C>shell/</C>。
             </P>
+            <Note>
+              v0.6.8 和 v0.6.9-beta.11 的 <C>mirika-sdk.zip</C> 缺少 <C>ghost-package.ts</C>，
+              仅靠压缩包内的文件无法运行 <C>mirika-package.mjs</C>。以下步骤适用于尚未发布的修正版，所需代码已内置。
+            </Note>
             <Steps
               items={[
                 <><C>node scripts/mirika-package.mjs init {'<文件夹>'}</C> — 生成模板(mirika.json 和 shell/)</>,
@@ -616,8 +679,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               ]}
             />
             <Note>
-              脚本也收录在发布页所附的 <C>mirika-sdk.zip</C> 里(与负责生成模板・校验的
-              mirika-package.mjs 在一起)。
+              发布页所附的 <C>mirika-sdk.zip</C> 中包含用于人格回归测试的 <C>mirika-test.mjs</C>。
             </Note>
 
             <H3>用 SSTP 搭话(伺か兼容)</H3>

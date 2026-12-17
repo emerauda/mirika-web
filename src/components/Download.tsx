@@ -1,27 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Download as DownloadIcon, Monitor, Command, HardDrive, Puzzle, Crown, FlaskConical, Clapperboard, Wrench } from 'lucide-react';
+import { Download as DownloadIcon, Monitor, Command, HardDrive, Puzzle, Crown, FlaskConical, Clapperboard, Wrench, FileText } from 'lucide-react';
 import { Kicker } from './ui';
 import { Reveal, MagneticLink } from './primitives';
-import { useT } from '../i18n';
-
-// 公開ダウンロードミラー(本体ソースは非公開、成果物だけをここへ)。リリース一覧を1回読み、
-// 正式版(最新の非プレリリース)と先行版(最新のプレリリース=ベータ)に振り分ける
-// 先行版を探すための一覧。**正式版はここから探さない** —— 先行版を10本ほど続けて出すと
-// 正式版が一覧の外へ押し出され、サイトが「準備中」に戻ってしまう(実際に起きた)
-const LIST = 'https://api.github.com/repos/emerauda/mirika-releases/releases?per_page=30';
-/** 正式版は専用の入口から取る。下書きと先行版を除いた最新を返してくれる */
-const LATEST = 'https://api.github.com/repos/emerauda/mirika-releases/releases/latest';
-const RELEASES = 'https://github.com/emerauda/mirika-releases/releases';
-
-type Asset = { name: string; browser_download_url: string };
-type Release = { tag_name: string; prerelease: boolean; draft: boolean; assets: Asset[] };
+import { t5, useT } from '../i18n';
+import { assetIn, RELEASES, type Release } from '../releases';
+import { cachedDownloads, refreshDownloads } from '../downloads';
 
 const PLATFORMS = [
   // Windows は2種類(通常版 / CUDA 同梱版)。主ボタンは通常版に固定し、CUDA 版は別導線で示す
-  { key: 'win', label: 'Windows', Icon: Monitor, note: 'installer', match: (n: string) => n.endsWith('.exe') && !n.includes('-cuda'), comingSoon: false },
+  { key: 'win', label: 'Windows', Icon: Monitor, note: 'installer', comingSoon: false },
   // macOS は署名/公証が済むまで配布を保留(未署名 dmg は Gatekeeper が「壊れています」と表示するため)
-  { key: 'mac', label: 'macOS', Icon: Command, note: 'signing', match: (n: string) => n.endsWith('.dmg'), comingSoon: true },
-  { key: 'linux', label: 'Linux', Icon: HardDrive, note: 'appimage', match: (n: string) => n.endsWith('.AppImage'), comingSoon: false },
+  { key: 'mac', label: 'macOS', Icon: Command, note: 'signing', comingSoon: true },
+  { key: 'linux', label: 'Linux', Icon: HardDrive, note: 'appimage', comingSoon: false },
 ] as const;
 
 function detectOS(): 'win' | 'mac' | 'linux' {
@@ -32,21 +22,30 @@ function detectOS(): 'win' | 'mac' | 'linux' {
   return 'win';
 }
 
-const assetIn = (rel: Release | null, match: (n: string) => boolean) =>
-  rel?.assets.find((a) => match(a.name));
-
-/** NVIDIA 向けの CUDA 同梱版インストーラ(Windows のみ・無いリリースもある) */
-const cudaIn = (rel: Release | null) => rel?.assets.find((a) => a.name.endsWith('-cuda.exe'));
-
-// "v0.6.2-beta.0" の基底(0.6.2)が "v0.6.1" より新しいか。同じ版の rc は正式化で用済み
-function newerBase(preTag: string, stableTag: string): boolean {
-  const nums = (tag: string) => tag.replace(/^v/, '').split('-')[0].split('.').map(Number);
-  const a = nums(preTag);
-  const b = nums(stableTag);
-  for (let i = 0; i < 3; i++) {
-    if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0);
-  }
-  return false;
+function Extras({ release, preview = false }: { release: Release | null; preview?: boolean }) {
+  const T = t5(useT());
+  const files = [
+    { key: 'extension', Icon: Puzzle, label: T('Chrome 拡張', 'Chrome extension', 'Chrome 扩展', 'Chrome 擴充', 'Chrome 확장') },
+    { key: 'overlays', Icon: Clapperboard, label: T('OBS オーバーレイ', 'OBS overlays', 'OBS 叠加层', 'OBS 疊加層', 'OBS 오버레이') },
+    { key: 'sdk', Icon: Wrench, label: T('ゴースト SDK', 'Ghost SDK', '幽灵 SDK', '幽靈 SDK', '고스트 SDK') },
+    { key: 'docs', Icon: FileText, label: T('日本語資料 (PDF)', 'PDFs in Japanese', '日文资料 (PDF)', '日文資料 (PDF)', '일본어 자료 (PDF)') },
+  ] as const;
+  return files.map(({ key, Icon, label }) => {
+    const file = assetIn(release, key);
+    if (!file) return null;
+    return (
+      <MagneticLink
+        key={key}
+        href={file.browser_download_url}
+        ariaLabel={label + ' ' + release?.tag_name + ' (ZIP)'}
+        className={preview
+          ? 'inline-flex items-center gap-1.5 rounded-lg border border-cream/15 px-3.5 py-2 font-mono text-xs text-mist hover:text-cream'
+          : 'btn-hard inline-flex items-center gap-2 bg-paper text-ink px-5 py-3 font-bold text-sm'}
+      >
+        <Icon className="w-4 h-4" /> {label}
+      </MagneticLink>
+    );
+  });
 }
 
 export function Download() {
@@ -58,80 +57,28 @@ export function Download() {
       return t('.dmg(署名対応中)', '.dmg (signing in progress)', { 'zh-CN': '.dmg(签名筹备中)', 'zh-TW': '.dmg(簽名籌備中)', ko: '.dmg(서명 준비 중)' });
     return '.AppImage';
   };
-  const [stable, setStable] = useState<Release | null>(null);
-  const [beta, setBeta] = useState<Release | null>(null);
+  const T = t5(t);
+  const [data, setData] = useState(cachedDownloads);
   const [failed, setFailed] = useState(false);
   const os = detectOS();
   const detected = PLATFORMS.find((p) => p.key === os);
 
+  const needsRefresh = !data || data.stale;
   useEffect(() => {
-    // 取得はサイト自身のプロキシ(/api/releases、エッジ5分キャッシュ)経由が第一。
-    // GitHub API 直叩きは未認証だと IP あたり 60回/時で、正式版が「準備中」に見える
-    // 事故が実際に起きた。プロキシが使えない環境(ローカル開発など)だけ直叩きに落ちる。
-    // 控えは localStorage(タブをまたいで生きる)に1時間 —— 全経路が死んだときも
-    // 古い控えがあればそれを出す(無いときだけ諦める)
-    const CACHE_KEY = 'mirika.releases.v2';
-    const CACHE_MS = 5 * 60_000;
-    const apply = (latest: Release | null, list: Release[]) => {
-      const st = latest && !latest.draft ? latest : null;
-      const live = Array.isArray(list) ? list.filter((r) => !r.draft) : [];
-      const pre = live.find((r) => r.prerelease) ?? null;
-      setStable(st);
-      setBeta(pre && (!st || newerBase(pre.tag_name, st.tag_name)) ? pre : null);
-    };
-    const readCache = (): { at: number; latest: Release | null; list: Release[] } | null => {
-      try {
-        const raw = localStorage.getItem(CACHE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch {
-        return null;
-      }
-    };
-    const cached = readCache();
-    // 控えがあれば即描画(古くても白紙よりよい)。ただし**必ず裏で取り直して差し替える**
-    // —— 「新しい正式版を出したのに1時間前の表示のまま」が実際に起きた。
-    // ネットへ行かないのは、控えがごく新しい(5分以内)ときだけ
-    if (cached) apply(cached.latest, cached.list);
-    if (cached && Date.now() - cached.at < CACHE_MS) {
-      return;
-    }
-    type Payload = { latest: Release | null; list: Release[] };
-    // 自前プロキシ。開発サーバーでは SPA フォールバックが HTML を返すので、
-    // JSON でなければ reject → 直叩きへ(r.json() が投げる)
-    const viaProxy = (): Promise<Payload> =>
-      fetch('/api/releases').then((r) => (r.ok ? (r.json() as Promise<Payload>) : Promise.reject(r.status)));
-    const headers = { Accept: 'application/vnd.github+json' };
-    const ask = (url: string) =>
-      fetch(url, { headers }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
-    const direct = (): Promise<Payload> =>
-      Promise.all([ask(LATEST), ask(LIST).catch(() => [])]).then(
-        ([latest, list]: [Release, Release[]]) => ({ latest, list }),
-      );
-    viaProxy()
-      .catch(() => direct())
-      .then(({ latest, list }) => {
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), latest, list }));
-        } catch {
-          /* プライベートモード等は都度取得のまま */
-        }
-        apply(latest, Array.isArray(list) ? list : []);
-      })
-      .catch(() => {
-        if (cached) apply(cached.latest, cached.list);
-        else setFailed(true);
-      });
-  }, []);
+    if (!needsRefresh) return;
+    let active = true;
+    refreshDownloads().then(
+      (result) => { if (active) setData(result); },
+      () => { if (active) setFailed(true); },
+    );
+    return () => { active = false; };
+  }, [needsRefresh]);
 
+  const stable = data?.catalog.latest ?? null;
+  const beta = data?.catalog.preview ?? null;
   const version = stable?.tag_name ?? '';
-  const stableCuda = cudaIn(stable);
-  const betaCuda = cudaIn(beta);
-  // リリースには zip が3種ある(chrome-extension / obs-overlays / sdk)。名前で選ぶ
-  const zipAsset = (part: string) =>
-    stable?.assets.find((a) => a.name.toLowerCase().includes(part) && a.name.toLowerCase().endsWith('.zip'));
-  const extension = zipAsset('extension');
-  const overlays = zipAsset('overlays');
-  const sdk = zipAsset('sdk');
+  const stableCuda = assetIn(stable, 'cuda');
+  const betaCuda = assetIn(beta, 'cuda');
 
   return (
     <section id="download" className="border-t border-cream/10 bg-black/20 scroll-mt-20">
@@ -147,23 +94,34 @@ export function Download() {
         <Reveal>
           <p className="text-mist leading-loose mb-10 max-w-xl">
             {t('ローカルファーストのフリーウェア。', 'Local-first freeware.', { 'zh-CN': '本地优先的免费软件。', 'zh-TW': '本地優先的免費軟體。', ko: '로컬 우선 프리웨어.' })}
+            {' '}{T('お使いの OS を選んでください。', 'Choose your operating system.', '请选择操作系统。', '請選擇作業系統。', '운영체제를 선택하세요.')}
             {version ? (
-              <>
-                {' '}
-                {t('最新版は', 'Latest:', { 'zh-CN': '最新版本:', 'zh-TW': '最新版本:', ko: '최신 버전:' })}{' '}
-                <span className="font-mono text-sakura">{version}</span>。
-              </>
-            ) : null}{' '}
-            {t('お使いの OS を選んでください(既定は', 'Pick your OS (detected:', { 'zh-CN': '请选择你的操作系统(检测到:', 'zh-TW': '請選擇你的作業系統(偵測到:', ko: '사용 중인 OS를 선택하세요(감지됨:' })}{' '}
-            <span className="text-cream">{detected?.label}</span>
-            {detected?.comingSoon ? t('・準備中', ', coming soon', { 'zh-CN': ',准备中', 'zh-TW': ',準備中', ko: ', 준비 중' }) : ''})。
+              <span className="block mt-2">
+                {T('正式版', 'Stable release', '正式版', '正式版', '정식판')}{' '}
+                <span className="font-mono text-sakura">{version}</span>
+                <span className="ml-3 text-sm">{T('検出した OS', 'Detected OS', '检测到的系统', '偵測到的系統', '감지된 OS')} {detected?.label}</span>
+              </span>
+            ) : beta ? (
+              <a href="#preview" className="block mt-2 text-aqua underline">
+                {T('現在は先行版のみ公開しています。', 'Only a preview is available for now.', '目前仅提供预览版。', '目前只提供預覽版。', '현재는 프리뷰 버전만 제공됩니다.')}
+              </a>
+            ) : null}
+            {(data?.stale || failed) && (
+              <span className="block mt-2 text-sm" role="status">
+                {data ? T('保存済みの配布情報を表示しています。', 'Showing saved release information.', '正在显示已保存的发布信息。', '正在顯示已儲存的發佈資訊。', '저장된 릴리스 정보를 표시하고 있습니다.')
+                  : T('配布情報を取得できませんでした。', 'Release information is unavailable.', '无法获取发布信息。', '無法取得發佈資訊。', '릴리스 정보를 가져오지 못했습니다.')}
+                {' '}<a href={RELEASES} target="_blank" rel="noopener" className="text-sakura underline">
+                  {T('リリース一覧', 'All releases', '版本列表', '版本列表', '릴리스 목록')}
+                </a>
+              </span>
+            )}
           </p>
         </Reveal>
 
         <div className="grid sm:grid-cols-3 gap-4 mb-8">
           {PLATFORMS.map((pf) => {
-            const asset = assetIn(stable, pf.match);
-            const showAsset = asset && !pf.comingSoon;
+            const asset = assetIn(stable, pf.key);
+            const showAsset = !pf.comingSoon && (asset || (pf.key === 'win' && stableCuda));
             const primary = pf.key === os && !pf.comingSoon;
             return (
               <Reveal key={pf.key}>
@@ -178,7 +136,7 @@ export function Download() {
                   <div className="mt-auto pt-2">
                     {showAsset ? (
                       <div className="flex flex-col items-start gap-2.5">
-                        <MagneticLink
+                        {asset && <MagneticLink
                           href={asset.browser_download_url}
                           className={`btn-hard inline-flex items-center gap-2 px-5 py-2.5 font-bold text-sm ${
                             primary ? 'bg-sakura text-plum' : 'bg-paper text-ink'
@@ -188,7 +146,7 @@ export function Download() {
                           {pf.key === 'win' && stableCuda
                             ? t('通常版', 'Standard', { 'zh-CN': '普通版', 'zh-TW': '普通版', ko: '일반판' })
                             : t('ダウンロード', 'Download', { 'zh-CN': '下载', 'zh-TW': '下載', ko: '다운로드' })}
-                        </MagneticLink>
+                        </MagneticLink>}
                         {pf.key === 'win' && stableCuda ? (
                           <MagneticLink
                             href={stableCuda.browser_download_url}
@@ -205,7 +163,9 @@ export function Download() {
                       </div>
                     ) : (
                       <span className="font-mono text-xs text-mist/70">
-                        {pf.comingSoon ? 'Coming soon' : t('準備中', 'Preparing', { 'zh-CN': '准备中', 'zh-TW': '準備中', ko: '준비 중' })}
+                        {pf.comingSoon || data
+                          ? T('準備中', 'Coming soon', '准备中', '準備中', '준비 중')
+                          : failed ? '—' : T('確認中…', 'Checking…', '正在检查…', '檢查中…', '확인 중…')}
                       </span>
                     )}
                   </div>
@@ -270,33 +230,7 @@ export function Download() {
         </Reveal>
 
         <Reveal className="flex flex-wrap items-center gap-4">
-          <MagneticLink
-            href={extension?.browser_download_url ?? `${RELEASES}/latest`}
-            target={extension ? undefined : '_blank'}
-            rel="noopener"
-            className="btn-hard inline-flex items-center gap-2 bg-paper text-ink px-5 py-3 font-bold text-sm"
-          >
-            <Puzzle className="w-4 h-4" />{' '}
-            {t('Chrome 拡張', 'Chrome extension', { 'zh-CN': 'Chrome 扩展', 'zh-TW': 'Chrome 擴充', ko: 'Chrome 확장' })}
-          </MagneticLink>
-          <MagneticLink
-            href={overlays?.browser_download_url ?? `${RELEASES}/latest`}
-            target={overlays ? undefined : '_blank'}
-            rel="noopener"
-            className="btn-hard inline-flex items-center gap-2 bg-paper text-ink px-5 py-3 font-bold text-sm"
-          >
-            <Clapperboard className="w-4 h-4" />{' '}
-            {t('OBS オーバーレイ', 'OBS overlays', { 'zh-CN': 'OBS 叠加层', 'zh-TW': 'OBS 疊加層', ko: 'OBS 오버레이' })}
-          </MagneticLink>
-          <MagneticLink
-            href={sdk?.browser_download_url ?? `${RELEASES}/latest`}
-            target={sdk ? undefined : '_blank'}
-            rel="noopener"
-            className="btn-hard inline-flex items-center gap-2 bg-paper text-ink px-5 py-3 font-bold text-sm"
-          >
-            <Wrench className="w-4 h-4" />{' '}
-            {t('ゴースト SDK', 'Ghost SDK', { 'zh-CN': '幽灵 SDK', 'zh-TW': '幽靈 SDK', ko: '고스트 SDK' })}
-          </MagneticLink>
+          <Extras release={stable} />
           <MagneticLink
             href="https://pro.mirika.dev/"
             target="_blank"
@@ -317,23 +251,24 @@ export function Download() {
 
         <Reveal>
           <p className="mt-4 font-mono text-[11px] text-mist leading-relaxed">
-            {t('zip はどれも本体と同じリリースページの添付です —', 'All three zips are attachments on the same release page —', {
-              'zh-CN': '三个 zip 都是同一发布页的附件 —',
-              'zh-TW': '三個 zip 都是同一發佈頁的附件 —',
-              ko: '세 zip 모두 같은 릴리스 페이지의 첨부 파일입니다 —',
-            })}{' '}
-            <span className="text-cream">{t('OBS オーバーレイ', 'OBS overlays', { 'zh-CN': 'OBS 叠加层', 'zh-TW': 'OBS 疊加層', ko: 'OBS 오버레이' })}</span>
-            {t('は配信画面用のブラウザソース(スタジオ背景・机)、', ' are browser sources for the stream picture (studio backdrop, desk); ', {
-              'zh-CN': ' 是直播画面用的浏览器源(演播室背景、桌子);',
-              'zh-TW': ' 是直播畫面用的瀏覽器來源(攝影棚背景、桌子);',
-              ko: '는 방송 화면용 브라우저 소스(스튜디오 배경·책상), ',
-            })}
-            <span className="text-cream">{t('ゴースト SDK', 'the ghost SDK', { 'zh-CN': '幽灵 SDK', 'zh-TW': '幽靈 SDK', ko: '고스트 SDK' })}</span>{' '}
-            {t('はゴーストを作って配る人向けのスクリプト(雛形作成・検証・人格回帰テスト)。', 'is for people who make and share ghosts (scaffolding, validation, persona regression tests).', {
-              'zh-CN': '面向制作并分发幽灵的人(脚手架、校验、人格回归测试)。',
-              'zh-TW': '面向製作並分發幽靈的人(腳手架、校驗、人格回歸測試)。',
-              ko: '는 고스트를 만들어 배포하는 사람을 위한 도구입니다(템플릿·검증·인격 회귀 테스트).',
-            })}
+            {T(
+              'OBS オーバーレイは配信用の背景と机、ゴースト SDK は制作者向けのツールです。各版に付属する ZIP だけを掲載しています。',
+              'The OBS overlays include a studio backdrop and desk. The Ghost SDK contains tools for creators. Each release lists its own ZIP files.',
+              'OBS 叠加层包含直播用的背景和桌子。幽灵 SDK 为创作者提供工具。每个版本仅列出随附的 ZIP 文件。',
+              'OBS 疊加層含有直播用的背景和桌子。幽靈 SDK 為創作者提供工具。各版本僅列出隨附的 ZIP 檔。',
+              'OBS 오버레이는 방송용 배경과 책상을 제공합니다. 고스트 SDK는 제작자용 도구입니다. 각 버전에 포함된 ZIP 파일만 표시합니다.',
+            )}
+            {[stable, beta].some((r) => r && ['v0.6.8', 'v0.6.9-beta.11'].includes(r.tag_name) && assetIn(r, 'sdk')) && (
+              <span className="block mt-1">
+                {T(
+                  '0.6.8 と 0.6.9-beta.11 の SDK には必要なファイルが欠けており、ZIP 単体では梱包コマンドを使えません。',
+                  'The SDK ZIPs for 0.6.8 and 0.6.9-beta.11 lack a file required by the packaging command.',
+                  '0.6.8 和 0.6.9-beta.11 的 SDK 压缩包缺少打包命令所需的文件，无法单独运行该命令。',
+                  '0.6.8 和 0.6.9-beta.11 的 SDK 壓縮檔缺少打包指令所需的檔案，無法單獨執行該指令。',
+                  '0.6.8과 0.6.9-beta.11의 SDK ZIP에는 필수 파일이 빠져 있어 압축을 풀어도 패키징 명령을 실행할 수 없습니다.',
+                )}
+              </span>
+            )}
           </p>
         </Reveal>
 
@@ -350,7 +285,7 @@ export function Download() {
 
         {beta ? (
           <Reveal>
-            <div className="mt-10 rounded-xl border border-cream/10 bg-night/40 p-5">
+            <div id="preview" className="mt-10 scroll-mt-24 rounded-xl border border-cream/10 bg-night/40 p-5">
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 <FlaskConical className="w-4 h-4 text-aqua" />
                 <span className="font-mono text-xs font-bold text-aqua tracking-wide">
@@ -367,7 +302,8 @@ export function Download() {
               </div>
               <div className="flex flex-wrap gap-2.5">
                 {PLATFORMS.map((pf) => {
-                  const asset = assetIn(beta, pf.match);
+                  if (pf.comingSoon) return null;
+                  const asset = assetIn(beta, pf.key);
                   return asset ? (
                     <a
                       key={pf.key}
@@ -394,19 +330,10 @@ export function Download() {
                     })}
                   </a>
                 ) : null}
+                <Extras release={beta} preview />
               </div>
             </div>
           </Reveal>
-        ) : null}
-
-        {failed ? (
-          <p className="font-mono text-xs text-mist mt-8">
-            {t('ダウンロード情報を取得できませんでした。', 'Could not fetch download info. Please get it from the ', { 'zh-CN': '未能获取下载信息。请从 ', 'zh-TW': '未能取得下載資訊。請從 ', ko: '다운로드 정보를 가져오지 못했습니다. ' })}{' '}
-            <a href={`${RELEASES}/latest`} target="_blank" rel="noopener" className="text-sakura underline">
-              {t('リリース一覧', 'releases page', { 'zh-CN': '发布列表', 'zh-TW': '發佈列表', ko: '릴리스 목록' })}
-            </a>
-            {t(' から取得してください。', '.', { 'zh-CN': ' 获取。', 'zh-TW': ' 取得。', ko: '에서 받아 주세요.' })}
-          </p>
         ) : null}
       </div>
     </section>

@@ -168,6 +168,31 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
               用 <C>/summon</C> 讓搭檔並肩站好,變成兩人一搭一唱的對談。送她回去用 <C>/dismiss</C>。
               搭檔的身體可用 <C>/partner shell</C> 另外挑選(VRM / Live2D / MMD)。
             </P>
+            <H3>安裝 VRChat 預製物件（尚未公開的測試版 0.1.0）</H3>
+            <P>
+              Mirika VRChat Shell 預設顯示 Unity 內建的球體。
+              <B>Komane 和 Chise 僅隨桌面版提供。</B>不得將這兩個模型放入 VRChat 套件，也不得以獨立模型或素材的形式重新散布。
+            </P>
+            <Steps
+              items={[
+                <>
+                  套件公開後，請在 VRChat Creator Companion（VCC）的 Avatars 專案中加入 Modular Avatar 和 Mirika VRChat Shell。
+                  請使用 Unity 2022.3、Avatars SDK 3.7.0 以上版本，以及 Modular Avatar 1.10.0 以上版本。
+                </>,
+                <>
+                  在 Unity 中開啟 <B>Packages → Mirika VRChat Shell (Modular Avatar) → Prefabs</B>。
+                  選擇具有 Chest 骨骼的虛擬形象，將一個 <C>Mirika_ShellRoot.prefab</C> 直接拖曳到根物件下。
+                </>,
+                <>
+                  若要更換外觀，請停用 <C>MirikaVisualSlot</C> 中的 <C>Mirika_PlaceholderOrb</C>，
+                  再把獲准在 VRChat 中使用的模型放在同一個父物件下。
+                </>,
+                <>
+                  在 VRChat 中啟用 OSC，並在桌面版執行 <C>/vrchat on</C>。
+                  透過虛擬形象選單的 <B>Mirika → Show Mirika</B> 切換顯示或隱藏。
+                </>,
+              ]}
+            />
           </section>
 
           {/* --- 人格と記憶 --- */}
@@ -214,13 +239,20 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
             </P>
             <H3>連同記憶,搬到另一台裝置(同步)</H3>
             <P>
-              用 <C>/sync export</C>,記憶連同名字・性格會變成一個以口令加密的檔案,
-              在另一台 PC 用 <C>/sync import</C> 匯入。匯入採比對合併,
-              只存在其中一邊的對話也不會消失。設定 <C>/sync cloud &lt;口令&gt;</C> 後,
-              每 15 分鐘自動對齊(存放處選你自己雲端的同步資料夾則免費,
-              寄放在我們這邊的架上則屬 Pro)。<B>口令不會保存在任何地方</B> —
-              忘記就再也打不開了。
+              用 <C>/sync export &lt;口令&gt;</C> 將記憶、名字和性格加密匯出成一個檔案。
+              在另一台電腦上執行 <C>/sync import &lt;口令&gt;</C> 並選取檔案，即可合併兩邊的記憶。
+              口令至少需要 8 個字元，忘記後無法找回。
             </P>
+            <P>
+              若要每 15 分鐘自動同步一次，請在兩台電腦上使用相同的儲存位置和口令。
+              在詳細設定的「記憶同步」中可以免費選用自己的共用資料夾。
+              使用個人 Pro 金鑰或組織的有效裝置金鑰時，可用 <C>/sync cloud &lt;口令&gt;</C> 選擇 Mirika 的雲端儲存空間（共 256 MB，最多 5 台裝置）。
+              用 <C>/status</C> 查看同步結果。
+            </P>
+            <Note>
+              自動同步可能會將口令儲存在本機。系統鑰匙圈無法使用時，0.6.9-beta.11 可能會以明文儲存口令。
+              在尚未公開的開發版中，無法加密的口令只會保留到關閉應用程式為止。
+            </Note>
             <Shot src="/shots/settings-sync.webp" alt="詳細設定的記憶同步。口令、匯出與匯入、記憶的存放處" caption={<>詳細設定的「記憶同步」。匯出・匯入・存放處的選擇,也能從這裡操作</>} />
           </section>
 
@@ -509,9 +541,19 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
               ]}
             />
             <P>
-              驗證完全離線進行(Ed25519 簽章),解鎖後不需網路連線也能使用。
-              要在組織內配發的話,另有具備管理原則(policy.json)與稽核記錄的 Enterprise。
+              桌面版可離線驗證個人 Pro 金鑰的簽章。使用 Discord 和雲端同步需要網路連線。
             </P>
+            <H3>用組織金鑰註冊裝置（Enterprise）</H3>
+            <P>
+              向管理員取得組織金鑰後，在應用程式中執行 <C>/org join &lt;組織金鑰&gt; [使用者 ID]</C>。
+              註冊後，系統會為該席位簽發裝置金鑰並套用組織原則。使用 <C>/org leave</C> 歸還席位。
+            </P>
+            <Note>
+              <B>尚未公開的開發版</B>在確認席位遭撤銷、已歸還或到期後，會停止組織的雲端同步。
+              在已註冊的裝置上執行 <C>/pro &lt;有效的個人 Pro 金鑰&gt;</C> 或 <C>/pro off</C> 會解除裝置註冊並開始歸還席位。
+              本機記憶、已儲存在雲端的檔案和資料夾同步設定都會保留。
+              請聯絡管理員確認席位狀態。席位恢復後，核對組織名稱和使用者 ID，再於「記憶同步」中重新輸入口令。
+            </Note>
           </section>
 
           {/* --- Discord --- */}
@@ -534,17 +576,38 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
                   在 Booth 購買過?在 <C>/order</C> 輸入訂單編號與下單日期 — 當場領取授權金鑰
                 </>,
                 <>
-                  用 <C>/verify</C> 出示金鑰。本人綁定、官方身分組、(伺服器管理員的話)伺服器開通,一次完成
+                  在 <C>/verify</C> 開啟的表單中輸入金鑰，綁定本人的帳號。請勿在頻道中張貼金鑰。
+                  伺服器管理員在目標伺服器內執行此指令後，所有成員都可以使用 <C>/talk</C>。
                 </>,
               ]}
             />
             <P>
-              <C>/talk</C> 是與 Mirika 的對話。關於用法的提問,她會以官方文件為依據、附來源連結作答。
-              用回覆下方的按鈕開啟<B>記憶</B>後,她會記住對話
-              (只屬於你,隨時可全部刪除)。<C>/todo</C> 與
-              <B>桌面版 TODO 雙向同步</B>,期限將近時也會在私訊裡
-              分三階段提醒(24 小時前 → 1 小時前 → 已逾期)。
+              用 <C>/talk</C> 詢問使用方式，回覆會附上官方文件的連結。
+              點選回覆下方的按鈕即可開啟 Discord 對話記憶。你可以隨時清除自己的記憶。
             </P>
+            <Note>
+              每把金鑰只能綁定一個 Discord 帳號，最多可開通 3 個伺服器。
+              Bot 會儲存金鑰指紋，不會儲存金鑰本身。如果看到官方身分組連結按鈕，請按照提示操作。需要協助時可使用 <C>/ticket</C>。
+            </Note>
+            <H3>在 Discord 和桌面版之間同步 TODO</H3>
+            <P>
+              使用個人 <C>/todo</C> 前，請本人執行 <C>/verify</C>。截止前 24 小時、1 小時以及逾期後，Bot 會透過私訊提醒你。
+              若要雙向同步，請在兩邊使用相同的個人 Pro 金鑰，再於桌面版執行 <C>/todo sync on</C>。
+              此功能預設關閉，只會同步任務，不會傳送對話和記憶。執行 <C>/todo sync off</C> 即可停止。
+            </P>
+            <H3>在 Discord 上重新綁定組織或裝置金鑰（尚未公開的 Bot 更新）</H3>
+            <P>
+              更新後，先前已綁定組織或裝置金鑰的使用者需再次執行 <C>/verify</C>。
+              使用組織授權開通的伺服器，還需管理員在該伺服器內重新綁定。
+              若以相同的組織和使用者 ID 重新註冊裝置，請用原來的 Discord 帳號重新綁定，以沿用先前的資料。
+            </P>
+            <P>
+              更新後的 Bot 無法確認組織合約或席位狀態時，會暫停組織功能。
+              個人 TODO 同步可使用個人 Pro 金鑰或有效的裝置金鑰，共用的組織金鑰無法直接同步個人任務。
+              桌面版 0.6.9-beta.11 的 TODO 同步需要個人 Pro 金鑰。
+              既有的個人 Pro 綁定通常會保留。如果 Bot 無法確認舊版伺服器的綁定，請管理員在該伺服器內重新綁定。
+            </P>
+            <H3>在 Discord 上朗讀訊息</H3>
             <P>
               朗讀會用 VOICEVOX 讀出(聲音直接來自你接入的引擎;疊加 Nemo 可達 136 種) <C>/voice bind</C> 綁定的語音頻道。
               自己的聲音用 <C>/voice speaker</C> 挑選(可搜尋,也可從完整清單瀏覽)。
@@ -559,10 +622,6 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
               是否連不在語音頻道裡的人的發言也讀(<C>/voice absent</C>),
               以及 Mirika 自己的聲音(<C>/voice mirika</C>)。
             </P>
-            <Note>
-              一把金鑰最多開通三個伺服器。個人資料(TODO・記憶・聲音偏好)按金鑰衍生的單向指紋分開保存,
-              金鑰本身不會存放在 Discord。遇到問題請走 <C>/ticket</C>(可附截圖)。
-            </Note>
           </section>
 
           {/* --- コマンド一覧 --- */}
@@ -587,8 +646,12 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
             <P>
               發布格式 <C>.mirika</C> 是純粹的 zip(<C>mirika.json</C> + <C>shell/</C>),
               把名字・性格・自稱・搭檔・設定備忘・身體整合成一份。
-              即使不啟動應用程式,也能用隨附腳本完成從建立雛形到驗證的整套流程:
+              請勿將桌面版隨附的 Komane 和 Chise 放入 <C>shell/</C>。
             </P>
+            <Note>
+              v0.6.8 和 v0.6.9-beta.11 的 <C>mirika-sdk.zip</C> 缺少 <C>ghost-package.ts</C>，
+              僅靠壓縮檔內的檔案無法執行 <C>mirika-package.mjs</C>。以下步驟適用於尚未公開的修正版，所需程式碼已內建。
+            </Note>
             <Steps
               items={[
                 <><C>node scripts/mirika-package.mjs init {'<資料夾>'}</C> — 建立雛形(mirika.json 與 shell/)</>,
@@ -616,8 +679,7 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
               ]}
             />
             <Note>
-              腳本也收錄在發行版附帶的 <C>mirika-sdk.zip</C> 裡(與負責建立雛形・驗證的
-              mirika-package.mjs 放在一起)。
+              發行版隨附的 <C>mirika-sdk.zip</C> 包含用於人格回歸測試的 <C>mirika-test.mjs</C>。
             </Note>
 
             <H3>用 SSTP 搭話(伺か相容)</H3>

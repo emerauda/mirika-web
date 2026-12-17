@@ -168,6 +168,31 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               <C>/summon</C>으로 파트너가 나란히 서고, 두 사람이 주고받는 대화가 됩니다. 돌려보내는 것은 <C>/dismiss</C>.
               파트너의 몸은 <C>/partner shell</C>로 따로 고를 수 있습니다(VRM / Live2D / MMD).
             </P>
+            <H3>VRChat 프리팹 설치하기(미공개 테스트 버전 0.1.0)</H3>
+            <P>
+              Mirika VRChat Shell은 처음에 Unity 기본 구체로 표시됩니다.
+              <B>Komane와 Chise는 데스크톱 버전에만 포함됩니다.</B> VRChat 패키지에 넣거나 개별 모델 또는 소재로 재배포할 수 없습니다.
+            </P>
+            <Steps
+              items={[
+                <>
+                  패키지가 공개되면 VRChat Creator Companion(VCC)의 Avatars 프로젝트에 Modular Avatar와 Mirika VRChat Shell을 추가합니다.
+                  Unity 2022.3, Avatars SDK 3.7.0 이상, Modular Avatar 1.10.0 이상을 사용하세요.
+                </>,
+                <>
+                  Unity에서 <B>Packages → Mirika VRChat Shell (Modular Avatar) → Prefabs</B>를 엽니다.
+                  Chest 본이 있는 아바타의 루트 바로 아래에 <C>Mirika_ShellRoot.prefab</C>을 하나만 배치합니다.
+                </>,
+                <>
+                  외형을 바꾸려면 <C>MirikaVisualSlot</C> 안의 <C>Mirika_PlaceholderOrb</C>를 비활성화하고
+                  VRChat에서 사용이 허용된 모델을 같은 부모 오브젝트 아래에 추가합니다.
+                </>,
+                <>
+                  VRChat에서 OSC를 켜고 데스크톱 앱에서 <C>/vrchat on</C>을 실행합니다.
+                  아바타 메뉴에서 <B>Mirika → Show Mirika</B>로 표시 여부를 바꿀 수 있습니다.
+                </>,
+              ]}
+            />
           </section>
 
           {/* --- 人格と記憶 --- */}
@@ -215,13 +240,20 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <H3>기억째로 다른 기기에(동기화)</H3>
             <P>
-              <C>/sync export</C>로 기억도 이름·성격도 암호 문구로 암호화한 1개의 파일이 되고,
-              다른 PC의 <C>/sync import</C>로 불러올 수 있습니다. 불러오기는 맞춰 보며 합치는 방식이라,
-              어느 한쪽에만 있는 대화도 사라지지 않습니다. <C>/sync cloud &lt;암호 문구&gt;</C>로 하면
-              15분마다 자동으로 맞춰집니다(두는 곳이 내 클라우드의 동기화 폴더라면 무료,
-              저희가 맡아 두는 보관함은 Pro). <B>암호 문구는 어디에도 저장되지 않습니다</B> —
-              잊어버리면 열 수 없게 됩니다.
+              <C>/sync export &lt;암호 문구&gt;</C>로 기억과 이름, 성격을 암호화해 파일 하나로 내보냅니다.
+              다른 PC에서 <C>/sync import &lt;암호 문구&gt;</C>를 실행하고 파일을 선택하면 양쪽의 기억이 합쳐집니다.
+              암호 문구는 8자 이상이어야 하며 잊어버리면 복구할 수 없습니다.
             </P>
+            <P>
+              15분마다 자동으로 동기화하려면 두 PC에서 같은 저장 위치와 암호 문구를 사용하세요.
+              상세 설정의 ‘기억 동기화’에서 자신의 공유 폴더를 무료로 지정할 수 있습니다.
+              개인 Pro 키나 조직의 유효한 기기 키가 있으면 <C>/sync cloud &lt;암호 문구&gt;</C>로 Mirika의 클라우드 저장소(총 256 MB, 최대 5대)를 선택할 수 있습니다.
+              <C>/status</C>로 동기화 결과를 확인하세요.
+            </P>
+            <Note>
+              자동 동기화를 사용하면 암호 문구가 기기에 저장될 수 있습니다. 0.6.9-beta.11에서는 OS 키링을 사용할 수 없을 때 평문으로 저장될 수 있습니다.
+              미공개 개발 버전에서는 암호화할 수 없는 문구를 앱을 종료할 때까지만 보관합니다.
+            </Note>
             <Shot src="/shots/settings-sync.webp" alt="상세 설정의 기억 동기화. 암호 문구, 내보내기와 불러오기, 기억을 두는 곳" caption={<>상세 설정의 "기억 동기화". 내보내기·불러오기·두는 곳의 선택은 여기에서도 조작할 수 있습니다</>} />
           </section>
 
@@ -504,9 +536,19 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               ]}
             />
             <P>
-              검증은 완전 오프라인(Ed25519 서명)이라, 잠금 해제 후에는 인터넷 연결 없이 쓸 수 있습니다.
-              조직에서 배포하는 경우에는 관리 정책(policy.json)과 감사 로그가 있는 Enterprise가 있습니다.
+              데스크톱 앱은 개인 Pro 키의 서명을 오프라인으로 확인합니다. Discord와 클라우드 동기화에는 인터넷 연결이 필요합니다.
             </P>
+            <H3>조직 키로 기기 등록하기(Enterprise)</H3>
+            <P>
+              관리자에게 조직 키를 받아 앱에서 <C>/org join &lt;조직 키&gt; [사용자 ID]</C>를 실행합니다.
+              등록한 좌석에 기기 키가 발급되고 조직의 관리 정책이 적용됩니다. 좌석은 <C>/org leave</C>로 반납합니다.
+            </P>
+            <Note>
+              <B>미공개 개발 버전</B>에서는 좌석 회수, 반납 또는 만료가 확인되면 조직의 클라우드 동기화를 중지합니다.
+              등록된 기기에서 <C>/pro &lt;유효한 개인 Pro 키&gt;</C> 또는 <C>/pro off</C>를 실행하면 기기 등록이 해제되고 좌석 반납 절차가 시작됩니다.
+              기기의 기억과 클라우드에 저장된 파일, 폴더 동기화 설정은 유지됩니다.
+              관리자에게 좌석 상태를 확인하세요. 좌석이 다시 활성화되면 조직 이름과 사용자 ID를 확인하고 ‘기억 동기화’에서 암호 문구를 다시 입력하세요.
+            </Note>
           </section>
 
           {/* --- Discord --- */}
@@ -529,17 +571,38 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
                   Booth에서 구매하셨다면 <C>/order</C>에 주문번호와 주문일을 입력 — 그 자리에서 라이선스 키를 받을 수 있습니다
                 </>,
                 <>
-                  <C>/verify</C>로 키를 제시합니다. 본인 연결·공식 롤·(서버 관리자라면) 서버 개방까지 한 번에 끝납니다
+                  <C>/verify</C>로 열린 양식에 키를 입력해 본인 계정을 연결합니다. 채널에 키를 올리지 마세요.
+                  서버 관리자가 해당 서버에서 실행하면 모든 멤버가 <C>/talk</C>를 사용할 수 있습니다.
                 </>,
               ]}
             />
             <P>
-              <C>/talk</C>은 미리카와의 대화입니다. 사용법 질문에는 공식 문서를 근거로 출처 링크와 함께 답합니다.
-              답장 아래 버튼으로 <B>기억</B>을 켜면 대화를 기억합니다
-              (본인 것만·언제든 전부 삭제 가능). <C>/todo</C>는{' '}
-              <B>데스크톱 TODO와 양방향 동기화</B>되며, 마감이 다가오면
-              DM으로도 3단계(24시간 전 → 1시간 전 → 초과)로 알립니다.
+              <C>/talk</C>로 사용법을 물어보면 공식 문서 링크와 함께 답변을 받습니다.
+              답변 아래의 버튼으로 Discord 대화 기억을 켤 수 있으며 자신의 기억은 언제든 삭제할 수 있습니다.
             </P>
+            <Note>
+              키 하나를 Discord 계정 하나에 연결하고 최대 3개 서버를 활성화할 수 있습니다.
+              봇에는 키의 지문만 저장됩니다. 공식 역할 연결 버튼이 표시되면 안내에 따라 연결하세요. 도움이 필요하면 <C>/ticket</C>을 이용하세요.
+            </Note>
+            <H3>Discord와 데스크톱 간 TODO 동기화</H3>
+            <P>
+              개인 <C>/todo</C> 목록을 사용하려면 본인이 <C>/verify</C>를 실행해야 합니다. 마감 24시간 전, 1시간 전, 마감 후에 DM으로 알려 줍니다.
+              양방향 동기화를 사용하려면 양쪽에 동일한 개인 Pro 키를 등록하고 데스크톱 앱에서 <C>/todo sync on</C>을 실행하세요.
+              기본값은 꺼짐입니다. 할 일만 동기화하며 대화와 기억은 전송하지 않습니다. <C>/todo sync off</C>로 중지할 수 있습니다.
+            </P>
+            <H3>Discord에 조직 키 또는 기기 키 다시 연결하기(미공개 봇 업데이트)</H3>
+            <P>
+              업데이트 후 기존 조직 키나 기기 키로 연결한 사용자는 <C>/verify</C>를 다시 실행하세요.
+              조직의 키로 활성화한 서버에서는 관리자도 해당 서버에서 다시 연결해야 합니다.
+              같은 조직과 사용자 ID로 기기를 다시 등록하면 원래의 Discord 계정으로 다시 연결해 이전 데이터를 이어서 쓸 수 있습니다.
+            </P>
+            <P>
+              업데이트된 봇은 조직의 계약이나 좌석을 확인할 수 없는 동안 조직 기능을 일시 중지합니다.
+              개인 TODO 동기화에 개인 Pro 키와 유효한 기기 키를 허용하며 공유 조직 키로는 개인 할 일을 직접 동기화할 수 없습니다.
+              데스크톱 버전 0.6.9-beta.11에서 TODO를 동기화하려면 개인 Pro 키가 필요합니다.
+              기존 개인 Pro 연결은 대부분 유지됩니다. 이전 서버 설정에서 연결을 확인할 수 없으면 관리자가 다시 연결하세요.
+            </P>
+            <H3>Discord에서 메시지 읽어 주기</H3>
             <P>
               낭독은 <C>/voice bind</C>한 음성 채널을 VOICEVOX로 읽습니다(보이스는 연결한 엔진에서 자동으로 가져오며, 엔진을 겹치면 Nemo 포함 136 보이스까지).
               내 목소리는 <C>/voice speaker</C>에서(검색으로도, 목록에서도) 고를 수 있습니다.
@@ -554,11 +617,6 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               음성 채널에 없는 사람의 글도 읽을지(<C>/voice absent</C>),
               미리카 자신의 목소리(<C>/voice mirika</C>)를 정할 수 있습니다.
             </P>
-            <Note>
-              키 하나로 최대 3개 서버를 열 수 있습니다. 개인 데이터(TODO·기억·목소리 설정)는 키 유래의
-              단방향 지문 단위로 분리되며, 키 자체는 Discord에 저장되지 않습니다.
-              문제가 있으면 <C>/ticket</C>(스크린샷 첨부 가능)으로 알려주세요.
-            </Note>
           </section>
 
           {/* --- コマンド一覧 --- */}
@@ -583,8 +641,12 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             <P>
               배포 형식 <C>.mirika</C>는 순수한 zip(<C>mirika.json</C> + <C>shell/</C>)으로,
               이름·성격·1인칭·파트너·설정 메모·몸을 하나로 묶습니다.
-              앱을 실행하지 않아도, 동봉 스크립트로 틀 만들기부터 검증까지 할 수 있습니다:
+              데스크톱 버전에 포함된 Komane와 Chise는 <C>shell/</C>에 넣지 마세요.
             </P>
+            <Note>
+              v0.6.8과 v0.6.9-beta.11의 <C>mirika-sdk.zip</C>에는 <C>ghost-package.ts</C>가 빠져 있어
+              압축 파일만으로는 <C>mirika-package.mjs</C>를 실행할 수 없습니다. 아래 절차는 필요한 코드가 포함된 미공개 수정 버전용입니다.
+            </Note>
             <Steps
               items={[
                 <><C>node scripts/mirika-package.mjs init {'<폴더>'}</C> — 틀(mirika.json과 shell/)을 만듭니다</>,
@@ -612,8 +674,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               ]}
             />
             <Note>
-              스크립트는 릴리스 첨부의 <C>mirika-sdk.zip</C>에도 들어 있습니다(틀 만들기·검증의
-              mirika-package.mjs와 함께).
+              릴리스에 첨부된 <C>mirika-sdk.zip</C>에는 인격 회귀 테스트용 <C>mirika-test.mjs</C>가 포함되어 있습니다.
             </Note>
 
             <H3>SSTP로 말 걸기(우카가카 호환)</H3>
