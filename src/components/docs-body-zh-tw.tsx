@@ -92,6 +92,7 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
               對話日誌(<C>/log</C>)裡的每一則回覆,也都帶有「由哪個頭腦產生」的標籤。
               內建引擎的模型在下載後會<B>與發布方的 SHA-256 核對</B>
               (不一致就刪除檔案並停下,是否重新下載由你決定)。
+              當雲端頭腦達到使用上限時,她會附上預計恢復時間通知你,並切換到空閒的本機頭腦繼續對話(VRChat 執行期間不會選用同一台電腦 GPU 的頭腦,也不會擅自下載本機沒有的模型;額度恢復後由你手動切回雲端)。
             </P>
           </section>
 
@@ -193,6 +194,9 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
                 </>,
               ]}
             />
+            <P>
+              在 VRChat 中公開字幕時,等待回覆期間會顯示「思考中…」,使用 VOICEVOX / AivisSpeech 聲音時也會自動顯示署名(已依各自使用條款規範寫法)。支援獨立署名列的虛擬形象會在氣泡外分兩列常駐顯示,並可透過 <B>Mirika → Credit Right</B> 切換左右位置。
+            </P>
           </section>
 
           {/* --- 人格と記憶 --- */}

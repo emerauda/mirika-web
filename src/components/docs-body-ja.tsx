@@ -104,6 +104,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               会話ログ(<C>/log</C>)の返事ひとつひとつにも、どの頭脳が作ったかの名札が付きます。
               内蔵エンジンのモデルは、ダウンロードのあと<B>配布元の SHA-256 と照合</B>します
               (合わなければファイルを消して止まり、取り直しはあなたの操作で)。
+              クラウドの頭脳が利用上限に達したときは解除予定時刻を添えて知らせ、空いているローカル頭脳へ切り替えて会話を続けます（VRChat 中は同じ PC の GPU を使う頭脳を選ばず、手元に無いモデルを勝手にダウンロードしません。上限解除後にクラウドへ戻す操作は手動です）。
             </P>
           </section>
 
@@ -205,6 +206,9 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
                 </>,
               ]}
             />
+            <P>
+              発話公開時は返事待ちのあいだ「考え中…」を出し、VOICEVOX・AivisSpeech の声ではクレジットも表示します（規約表記に合わせて自動補正）。クレジット行対応アバターでは吹き出し外の 2 段表示と <B>Mirika → Credit Right</B> による左右切替に対応します。
+            </P>
           </section>
 
           {/* --- 人格と記憶 --- */}

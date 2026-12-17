@@ -92,6 +92,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               대화 로그(<C>/log</C>)의 답변 하나하나에도 어느 두뇌가 만들었는지 이름표가 붙습니다.
               내장 엔진의 모델은 내려받은 뒤 <B>배포처의 SHA-256과 대조</B>합니다
               (맞지 않으면 파일을 지우고 멈추며, 다시 받을지는 직접 정합니다).
+              클라우드 두뇌가 사용량 상한에 도달하면 해제 예정 시각을 함께 알려 주고, 비어 있는 로컬 두뇌로 전환해 대화를 이어 갑니다(VRChat 실행 중에는 같은 PC의 GPU를 쓰는 두뇌를 고르지 않으며, 없는 모델을 임의로 내려받지 않습니다. 상한 해제 후 클라우드로 되돌리는 조작은 직접 진행합니다).
             </P>
           </section>
 
@@ -193,6 +194,9 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
                 </>,
               ]}
             />
+            <P>
+              VRChat에서 자막을 공개할 때는 답변을 기다리는 동안 「생각 중…」을 띄우고, VOICEVOX·AivisSpeech 목소리에는 크레딧도 함께 표시합니다(각 약관 표기에 맞게 자동 보정). 전용 크레딧 줄을 지원하는 아바타에서는 말풍선 바깥 2단 표시와 <B>Mirika → Credit Right</B> 좌우 전환을 지원합니다.
+            </P>
           </section>
 
           {/* --- 人格と記憶 --- */}

@@ -92,6 +92,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               会话日志(<C>/log</C>)里的每一条回复,也都带有「由哪个头脑生成」的标签。
               内置引擎的模型在下载后会<B>与发布方的 SHA-256 核对</B>
               (不一致就删除文件并停下,是否重新下载由你决定)。
+              当云端头脑达到使用上限时,她会附上预计恢复时间通知你,并切换到空闲的本地头脑继续对话(VRChat 运行期间不会选用同一台电脑 GPU 的头脑,也不会擅自下载本地没有的模型;额度恢复后由你手动切回云端)。
             </P>
           </section>
 
@@ -193,6 +194,9 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
                 </>,
               ]}
             />
+            <P>
+              在 VRChat 中公开字幕时,等待回复期间会显示「思考中…」,使用 VOICEVOX / AivisSpeech 声音时也会自动显示署名(已按各自使用条款规范写法)。支持独立署名行的虚拟形象会在气泡外分两行常驻显示,并可通过 <B>Mirika → Credit Right</B> 切换左右位置。
+            </P>
           </section>
 
           {/* --- 人格と記憶 --- */}

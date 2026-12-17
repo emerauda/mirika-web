@@ -98,6 +98,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               Every reply in the chat log (<C>/log</C>) also carries a tag saying which brain produced it.
               Models downloaded for the built-in engine are <B>checked against the publisher's SHA-256</B> afterwards
               (on a mismatch the file is deleted and she stops; fetching it again is left to you).
+              If a cloud brain hits its usage limit, she lets you know with the reset time and temporarily switches to an idle local brain so conversations can continue (while VRChat is active, she avoids brains sharing the same PC GPU and never downloads missing models on her own; switching back to the cloud after reset is always up to you).
             </P>
           </section>
 
@@ -199,6 +200,9 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
                 </>,
               ]}
             />
+            <P>
+              When sharing captions in VRChat, she displays a thinking caption while generating a reply and automatically adds voice credits for VOICEVOX / AivisSpeech (normalized to each voice's terms). Avatars with the dedicated credit line show them as a 2-row strip outside the main bubble with a <B>Mirika → Credit Right</B> side toggle.
+            </P>
           </section>
 
           {/* --- 人格と記憶 --- */}
