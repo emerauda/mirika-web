@@ -584,7 +584,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
                   <A href="https://pro.mirika.dev/?lang=en">
                     pro.mirika.dev
                   </A>{' '}
-                  takes your order number and order date and hands you the license key
+                  takes your order number, order date, and order time (JST) and hands you the license key (re-fetching closes 72 hours after first claim or when you seal it)
                 </>,
                 <>
                   Type <C>/pro &lt;key&gt;</C> into the app's chat box
@@ -624,7 +624,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
                   <A href="https://discord.com/oauth2/authorize?client_id=1533170549940027493&integration_type=1&scope=applications.commands">add it to your account</A> (works in DMs and any server)
                 </>,
                 <>
-                  Bought on Booth? <C>/order</C> with your order number and date hands you the license key on the spot
+                  Bought on Booth? <C>/order</C> with your order number, date, and time (JST) hands you the license key on the spot (re-fetching closes 72 hours after first claim or once sealed)
                 </>,
                 <>
                   Enter your key in the <C>/verify</C> form to link your account. Keep keys out of chat.

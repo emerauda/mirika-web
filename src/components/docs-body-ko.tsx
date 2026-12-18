@@ -551,7 +551,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
                   <A href="https://pro.mirika.dev/?lang=ko">
                     pro.mirika.dev
                   </A>{' '}
-                  에 주문 번호와 주문 날짜를 입력해 라이선스 키를 받습니다
+                  에 주문 번호·주문 날짜·주문 시각(일본 시간)을 입력해 라이선스 키를 받습니다(최초 수령 후 72시간이 지나거나 직접 창구를 닫으면 재수령할 수 없습니다)
                 </>,
                 <>
                   앱의 채팅창에서 <C>/pro &lt;키&gt;</C>라고 입력합니다
@@ -591,7 +591,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
                   <A href="https://discord.com/oauth2/authorize?client_id=1533170549940027493&integration_type=1&scope=applications.commands">내 계정에 추가</A>(DM에서도 어느 서버에서도 사용 가능)
                 </>,
                 <>
-                  Booth에서 구매하셨다면 <C>/order</C>에 주문번호와 주문일을 입력 — 그 자리에서 라이선스 키를 받을 수 있습니다
+                  Booth에서 구매하셨다면 <C>/order</C>에 주문번호·주문일·주문 시각(일본 시간)을 입력 — 그 자리에서 라이선스 키를 받을 수 있습니다(최초 수령 후 72시간이 지나거나 봉인되면 재수령할 수 없습니다)
                 </>,
                 <>
                   <C>/verify</C>로 열린 양식에 키를 입력해 본인 계정을 연결합니다. 채널에 키를 올리지 마세요.

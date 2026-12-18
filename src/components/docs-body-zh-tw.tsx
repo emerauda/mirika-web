@@ -556,7 +556,7 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
                   <A href="https://pro.mirika.dev/?lang=zh-TW">
                     pro.mirika.dev
                   </A>{' '}
-                  輸入訂單編號與訂購日期,領取授權金鑰
+                  輸入訂單編號、訂購日期與訂購時間(日本時間),領取授權金鑰(首次領取72小時後或手動關閉領取視窗後即無法再次領取)
                 </>,
                 <>
                   在應用程式的聊天欄輸入 <C>/pro &lt;金鑰&gt;</C>
@@ -596,7 +596,7 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
                   <A href="https://discord.com/oauth2/authorize?client_id=1533170549940027493&integration_type=1&scope=applications.commands">加入自己的帳號</A>(私訊和任何伺服器都能用)
                 </>,
                 <>
-                  在 Booth 購買過?在 <C>/order</C> 輸入訂單編號與下單日期 — 當場領取授權金鑰
+                  在 Booth 購買過?在 <C>/order</C> 輸入訂單編號、下單日期與下單時間(日本時間) — 當場領取授權金鑰(首次領取72小時後或封止後即無法再次領取)
                 </>,
                 <>
                   在 <C>/verify</C> 開啟的表單中輸入金鑰，綁定本人的帳號。請勿在頻道中張貼金鑰。

@@ -583,7 +583,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
                   <A href="https://pro.mirika.dev/?lang=ja">
                     pro.mirika.dev
                   </A>{' '}
-                  に注文番号と注文日を入れてライセンスキーを受け取る
+                  に注文番号・注文日・注文時刻(日本時間)を入れてライセンスキーを受け取る(初回受取から72時間経過後または自己封止後は再取得できません)
                 </>,
                 <>
                   アプリのチャット欄で <C>/pro &lt;キー&gt;</C> と入力する
@@ -623,7 +623,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
                   <A href="https://discord.com/oauth2/authorize?client_id=1533170549940027493&integration_type=1&scope=applications.commands">自分のアカウントに追加</A>(DM やどのサーバーでも使えます)
                 </>,
                 <>
-                  Booth で購入済みなら <C>/order</C> に注文番号と注文日 — その場でライセンスキーを受け取れます
+                  Booth で購入済みなら <C>/order</C> に注文番号・注文日・注文時刻(日本時間) — その場でライセンスキーを受け取れます(初回受取から72時間経過後や封止後は再取得できません)
                 </>,
                 <>
                   <C>/verify</C> の入力画面にキーを貼って本人のアカウントと連携します。キーはチャンネルに投稿しないでください。

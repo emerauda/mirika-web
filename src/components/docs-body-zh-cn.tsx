@@ -556,7 +556,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
                   <A href="https://pro.mirika.dev/?lang=zh-CN">
                     pro.mirika.dev
                   </A>{' '}
-                  填入订单号和下单日期,领取许可证密钥
+                  填入订单号、下单日期和下单时间(日本时间),领取许可证密钥(首次领取72小时后或手动关闭领取窗口后将无法再次领取)
                 </>,
                 <>
                   在应用的聊天栏输入 <C>/pro &lt;密钥&gt;</C>
@@ -596,7 +596,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
                   <A href="https://discord.com/oauth2/authorize?client_id=1533170549940027493&integration_type=1&scope=applications.commands">添加到自己的账户</A>(私信和任何服务器都能用)
                 </>,
                 <>
-                  在 Booth 购买过?在 <C>/order</C> 输入订单号和下单日期 — 当场领取许可证密钥
+                  在 Booth 购买过?在 <C>/order</C> 输入订单号、下单日期和下单时间(日本时间) — 当场领取许可证密钥(首次领取72小时后或封止后将无法再次领取)
                 </>,
                 <>
                   在 <C>/verify</C> 弹出的表单中输入密钥，绑定本人账号。请勿在频道中发布密钥。
