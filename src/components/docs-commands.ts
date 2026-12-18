@@ -459,14 +459,20 @@ export function buildCommandGroups(
         },
         {
           name: "sleep",
-          arg: T("on|off|status", "on|off|status", "on|off|status", "on|off|status", "on|off|status"),
+          arg: T(
+            "on|off|presence on|off|status",
+            "on|off|presence on|off|status",
+            "on|off|presence on|off|status",
+            "on|off|presence on|off|status",
+            "on|off|presence on|off|status",
+          ),
           since: "0.6.9",
           help: T(
-            "おやすみモード(睡眠中は入退室・通知以外を黙る)",
-            "Sleep mode (stays quiet while sleeping except join/leave and alerts)",
-            "睡眠模式(睡眠期间除进出房和通知外保持安静)",
-            "睡眠模式(睡眠期間除進出房與通知外保持安靜)",
-            "수면 모드(수면 중에는 입퇴장·알림 외에는 조용히 대기)",
+            "おやすみモード(睡眠中は入退室・通知以外を黙る。presence off で入退室も無音)",
+            "Sleep mode (stays quiet while sleeping except join/leave and alerts; presence off silences join/leave too)",
+            "睡眠模式(睡眠期间除进出房和通知外保持安静；presence off 可将进出房播报也静音)",
+            "睡眠模式(睡眠期間除進出房與通知外保持安靜；presence off 可將進出房播報也靜音)",
+            "수면 모드(수면 중에는 입퇴장·알림 외에는 조용히 대기. presence off 로 입퇴장도 무음 가능)",
           ),
         },
         {
