@@ -828,6 +828,15 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             <P>
               <C>/card undo</C> goes back one stage at a time; <C>/card reset</C> goes back to before the card was read.
             </P>
+            <H3>
+              Support resources when you are in distress
+              <Since v="0.6.9" />
+            </H3>
+            <P>
+              When an explicit Japanese or English expression of suicidal ideation, self-harm, or acute crisis is detected (voice or text),
+              that turn is <B>automatically kept private</B> — nothing is sent to VRChat public captions, voice, or the standard Chatbox, nor shown on the streamer-mode screen (note that not all expressions can be detected).
+              A card with support helplines and emergency numbers opens only in the balloon on your own screen (when the UI language is English: 911 / 119 / 110, 988, Yorisoi Hotline in Japan, and findahelpline.com; for other UI languages: Japanese emergency and support helpline listings, including Yorisoi Hotline).
+            </P>
           </section>
     </>
   );
