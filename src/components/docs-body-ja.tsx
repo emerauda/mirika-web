@@ -90,6 +90,12 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               API キー不要でそのまま頭脳になります(<B>CLI が WSL の中にあっても自動で見つけます</B>)。
               ふだんはローカルのまま、この1問だけクラウドで考えてほしいときは <C>/cloud &lt;質問&gt;</C>。
             </P>
+            <P>
+              <Since v="0.6.9" />(0.6.9-beta.14〜) —— <C>/brain claude</C>(会話・MCP ツール実行とも)は専用の作業フォルダで{' '}
+              <C>--strict-mcp-config --setting-sources local</C> 付きで起動し、OAuth ログインを維持したままユーザー側の{' '}
+              <C>~/.claude/CLAUDE.md</C>・<C>settings.json</C>(<C>env</C> / <C>apiKeyHelper</C> 等を含む)・hooks を除外します。
+              対応版の Claude CLI が必要です(古い CLI ではオプション非対応で失敗します。独自接続先やカスタム認証は API キーまたは <C>/brain custom</C> をご利用ください)。
+            </P>
             <Note>
               API キーは OS のセーフストレージで暗号化して保存されます(<C>enc:</C> 形式)。
               鍵輪の無い端末では暗号化できないので、平文で置くことを受け取ったときと起動時にお伝えします。

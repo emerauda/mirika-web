@@ -78,6 +78,12 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
               (<B>就算 CLI 裝在 WSL 裡也會自動找到</B>)。
               平常維持本地,只想讓這一個問題交給雲端思考時,用 <C>/cloud &lt;問題&gt;</C>。
             </P>
+            <P>
+              <Since v="0.6.9" />(0.6.9-beta.14 起) — <C>/brain claude</C>(對話與 MCP 工具執行皆適用)會在專用工作目錄中以{' '}
+              <C>--strict-mcp-config --setting-sources local</C> 啟動,在保持 OAuth 登入的同時排除使用者級{' '}
+              <C>~/.claude/CLAUDE.md</C>、<C>settings.json</C>(含 <C>env</C> / <C>apiKeyHelper</C> 等)及 hooks。
+              需要支援 <C>--setting-sources</C> 的 Claude CLI 版本(舊版本會因未知選項失敗; 如需自訂端點或自訂認證,請使用 API 金鑰或 <C>/brain custom</C>)。
+            </P>
             <Note>
               API 金鑰會以 OS 的安全儲存區加密保存(<C>enc:</C> 形式)。
               沒有金鑰圈的裝置無法加密,這時會在收到金鑰時與啟動時告知「以明文保存」。

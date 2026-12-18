@@ -83,6 +83,12 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               brain as-is (<B>CLIs living inside WSL are found automatically</B>).
               To stay local as usual but have just this one question thought through in the cloud, use <C>/cloud &lt;question&gt;</C>.
             </P>
+            <P>
+              <Since v="0.6.9" /> (0.6.9-beta.14+) — <C>/brain claude</C> (both chat and MCP tool execution) runs in a dedicated working folder with{' '}
+              <C>--strict-mcp-config --setting-sources local</C>, excluding user-level{' '}
+              <C>~/.claude/CLAUDE.md</C>, <C>settings.json</C> (including <C>env</C> and <C>apiKeyHelper</C>), and hooks while keeping your OAuth login intact.
+              A Claude CLI version supporting <C>--setting-sources</C> is required (older versions fail on the unrecognized flag; for custom endpoints or custom authentication, use an API key or <C>/brain custom</C>).
+            </P>
             <Note>
               API keys are encrypted with the OS safe storage before being saved (the <C>enc:</C> format).
               On a machine without a keyring they cannot be encrypted, so she tells you they are being kept in plain text,

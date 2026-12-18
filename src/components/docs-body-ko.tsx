@@ -78,6 +78,12 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               (<B>WSL 안에 있는 CLI도 자동으로 찾습니다</B>).
               평소에는 로컬 그대로 두고, 이 한 가지 질문만 클라우드에서 생각해 주길 바랄 때는 <C>/cloud &lt;질문&gt;</C>.
             </P>
+            <P>
+              <Since v="0.6.9" />(0.6.9-beta.14~) — <C>/brain claude</C>(대화·MCP 도구 실행 모두)는 전용 작업 폴더에서{' '}
+              <C>--strict-mcp-config --setting-sources local</C> 옵션으로 실행되어, OAuth 로그인을 유지한 채 사용자{' '}
+              <C>~/.claude/CLAUDE.md</C>·<C>settings.json</C>(<C>env</C> / <C>apiKeyHelper</C> 등 포함)·hooks를 제외합니다.
+              해당 옵션을 지원하는 Claude CLI가 필요합니다(구버전은 미지원 플래그로 실패하며, 직접 지정 엔드포인트나 커스텀 인증은 API 키 또는 <C>/brain custom</C>을 이용하세요).
+            </P>
             <Note>
               API 키는 OS의 세이프 스토리지로 암호화해 저장됩니다(<C>enc:</C> 형식).
               키링이 없는 기기에서는 암호화할 수 없으므로, 평문으로 둔다는 사실을 키를 받을 때와 시작할 때 알려 드립니다.
