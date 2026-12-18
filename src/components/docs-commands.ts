@@ -621,11 +621,11 @@ export function buildCommandGroups(
         {
           name: "mcp",
           arg: T(
-            "add <名前> <コマンド…|URL [トークン]>|remove <名前>|tools|trust [<ツール> on|off]",
-            "add <name> <command…|URL [token]>|remove <name>|tools|trust [<tool> on|off]",
-            "add <名字> <命令…|URL [令牌]>|remove <名字>|tools|trust [<工具> on|off]",
-            "add <名字> <命令…|URL [權杖]>|remove <名字>|tools|trust [<工具> on|off]",
-            "add <이름> <명령…|URL [토큰]>|remove <이름>|tools|trust [<도구> on|off]",
+            "add <名前> <コマンド…|URL [--oauth|トークン]>|auth <名前>|reconnect [<名前>]|remove <名前>|tools|trust [<ツール> on|off]",
+            "add <name> <command…|URL [--oauth|token]>|auth <name>|reconnect [<name>]|remove <name>|tools|trust [<tool> on|off]",
+            "add <名字> <命令…|URL [--oauth|令牌]>|auth <名字>|reconnect [<名字>]|remove <名字>|tools|trust [<工具> on|off]",
+            "add <名字> <命令…|URL [--oauth|權杖]>|auth <名字>|reconnect [<名字>]|remove <名字>|tools|trust [<工具> on|off]",
+            "add <이름> <명령…|URL [--oauth|토큰]>|auth <이름>|reconnect [<이름>]|remove <이름>|tools|trust [<도구> on|off]",
           ),
           help: T(
             "MCPサーバー接続(gmail / calendar / drive はGoogle純正プリセット。URL でリモートにも繋がる=Pro)。trust は確認なしにしたツールの一覧と解除(0.6.9+)",
