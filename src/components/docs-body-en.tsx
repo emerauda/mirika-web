@@ -181,7 +181,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               <C>/summon</C> brings the partner to stand alongside, and it becomes banter between the two. Send her home with <C>/dismiss</C>.
               The partner's body is chosen separately with <C>/partner shell</C> (VRM / Live2D / MMD).
             </P>
-            <H3>Setting up the VRChat prefab (unreleased test build 0.1.0)</H3>
+            <H3>Setting up the VRChat prefab (test build 0.1.0)</H3>
             <P>
               Mirika VRChat Shell starts with a standard Unity sphere.
               <B>Komane and Chise are bundled exclusively with the desktop app.</B> Do not include them in VRChat packages or redistribute them as standalone models or assets.
@@ -189,7 +189,11 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             <Steps
               items={[
                 <>
-                  Once the package is released, use VRChat Creator Companion (VCC) to add Modular Avatar and Mirika VRChat Shell to an Avatars project.
+                  In VRChat Creator Companion (VCC), register both the{' '}
+                  <A href="https://modular-avatar.nadena.dev/docs/intro" blank>
+                    Modular Avatar
+                  </A>{' '}
+                  repository and the <A href="https://vpm.mirika.dev/" blank>Mirika official VPM repository</A> (repository URL for manual setup: <C>https://vpm.mirika.dev/index.json</C>), then add Modular Avatar and Mirika VRChat Shell to an Avatars project.
                   Use Unity 2022.3, Avatars SDK 3.7.0 or later, and Modular Avatar 1.10.0 or later.
                 </>,
                 <>

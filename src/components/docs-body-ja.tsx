@@ -187,7 +187,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               <C>/summon</C> で相方が並び、二人の掛け合いになります。帰すのは <C>/dismiss</C>。
               相方の身体は <C>/partner shell</C> で別に選べます(VRM / Live2D / MMD)。
             </P>
-            <H3>VRChat 用プレハブの配置（未公開の検証版 0.1.0）</H3>
+            <H3>VRChat 用プレハブの配置（検証版 0.1.0）</H3>
             <P>
               Mirika VRChat Shell の初期表示は Unity 標準の球です。
               <B>コマネとチセはデスクトップ版専用です。</B>VRChat 用パッケージへの同梱や、モデル単体・素材としての再配布はできません。
@@ -195,7 +195,11 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             <Steps
               items={[
                 <>
-                  公開後、VRChat Creator Companion（VCC）の Avatars プロジェクトに Modular Avatar と Mirika VRChat Shell を追加します。
+                  VCC に{' '}
+                  <A href="https://modular-avatar.nadena.dev/ja/docs/intro" blank>
+                    Modular Avatar
+                  </A>{' '}
+                  と <A href="https://vpm.mirika.dev/" blank>Mirika の公式 VPM リポジトリ</A>（手動登録用 URL: <C>https://vpm.mirika.dev/index.json</C>）を登録し、Avatars プロジェクトに Modular Avatar と Mirika VRChat Shell を追加します。
                   Unity 2022.3、Avatars SDK 3.7.0 以上、Modular Avatar 1.10.0 以上を使います。
                 </>,
                 <>

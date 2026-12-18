@@ -175,7 +175,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               <C>/summon</C>으로 파트너가 나란히 서고, 두 사람이 주고받는 대화가 됩니다. 돌려보내는 것은 <C>/dismiss</C>.
               파트너의 몸은 <C>/partner shell</C>로 따로 고를 수 있습니다(VRM / Live2D / MMD).
             </P>
-            <H3>VRChat 프리팹 설치하기(미공개 테스트 버전 0.1.0)</H3>
+            <H3>VRChat 프리팹 설치하기(테스트 버전 0.1.0)</H3>
             <P>
               Mirika VRChat Shell은 처음에 Unity 기본 구체로 표시됩니다.
               <B>Komane와 Chise는 데스크톱 버전에만 포함됩니다.</B> VRChat 패키지에 넣거나 개별 모델 또는 소재로 재배포할 수 없습니다.
@@ -183,7 +183,11 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             <Steps
               items={[
                 <>
-                  패키지가 공개되면 VRChat Creator Companion(VCC)의 Avatars 프로젝트에 Modular Avatar와 Mirika VRChat Shell을 추가합니다.
+                  VRChat Creator Companion(VCC)에{' '}
+                  <A href="https://modular-avatar.nadena.dev/docs/intro" blank>
+                    Modular Avatar
+                  </A>{' '}
+                  저장소와 <A href="https://vpm.mirika.dev/" blank>Mirika 공식 VPM 저장소</A>(수동 추가용 URL: <C>https://vpm.mirika.dev/index.json</C>)를 등록한 뒤, Avatars 프로젝트에 Modular Avatar와 Mirika VRChat Shell을 추가합니다.
                   Unity 2022.3, Avatars SDK 3.7.0 이상, Modular Avatar 1.10.0 이상을 사용하세요.
                 </>,
                 <>

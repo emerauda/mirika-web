@@ -175,7 +175,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               用 <C>/summon</C> 让搭档并肩站好,变成两人你一言我一语的互动。送她回去用 <C>/dismiss</C>。
               搭档的身体可用 <C>/partner shell</C> 另行选择(VRM / Live2D / MMD)。
             </P>
-            <H3>安装 VRChat 预制体（未发布的测试版 0.1.0）</H3>
+            <H3>安装 VRChat 预制体（测试版 0.1.0）</H3>
             <P>
               Mirika VRChat Shell 默认显示 Unity 自带的球体。
               <B>Komane 和 Chise 仅随桌面版提供。</B>请勿将它们打包进 VRChat 软件包，也不得将其作为独立模型或素材再分发。
@@ -183,7 +183,11 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             <Steps
               items={[
                 <>
-                  软件包发布后，在 VRChat Creator Companion（VCC）的 Avatars 项目中添加 Modular Avatar 和 Mirika VRChat Shell。
+                  在 VRChat Creator Companion（VCC）中注册{' '}
+                  <A href="https://modular-avatar.nadena.dev/docs/intro" blank>
+                    Modular Avatar
+                  </A>{' '}
+                  仓库和<A href="https://vpm.mirika.dev/" blank>Mirika 官方 VPM 仓库</A>（手动添加用 URL：<C>https://vpm.mirika.dev/index.json</C>），然后在 Avatars 项目中添加 Modular Avatar 和 Mirika VRChat Shell。
                   请使用 Unity 2022.3、Avatars SDK 3.7.0 或更高版本，以及 Modular Avatar 1.10.0 或更高版本。
                 </>,
                 <>
