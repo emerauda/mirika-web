@@ -346,7 +346,7 @@ export function buildCommandGroups(
         },
         {
           name: "audio",
-          arg: "番号|名前|default",
+          arg: T("番号|名前|default", "number|name|default", "编号|名称|default", "編號|名稱|default", "번호|이름|default"),
           help: T(
             "声の出力先(仮想ケーブル等)",
             "Where the voice comes out (virtual cables, etc.)",
@@ -448,17 +448,19 @@ export function buildCommandGroups(
             "on|off|share ear|caption|voice|idle on|off|test|sleep on|off|diary|status",
             "on|off|share ear|caption|voice|idle on|off|test|sleep on|off|diary|status",
           ),
+          since: "0.6.9",
           help: T(
-            "VRChat アバター連携(Chatbox共有・おやすみ・日記・VRAM=0 ガード)",
-            "VRChat avatar link (Chatbox sharing, sleep mode, outing diary, zero-VRAM guard)",
-            "VRChat 虚拟形象联动(Chatbox共享・睡眠模式・外出日记・显存零占用保护)",
-            "VRChat 虛擬形象聯動(Chatbox共享・睡眠模式・外出日記・顯存零佔用保護)",
-            "VRChat 아바타 연동(Chatbox 공유·취침 모드·외출 일기·VRAM 0 가드)",
+            "VRChat アバター連携(Chatbox共有・おやすみ・日記・内蔵 LLM 解放ガード)",
+            "VRChat avatar link (Chatbox sharing, sleep mode, outing diary, embedded-LLM unload guard)",
+            "VRChat 虚拟形象联动(Chatbox共享・睡眠模式・外出日记・内置 LLM 显存释放保护)",
+            "VRChat 虛擬形象聯動(Chatbox共享・睡眠模式・外出日記・內建 LLM 顯存釋放保護)",
+            "VRChat 아바타 연동(Chatbox 공유·취침 모드·외출 일기·내장 LLM 해제 가드)",
           ),
         },
         {
           name: "sleep",
           arg: T("on|off|status", "on|off|status", "on|off|status", "on|off|status", "on|off|status"),
+          since: "0.6.9",
           help: T(
             "おやすみモード(睡眠中は入退室・通知以外を黙る)",
             "Sleep mode (stays quiet while sleeping except join/leave and alerts)",
@@ -552,7 +554,13 @@ export function buildCommandGroups(
         },
         {
           name: "size",
-          arg: "<小|中|大|特大|巨大|極大 or 幅x高>",
+          arg: T(
+            "<小|中|大|特大|巨大|極大 or 幅x高>",
+            "<small|medium|large|xl|2xl|3xl or WxH>",
+            "<小|中|大|特大|巨大|极大 or 宽x高>",
+            "<小|中|大|特大|巨大|極大 or 寬x高>",
+            "<소|중|대|특대|거대|극대 or 너비x높이>",
+          ),
           help: T("ウィンドウサイズ", "Window size", "窗口大小", "視窗大小", "창 크기"),
         },
         {
@@ -745,11 +753,11 @@ export function buildCommandGroups(
           name: "screen",
           arg: "watch on|off",
           help: T(
-            "いまの画面を見てもらう(「画面を見て」でも可)。watch で見守り(オプトイン)",
-            "Have them look at the current screen (“look at my screen” works too). watch turns on screen watch (opt-in)",
-            "让这孩子看看当前屏幕(说“看看屏幕”也行)。watch 开启守望(自愿开启)",
-            "讓這孩子看看目前螢幕(說「看看螢幕」也行)。watch 開啟守望(自願開啟)",
-            "지금 화면을 봐 달라고 하기(“화면 봐 줘”도 가능). watch 로 지켜보기(옵트인)",
+            "いまの画面を見てもらう(「画面を見て」でも可)。watch で見守り(無料・既定ローカル、/screen cloud on でクラウド送信可)",
+            "Have them look at the current screen (“look at my screen” works too). watch turns on screen watch (Free, local by default; /screen cloud on allows cloud sending)",
+            "让这孩子看看当前屏幕(说“看看屏幕”也行)。watch 开启守望(免费・默认本地，/screen cloud on 可发往云端)",
+            "讓這孩子看看目前螢幕(說「看看螢幕」也行)。watch 開啟守望(免費・預設本機，/screen cloud on 可傳往雲端)",
+            "지금 화면을 봐 달라고 하기(“화면 봐 줘”도 가능). watch 로 지켜보기(무료·기본 로컬, /screen cloud on으로 클라우드 전송 가능)",
           ),
         },
         {
@@ -767,11 +775,11 @@ export function buildCommandGroups(
           name: "attach",
           arg: "",
           help: T(
-            "ファイルを添えて指示する(📎ボタン。画像・テキスト)",
-            "Attach a file to your request (📎 button; images and text)",
-            "附上文件下指示(📎按钮。图像、文本)",
-            "附上檔案下指示(📎按鈕。圖像、文字)",
-            "파일을 곁들여 지시하기(📎버튼. 이미지, 텍스트)",
+            "ファイルを添えて指示する(📎ボタン。テキスト・Markdown・PDF・Office・画像)",
+            "Attach a file to your request (📎 button; text, Markdown, PDF, Office docs, images)",
+            "附上文件下指示(📎按钮。文本、Markdown、PDF、Office、图像)",
+            "附上檔案下指示(📎按鈕。文字、Markdown、PDF、Office、圖像)",
+            "파일을 곁들여 지시하기(📎버튼. 텍스트, Markdown, PDF, Office, 이미지)",
           ),
         },
         {
@@ -917,11 +925,11 @@ export function buildCommandGroups(
             "export <암호> | import <암호> | import-memory <암호> | cloud <암호> | cloud off | identity on|off | off",
           ),
           help: T(
-            "記憶と人格を暗号化して移す。import-memory は記憶だけ。自動同期は共有フォルダなら無料、預かり棚は個人 Pro または組織の端末キーが必要。/sync off は開発版で追加",
-            "Transfer encrypted memories and persona. import-memory keeps your current persona. Folder sync is free. Hosted sync needs personal Pro or an organization device key. /sync off is in development.",
-            "加密迁移记忆和人格。import-memory 只导入记忆。共享文件夹同步免费，托管同步需个人 Pro 或组织设备密钥。/sync off 仅限开发版。",
-            "加密移轉記憶和人格。import-memory 只匯入記憶。共用資料夾同步免費，代管同步需要個人 Pro 或組織裝置金鑰。/sync off 僅限開發版。",
-            "기억과 인격을 암호화해 옮깁니다. import-memory는 기억만 가져옵니다. 공유 폴더 동기화는 무료이며 호스팅 동기화에는 개인 Pro 또는 조직 기기 키가 필요합니다. /sync off는 개발 버전에서만 쓸 수 있습니다.",
+            "記憶と人格を暗号化して移す。import-memory は記憶だけ。自動同期は共有フォルダなら無料、預かり棚は個人 Pro または組織の端末キーが必要。/sync off は 0.6.9-beta.13+ で追加",
+            "Transfer encrypted memories and persona. import-memory keeps your current persona. Folder sync is free. Hosted sync needs personal Pro or an organization device key. /sync off added in 0.6.9-beta.13+.",
+            "加密迁移记忆和人格。import-memory 只导入记忆。共享文件夹同步免费，托管同步需个人 Pro 或组织设备密钥。/sync off 自 0.6.9-beta.13 起可用。",
+            "加密移轉記憶和人格。import-memory 只匯入記憶。共用資料夾同步免費，代管同步需要個人 Pro 或組織裝置金鑰。/sync off 自 0.6.9-beta.13 起可用。",
+            "기억과 인격을 암호화해 옮깁니다. import-memory는 기억만 가져옵니다. 공유 폴더 동기화는 무료이며 호스팅 동기화에는 개인 Pro 또는 조직 기기 키가 필요합니다. /sync off는 0.6.9-beta.13 이상에서 사용할 수 있습니다.",
           ),
         },
         {

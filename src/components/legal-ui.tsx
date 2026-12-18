@@ -24,7 +24,7 @@ export function Ul({ children }: { children: ReactNode }) {
 }
 
 /** 最終更新日。内容を変えたときだけ改める(翻訳の追加は内容の変更ではない) */
-const UPDATED = { ja: '2026年7月28日', en: 'July 28, 2026', zh: '2026年7月28日', ko: '2026년 7월 28일' };
+const UPDATED = { ja: '2026年12月18日', en: 'December 18, 2026', zh: '2026年12月18日', ko: '2026년 12월 18일' };
 
 export function Shell({ title, children }: { title: string; children: ReactNode }) {
   const { lang } = useLang();

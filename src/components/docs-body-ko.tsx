@@ -175,7 +175,10 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               <C>/summon</C>으로 파트너가 나란히 서고, 두 사람이 주고받는 대화가 됩니다. 돌려보내는 것은 <C>/dismiss</C>.
               파트너의 몸은 <C>/partner shell</C>로 따로 고를 수 있습니다(VRM / Live2D / MMD).
             </P>
-            <H3>VRChat 프리팹 설치하기(테스트 버전 0.1.0)</H3>
+            <H3>
+              VRChat 프리팹 설치하기(테스트 버전 0.1.0)
+              <Since v="0.6.9" />
+            </H3>
             <P>
               Mirika VRChat Shell은 처음에 Unity 기본 구체로 표시됩니다.
               <B>Komane와 Chise는 데스크톱 버전에만 포함됩니다.</B> VRChat 패키지에 넣거나 개별 모델 또는 소재로 재배포할 수 없습니다.
@@ -207,6 +210,10 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             <P>
               VRChat에서 자막을 공개할 때는 답변을 기다리는 동안 「생각 중…」을 띄우고, VOICEVOX·AivisSpeech 목소리에는 크레딧도 함께 표시합니다(각 약관 표기에 맞게 자동 보정). 전용 크레딧 줄을 지원하는 아바타에서는 말풍선 바깥 2단 표시와 <B>Mirika → Credit Right</B> 좌우 전환을 지원합니다.
             </P>
+            <Note>
+              VRChat 연동 중 <C>vram-guard</C>가 내장 LLM을 즉시 해제(실측 23~27 ms)하고 3D 렌더 루프를 일시 중지합니다.
+              다만 알려진 제약으로 같은 GPU 위에 Electron의 <C>gpu-process</C>(약 2,047.4 MB)와 <C>VideoCaptureService</C>(약 16.3 MB)의 상주 메모리가 남습니다.
+            </Note>
           </section>
 
           {/* --- 人格と記憶 --- */}
@@ -266,7 +273,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <Note>
               자동 동기화를 사용하면 암호 문구가 기기에 저장될 수 있습니다. 0.6.9-beta.11에서는 OS 키링을 사용할 수 없을 때 평문으로 저장될 수 있습니다.
-              미공개 개발 버전에서는 암호화할 수 없는 문구를 앱을 종료할 때까지만 보관합니다.
+              0.6.9-beta.13 이상에서는 암호화할 수 없는 문구를 앱을 종료할 때까지만 보관합니다.
             </Note>
             <Shot src="/shots/settings-sync.webp" alt="상세 설정의 기억 동기화. 암호 문구, 내보내기와 불러오기, 기억을 두는 곳" caption={<>상세 설정의 "기억 동기화". 내보내기·불러오기·두는 곳의 선택은 여기에서도 조작할 수 있습니다</>} />
           </section>
@@ -385,9 +392,11 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               <B>선택지(◇)는 버튼으로 나오고 이름 입력은 채팅창에서 답합니다.</B>
               스크립트의 되부름(embed / raise)도 실행하므로 이야기와 절차가 실제로 진행되고,
               <B>그 아이의 기억은 지우지 않습니다</B>(종료 시 자기 사전에 저장하며, 배포물을 다시 넣어도 남습니다).
+            </P>
+            <H3>AI 두뇌로 갈아타기(비가역)</H3>
+            <P>
               <C>/classic ai &lt;이름&gt;</C>은 <B>AI 두뇌로 갈아타는 비가역 의식</B>입니다 —
               2단계 확인이 있고, .nar를 다시 넣어도 되돌아가지 않습니다(사전 파일은 지우지 않고 쓰지 않을 뿐).
-            
               사전에서 <B>말투와 1인칭을 증류해 이어받으므로</B>, 갈아탄 뒤에도 어투는 그 아이 그대로입니다. 확인은 버튼 클릭입니다.
             </P>
             <H3>고스트 간 커뮤니케이트</H3>
@@ -527,8 +536,8 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
           <section className="mb-16">
             <H2 id="pro">Pro와 라이선스</H2>
             <P>
-              본체는 무료로 쓸 수 있습니다(전용 라이선스의 프리웨어).
-              Pro는 한 번 구매하는 방식으로, <B>스트리머 모드·시나리오 라이터·인터넷 라디오·Spotify 연동·멀티 고스트·스마트홈·Discord 서버 기능·저희가 맡아 두는 기억 보관함</B>이 잠금 해제됩니다(각각의 내용은 <A href="https://pro.mirika.dev/">pro.mirika.dev</A>에).
+              본체는 무료로 쓸 수 있습니다(전용 라이선스의 프리웨어. 화면 상시 지켜보기 <C>/screen watch</C>도 무료·기본 로컬이며, <C>/screen cloud on</C>을 켠 경우에만 클라우드 두뇌로 전송됩니다).
+              Pro는 한 번 구매하는 방식으로, <B>스트리머 모드·시나리오 라이터·인터넷 라디오·Spotify 연동·멀티 고스트·스마트홈·원격 MCP 연결·Discord 서버 기능·저희가 맡아 두는 기억 보관함</B>이 잠금 해제됩니다(각각의 내용은 <A href="https://pro.mirika.dev/?lang=ko">pro.mirika.dev</A>에).
             </P>
             <Steps
               items={[
@@ -539,7 +548,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
                   에서 Pro를 구매합니다
                 </>,
                 <>
-                  <A href="https://pro.mirika.dev/">
+                  <A href="https://pro.mirika.dev/?lang=ko">
                     pro.mirika.dev
                   </A>{' '}
                   에 주문 번호와 주문 날짜를 입력해 라이선스 키를 받습니다
@@ -558,7 +567,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               등록한 좌석에 기기 키가 발급되고 조직의 관리 정책이 적용됩니다. 좌석은 <C>/org leave</C>로 반납합니다.
             </P>
             <Note>
-              <B>미공개 개발 버전</B>에서는 좌석 회수, 반납 또는 만료가 확인되면 조직의 클라우드 동기화를 중지합니다.
+              <B>0.6.9-beta.13 이상</B>에서는 좌석 회수, 반납 또는 만료가 확인되면 조직의 클라우드 동기화를 중지합니다.
               등록된 기기에서 <C>/pro &lt;유효한 개인 Pro 키&gt;</C> 또는 <C>/pro off</C>를 실행하면 기기 등록이 해제되고 좌석 반납 절차가 시작됩니다.
               기기의 기억과 클라우드에 저장된 파일, 폴더 동기화 설정은 유지됩니다.
               관리자에게 좌석 상태를 확인하세요. 좌석이 다시 활성화되면 조직 이름과 사용자 ID를 확인하고 ‘기억 동기화’에서 암호 문구를 다시 입력하세요.
@@ -604,16 +613,16 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               양방향 동기화를 사용하려면 양쪽에 동일한 개인 Pro 키를 등록하고 데스크톱 앱에서 <C>/todo sync on</C>을 실행하세요.
               기본값은 꺼짐입니다. 할 일만 동기화하며 대화와 기억은 전송하지 않습니다. <C>/todo sync off</C>로 중지할 수 있습니다.
             </P>
-            <H3>Discord에 조직 키 또는 기기 키 다시 연결하기(미공개 봇 업데이트)</H3>
+            <H3>Discord에 조직 키 또는 기기 키 다시 연결하기</H3>
             <P>
-              업데이트 후 기존 조직 키나 기기 키로 연결한 사용자는 <C>/verify</C>를 다시 실행하세요.
+              기존 조직 키나 기기 키로 연결했던 사용자는 본인이 <C>/verify</C>를 다시 실행하세요.
               조직의 키로 활성화한 서버에서는 관리자도 해당 서버에서 다시 연결해야 합니다.
               같은 조직과 사용자 ID로 기기를 다시 등록하면 원래의 Discord 계정으로 다시 연결해 이전 데이터를 이어서 쓸 수 있습니다.
             </P>
             <P>
-              업데이트된 봇은 조직의 계약이나 좌석을 확인할 수 없는 동안 조직 기능을 일시 중지합니다.
+              봇은 조직의 계약이나 좌석을 확인할 수 없는 동안 조직 기능을 일시 중지합니다.
               개인 TODO 동기화에 개인 Pro 키와 유효한 기기 키를 허용하며 공유 조직 키로는 개인 할 일을 직접 동기화할 수 없습니다.
-              데스크톱 버전 0.6.9-beta.11에서 TODO를 동기화하려면 개인 Pro 키가 필요합니다.
+              데스크톱 앱의 TODO 동기화에는 개인 Pro 키가 필요합니다.
               기존 개인 Pro 연결은 대부분 유지됩니다. 이전 서버 설정에서 연결을 확인할 수 없으면 관리자가 다시 연결하세요.
             </P>
             <H3>Discord에서 메시지 읽어 주기</H3>
@@ -648,7 +657,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             <H2 id="dev">개발자용</H2>
             <P>
               고스트를 만들어 배포하는 분·주변 도구에서 Mirika에게 말을 걸고 싶은 분을 위한 입구입니다.
-              사양의 자세한 내용은 리포지토리의 README에도 있습니다.
+              사양의 자세한 내용은 릴리스에 첨부된 <C>mirika-sdk.zip</C> 동봉 문서에도 있습니다.
             </P>
 
             <H3>고스트를 만들어 배포하기(.mirika)</H3>
@@ -659,7 +668,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <Note>
               v0.6.8과 v0.6.9-beta.11의 <C>mirika-sdk.zip</C>에는 <C>ghost-package.ts</C>가 빠져 있어
-              압축 파일만으로는 <C>mirika-package.mjs</C>를 실행할 수 없습니다. 아래 절차는 필요한 코드가 포함된 미공개 수정 버전용입니다.
+              압축 파일만으로는 <C>mirika-package.mjs</C>를 실행할 수 없습니다. 아래 절차는 필요한 코드가 포함된 0.6.9-beta.13 이상 버전용입니다.
             </Note>
             <Steps
               items={[

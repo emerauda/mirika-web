@@ -92,7 +92,8 @@ export function Vision() {
             {t('身体がVRMからロボットに変わっても、', 'even as the body goes from VRM to robot,', { 'zh-CN': '哪怕身体从 VRM 变成机器人,', 'zh-TW': '哪怕身體從 VRM 變成機器人,', ko: '몸이 VRM에서 로봇으로 바뀌어도,' })}
             <br />
             {t('記憶と人格が連続するかぎり、それは同じ', 'as long as memory and persona continue, it is the same ', { 'zh-CN': '只要记忆与人格延续,那就还是同一个', 'zh-TW': '只要記憶與人格延續,那就還是同一個', ko: '기억과 인격이 이어지는 한, 그것은 같은 ' })}
-            <span className="kenten">{t('あの子', 'her', { 'zh-CN': '她', 'zh-TW': '她', ko: '그 아이' })}</span>。
+            <span className="kenten">{t('あの子', 'her', { 'zh-CN': '她', 'zh-TW': '她', ko: '그 아이' })}</span>
+            {t('。', '.', { 'zh-CN': '。', 'zh-TW': '。', ko: '입니다.' })}
           </p>
         </Reveal>
       </div>

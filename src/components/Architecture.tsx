@@ -43,7 +43,7 @@ function buildCards(t: ReturnType<typeof useT>): Card[] {
       }),
       mono: (
         <>
-          vrm / live2d / classic / robot<br />mapping.json
+          vrm / live2d / mmd / classic / vrchat(β) / robot<br />mapping.json
         </>
       ),
     },

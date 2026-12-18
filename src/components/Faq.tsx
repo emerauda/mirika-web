@@ -107,22 +107,28 @@ export function Faq() {
       a: (
         <>
           {t(
-            '個人利用は Free です。会話も記憶も、秘書としての仕事も、ほとんどそのまま使えます(メールの見張りも、外からの知らせを受け取るのも Free)。買い切りの Pro がアンロックするのは、手のかかる外部連携と配信まわり——',
-            'Personal use is Free — conversation, memory and the secretary work are all there (mail watching and external notifications included). The one-time Pro unlocks the heavier integrations and streaming: ',
+            '個人利用は Free(¥0)です。会話も記憶も、秘書としての仕事も、画面の常時見守り(/screen watch)もそのまま使えます(メールの見張り・外からの知らせ・ローカル MCP も Free。BOOTH には開発支援版 ¥500 もあります)。買い切り ¥1,500 の Pro がアンロックするのは、手のかかる外部連携と配信まわり——',
+            'Personal use is Free (¥0) — conversation, memory, the secretary work, and always-on screen watching (/screen watch) are all there (mail watching, external notifications, and local stdio MCP included; a ¥500 Supporter edition is also on BOOTH). The one-time ¥1,500 Pro unlocks the heavier integrations and streaming: ',
             {
-              'zh-CN': '个人使用是 Free——对话、记忆、秘书工作基本都能直接用(盯邮件、接收外部通知也是 Free)。买断制的 Pro 解锁的是费工夫的外部联动和直播:',
-              'zh-TW': '個人使用是 Free——對話、記憶、秘書工作基本都能直接用(盯郵件、接收外部通知也是 Free)。買斷制的 Pro 解鎖的是費工夫的外部連動和直播:',
-              ko: '개인 사용은 Free입니다 — 대화도 기억도 비서 일도 거의 그대로 쓸 수 있습니다(메일 감시와 외부 알림 수신도 Free). 買い切り Pro가 여는 것은 손이 많이 가는 외부 연동과 방송 쪽:',
+              'zh-CN': '个人使用是 Free(¥0)——对话、记忆、秘书工作和屏幕常驻守望(/screen watch)都能直接用(盯邮件、接收外部通知、本地 MCP 也是 Free;BOOTH 上也有 ¥500 的开发支援版)。买断 ¥1,500 的 Pro 解锁的是费工夫的外部联动和直播:',
+              'zh-TW': '個人使用是 Free(¥0)——對話、記憶、秘書工作和螢幕常駐守望(/screen watch)都能直接用(盯郵件、接收外部通知、本機 MCP 也是 Free;BOOTH 上也有 ¥500 的開發支援版)。買斷 ¥1,500 的 Pro 解鎖的是費工夫的外部連動和直播:',
+              ko: '개인 사용은 Free(¥0)입니다 — 대화도 기억도 비서 일도 화면 상시 지켜보기(/screen watch)도 그대로 쓸 수 있습니다(메일 감시·외부 알림 수신·로컬 MCP도 Free. BOOTH에 ¥500 개발 후원판도 있습니다). 일회성 구매 ¥1,500 Pro가 여는 것은 손이 많이 가는 외부 연동과 방송 쪽: ',
             },
           )}
           <strong>{t('配信', 'streaming', { 'zh-CN': '直播', 'zh-TW': '直播', ko: '방송' })}</strong>
           {t('(この子が番組を持つ / あなたの配信を手伝う)、', ' (she hosts, or she helps yours), ', { 'zh-CN': '(她自己开节目/帮你的直播)、', 'zh-TW': '(她自己開節目/幫你的直播)、', ko: '(직접 진행/당신의 방송을 도움), ' })}
-          <strong>{t('シナリオライター', 'the scenario writer', { 'zh-CN': '脚本写手', 'zh-TW': '腳本寫手', ko: '시나리오 라이터' })}</strong>、
-          <strong>{t('ネットラジオと Spotify', 'net radio and Spotify', { 'zh-CN': '网络电台与 Spotify', 'zh-TW': '網路電台與 Spotify', ko: '넷 라디오와 Spotify' })}</strong>、
-          <strong>{t('マルチゴースト', 'multi-ghost', { 'zh-CN': '多幽灵', 'zh-TW': '多幽靈', ko: '멀티 고스트' })}</strong>、
-          <strong>{t('スマートホーム', 'smart home', { 'zh-CN': '智能家居', 'zh-TW': '智慧家庭', ko: '스마트홈' })}</strong>、
+          <strong>{t('シナリオライター', 'the scenario writer', { 'zh-CN': '脚本写手', 'zh-TW': '腳本寫手', ko: '시나리오 라이터' })}</strong>
+          {t('、', ', ', { 'zh-CN': '、', 'zh-TW': '、', ko: ', ' })}
+          <strong>{t('ネットラジオと Spotify', 'net radio and Spotify', { 'zh-CN': '网络电台与 Spotify', 'zh-TW': '網路電台與 Spotify', ko: '넷 라디오와 Spotify' })}</strong>
+          {t('、', ', ', { 'zh-CN': '、', 'zh-TW': '、', ko: ', ' })}
+          <strong>{t('マルチゴースト', 'multi-ghost', { 'zh-CN': '多幽灵', 'zh-TW': '多幽靈', ko: '멀티 고스트' })}</strong>
+          {t('、', ', ', { 'zh-CN': '、', 'zh-TW': '、', ko: ', ' })}
+          <strong>{t('スマートホーム', 'smart home', { 'zh-CN': '智能家居', 'zh-TW': '智慧家庭', ko: '스마트홈' })}</strong>
+          {t('、', ', ', { 'zh-CN': '、', 'zh-TW': '、', ko: ', ' })}
+          <strong>{t('リモート MCP 接続', 'remote MCP servers', { 'zh-CN': '远程 MCP 连接', 'zh-TW': '遠端 MCP 連線', ko: '원격 MCP 연결' })}</strong>
+          {t('、', ', ', { 'zh-CN': '、', 'zh-TW': '、', ko: ', ' })}
           <strong>{t('Discord 連携', 'the Discord link', { 'zh-CN': 'Discord 联动', 'zh-TW': 'Discord 連動', ko: 'Discord 연동' })}</strong>
-          {t('(自分のサーバーに呼ぶ・読み上げ・音声会話)', ' (invite her to your server, reading aloud, voice chat)', { 'zh-CN': '(叫到自己的服务器・朗读・语音对话)', 'zh-TW': '(叫到自己的伺服器・朗讀・語音對話)', ko: '(내 서버로 부르기·낭독·음성 대화)' })}
+          {t('(自分のサーバーに呼ぶ・個人 TODO 同期・読み上げ・音声会話)', ' (invite her to your server, personal TODO sync, reading aloud, voice chat)', { 'zh-CN': '(叫到自己的服务器・个人 TODO 同步・朗读・语音对话)', 'zh-TW': '(叫到自己的伺服器・個人 TODO 同步・朗讀・語音對話)', ko: '(내 서버로 부르기·개인 TODO 동기화·낭독·음성 대화)' })}
           {t('、そして', ', and ', { 'zh-CN': ',以及', 'zh-TW': ',以及', ko: ', 그리고 ' })}
           <strong>
             {t('記憶の置き場をこちらで預かる', 'a hosted home for memory sync', { 'zh-CN': '由我们托管的记忆存放处', 'zh-TW': '由我們託管的記憶存放處', ko: '기억 보관소를 맡아 두는 것' })}
@@ -156,12 +162,12 @@ export function Faq() {
         ko: '대화나 화면 내용이 어딘가로 전송되나요?',
       }),
       a: t(
-        '既定では一切送信されません。スクリーン理解もローカルVLMで完結し、しかも既定オフです。クラウドAIを有効にした場合のみ、会話に必要な断片が送られます。テレメトリはありません。Discord 連携も同じ考え方で、既定はオフ——オンにしても外に出るのはタスクだけで、会話や記憶は端末に残ります(Discord 側の音声会話も、聞いた声は文字にした瞬間に捨てます)。',
-        'By default, nothing. Screen understanding runs on a local VLM and is off by default anyway. Only if you enable a cloud AI are the fragments needed for the conversation sent. There is no telemetry. The Discord link follows the same rule — off by default, and even when on, only tasks leave the machine; conversations and memory stay put (and on the Discord side, audio is discarded the moment it becomes text).',
+        '既定では一切送信されません。スクリーン理解もローカルVLMで完結し、しかも既定オフです(/screen cloud on を有効にした場合のみクラウド頭脳へ送られます)。クラウドAIを有効にした場合のみ、会話に必要な断片が送られます。テレメトリはありません。Discord 連携も同じ考え方で、既定はオフ——オンにしても外に出るのはタスクだけで、会話や記憶は端末に残ります(Discord 側の音声会話も、聞いた声は文字にした瞬間に捨てます)。',
+        'By default, nothing. Screen understanding runs on a local VLM and is off by default anyway (screenshots only go to a cloud brain if you explicitly run /screen cloud on). Only if you enable a cloud AI are the fragments needed for the conversation sent. There is no telemetry. The Discord link follows the same rule — off by default, and even when on, only tasks leave the machine; conversations and memory stay put (and on the Discord side, audio is discarded the moment it becomes text).',
         {
-          'zh-CN': '默认一概不发送。屏幕理解也由本地 VLM 完成,而且默认关闭。只有启用云端 AI 时,才会发送对话所需的片段。没有遥测。Discord 联动也是同样的思路——默认关闭,即使打开,出去的也只有任务,对话与记忆留在本机(Discord 侧的语音对话,听到的声音在转成文字的那一刻即被丢弃)。',
-          'zh-TW': '預設一概不傳送。螢幕理解也由本地 VLM 完成,而且預設關閉。只有啟用雲端 AI 時,才會傳送對話所需的片段。沒有遙測。Discord 連動也是同樣的思路——預設關閉,即使打開,出去的也只有任務,對話與記憶留在本機(Discord 側的語音對話,聽到的聲音在轉成文字的那一刻即被丟棄)。',
-          ko: '기본값으로는 일절 전송되지 않습니다. 화면 이해도 로컬 VLM으로 끝나고, 게다가 기본 꺼짐입니다. 클라우드 AI를 켰을 때만 대화에 필요한 조각이 전송됩니다. 텔레메트리는 없습니다. Discord 연동도 같은 사고방식으로 기본은 꺼짐 — 켜도 밖으로 나가는 것은 태스크뿐이고 대화와 기억은 기기에 남습니다(Discord 쪽 음성 대화도 들은 목소리는 텍스트가 되는 순간 버립니다).',
+          'zh-CN': '默认一概不发送。屏幕理解也由本地 VLM 完成,而且默认关闭(仅在明确启用 /screen cloud on 时才会发往云端头脑)。只有启用云端 AI 时,才会发送对话所需的片段。没有遥测。Discord 联动也是同样的思路——默认关闭,即使打开,出去的也只有任务,对话与记忆留在本机(Discord 侧的语音对话,听到的声音在转成文字的那一刻即被丢弃)。',
+          'zh-TW': '預設一概不傳送。螢幕理解也由本地 VLM 完成,而且預設關閉(僅在明確啟用 /screen cloud on 時才會傳往雲端頭腦)。只有啟用雲端 AI 時,才會傳送對話所需的片段。沒有遙測。Discord 連動也是同樣的思路——預設關閉,即使打開,出去的也只有任務,對話與記憶留在本機(Discord 側的語音對話,聽到的聲音在轉成文字的那一刻即被丟棄)。',
+          ko: '기본값으로는 일절 전송되지 않습니다. 화면 이해도 로컬 VLM으로 끝나고, 게다가 기본 꺼짐입니다(/screen cloud on을 명시적으로 켠 경우에만 클라우드 두뇌로 전송됩니다). 클라우드 AI를 켰을 때만 대화에 필요한 조각이 전송됩니다. 텔레메트리는 없습니다. Discord 연동도 같은 사고방식으로 기본은 꺼짐 — 켜도 밖으로 나가는 것은 태스크뿐이고 대화와 기억은 기기에 남습니다(Discord 쪽 음성 대화도 들은 목소리는 텍스트가 되는 순간 버립니다).',
         },
       ),
     },

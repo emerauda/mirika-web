@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Download as DownloadIcon, Monitor, Command, HardDrive, Puzzle, Crown, FlaskConical, Clapperboard, Wrench, FileText } from 'lucide-react';
 import { Kicker } from './ui';
 import { Reveal, MagneticLink } from './primitives';
-import { t5, useT } from '../i18n';
+import { proUrl, t5, useLang, useT } from '../i18n';
 import { assetIn, RELEASES, type Release } from '../releases';
 import { cachedDownloads, refreshDownloads } from '../downloads';
 
@@ -49,6 +49,7 @@ function Extras({ release, preview = false }: { release: Release | null; preview
 }
 
 export function Download() {
+  const { lang } = useLang();
   const t = useT();
   const platformNote = (note: string): string => {
     if (note === 'installer')
@@ -192,11 +193,15 @@ export function Download() {
                 {
                   step: '02',
                   title: t('頭脳をつなぐ', 'Connect a brain', { 'zh-CN': '接上头脑', 'zh-TW': '接上頭腦', ko: '두뇌 연결' }),
-                  desc: t('右クリック→「頭脳をダウンロード」。この PC に載る大きさを自動で選びます。Ollama / LM Studio があれば検出して繋がります', 'Right-click → "Download brain". It picks a model sized for this PC. Ollama / LM Studio are detected automatically if running.', {
-                    'zh-CN': '右键 →「下载大脑」。会自动选择适合这台电脑的模型。若在运行 Ollama / LM Studio 也会自动检测并连接。',
-                    'zh-TW': '右鍵 →「下載大腦」。會自動選擇適合這台電腦的模型。若在執行 Ollama / LM Studio 也會自動偵測並連線。',
-                    ko: '우클릭 → "두뇌 다운로드". 이 PC에 맞는 크기를 자동으로 고릅니다. Ollama / LM Studio가 있으면 자동 감지해 연결됩니다.',
-                  }),
+                  desc: t(
+                    '右クリック→「頭脳(LLM)」→「内蔵エンジン」→「頭脳をダウンロード」。この PC に載る大きさを自動で選びます。Ollama / LM Studio があれば検出して繋がります',
+                    'Right-click → "Brain (LLM)" → "Built-in engine" → "Download brain". It picks a model sized for this PC. Ollama / LM Studio are detected automatically if running.',
+                    {
+                      'zh-CN': '右键 →「大脑(LLM)」→「内置引擎」→「下载大脑」。会自动选择适合这台电脑的模型。若在运行 Ollama / LM Studio 也会自动检测并连接。',
+                      'zh-TW': '右鍵 →「大腦(LLM)」→「內建引擎」→「下載大腦」。會自動選擇適合這台電腦的模型。若在執行 Ollama / LM Studio 也會自動偵測並連線。',
+                      ko: '우클릭 → "두뇌(LLM)" → "내장 엔진" → "두뇌 다운로드". 이 PC에 맞는 크기를 자동으로 고릅니다. Ollama / LM Studio가 있으면 자동 감지해 연결됩니다.',
+                    },
+                  ),
                 },
                 {
                   step: '03',
@@ -232,7 +237,7 @@ export function Download() {
         <Reveal className="flex flex-wrap items-center gap-4">
           <Extras release={stable} />
           <MagneticLink
-            href="https://pro.mirika.dev/"
+            href={proUrl(lang)}
             target="_blank"
             rel="noopener"
             className="btn-hard inline-flex items-center gap-2 bg-gradient-to-r from-sakura-lite to-iris text-plum px-5 py-3 font-bold text-sm"
@@ -261,11 +266,11 @@ export function Download() {
             {[stable, beta].some((r) => r && ['v0.6.8', 'v0.6.9-beta.11'].includes(r.tag_name) && assetIn(r, 'sdk')) && (
               <span className="block mt-1">
                 {T(
-                  '0.6.8 と 0.6.9-beta.11 の SDK には必要なファイルが欠けており、ZIP 単体では梱包コマンドを使えません。',
-                  'The SDK ZIPs for 0.6.8 and 0.6.9-beta.11 lack a file required by the packaging command.',
-                  '0.6.8 和 0.6.9-beta.11 的 SDK 压缩包缺少打包命令所需的文件，无法单独运行该命令。',
-                  '0.6.8 和 0.6.9-beta.11 的 SDK 壓縮檔缺少打包指令所需的檔案，無法單獨執行該指令。',
-                  '0.6.8과 0.6.9-beta.11의 SDK ZIP에는 필수 파일이 빠져 있어 압축을 풀어도 패키징 명령을 실행할 수 없습니다.',
+                  '0.6.8 と 0.6.9-beta.11 の SDK には必要なファイルが欠けており、ZIP 単体では梱包コマンドを使えません（0.6.9-beta.13 以降の SDK で ZIP 単体実行に対応済みです）。',
+                  'The SDK ZIPs for 0.6.8 and 0.6.9-beta.11 lack a file required by the packaging command (fixed in 0.6.9-beta.13+ so the ZIP runs standalone).',
+                  '0.6.8 和 0.6.9-beta.11 的 SDK 压缩包缺少打包命令所需的文件，无法单独运行该命令（已在 0.6.9-beta.13 及之后版本的 SDK 中修复，可独立运行）。',
+                  '0.6.8 和 0.6.9-beta.11 的 SDK 壓縮檔缺少打包指令所需的檔案，無法單獨執行該指令（已在 0.6.9-beta.13 及之後版本的 SDK 中修復，可獨立執行）。',
+                  '0.6.8과 0.6.9-beta.11의 SDK ZIP에는 필수 파일이 빠져 있어 압축을 풀어도 패키징 명령을 실행할 수 없습니다(0.6.9-beta.13 이상 SDK에서는 단독 실행이 지원됩니다).',
                 )}
               </span>
             )}

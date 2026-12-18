@@ -1,4 +1,4 @@
-import { A, B, H2, H3, Note, P, Ul } from './legal-ui';
+import { A, B, C, H2, H3, Note, P, Ul } from './legal-ui';
 
 /** 法務文書の本文(簡体字中国語)。日本語正文は legal-body-ja.tsx —— 構成はそちらに揃える。 */
 
@@ -32,9 +32,9 @@ export function PrivacyBodyZhCn() {
 
       <H3>云端的头脑(可选)</H3>
       <P>
-        如果选择 ChatGPT・Claude・Gemini 等作为头脑,
+        如果选择 ChatGPT・Claude・Gemini・Grok・OpenRouter・自定义 OpenAI 兼容 LLM 或订阅制 CLI(Claude Code・Antigravity・Codex)作为头脑,
         <B>你的发言和上下文会被发送给该提供方</B>
-        。相关处理遵循该提供方的条款。默认是本地的头脑,这项功能只在你明确选择时才会运行。
+        (屏幕截图仅在明确启用 <C>/screen cloud on</C> 时才发往外部)。相关处理遵循该提供方的条款。默认是本地的头脑,这项功能只在你明确选择时才会运行。
       </P>
 
       <H3>记忆的同步(可选)</H3>
@@ -68,7 +68,11 @@ export function PrivacyBodyZhCn() {
 
       <H3>外部服务的联动(可选)</H3>
       <P>
-        连接 Gmail・日历・Drive 等服务后,会从你的设备直接访问该提供方。认证信息在设备内加密保存,不经过我们的服务器。
+        连接 Gmail・日历・Drive・远程 MCP 服务器等服务后,会从你的设备直接访问该目标地址。认证信息在设备内加密保存,不经过我们的服务器。
+      </P>
+      <P>
+        如果绑定了由 Mirika Project 运营的 Discord Bot(可选),Bot 会将密钥指纹、服务器设置、对话记忆(仅在你开启时)与 TODO 保存在 Cloudflare(Workers KV / Vectorize)中。对话记忆可随时通过「全部忘记」按钮删除,语音频道音频会在转写为文字后立即丢弃。
+        VRChat 联动(<C>/vrchat on</C>)通过设备本地 UDP(OSC)与 VRChat 通信,仅在开启共享时将字幕或语音发送给 VRChat(发送的内容将依 VRChat 条款展示或播放给同房间的其他参与者)。
       </P>
 
       <H2 id="org">在组织中使用时</H2>
@@ -151,6 +155,7 @@ export function TermsBodyZhCn() {
       </P>
       <Note>
         医疗・法律・金融等需要专业判断的事项,请不要把本软件的回应当作建议来使用。
+        检测到痛苦情绪时显示的求助窗口卡片提供公共援助与紧急联络方式,并非医疗或心理咨询等专业建议,且无法检测所有表达。
       </Note>
 
       <H2 id="prohibited">3. 禁止事项</H2>
@@ -163,7 +168,7 @@ export function TermsBodyZhCn() {
 
       <H2 id="assets">4. 关于你带入的素材</H2>
       <P>
-        VRM・Live2D 模型、角色卡、语音、乐曲等你带入的素材,其使用条件请遵循各自提供方的规定。
+        VRM・Live2D・MMD(.pmx / .vmd)模型、伺か外壳 / .nar、角色卡、语音、乐曲等你带入的素材,其使用条件请遵循各自提供方的规定(此外,随附的 Komane 与 Chise 仅限桌面版使用)。
         <B>
           能在本软件中使用,并不意味着可以自由使用该素材。
         </B>

@@ -19,10 +19,15 @@ export const LANGS: Array<{ code: Lang; label: string }> = [
 
 const STORAGE_KEY = 'mirika.lang';
 
-function detectLang(): Lang {
+function detectLang(): { lang: Lang; explicit: boolean } {
+  if (typeof location !== 'undefined') {
+    const q = new URLSearchParams(location.search).get('lang');
+    const exact = q ? LANGS.find((l) => l.code.toLowerCase() === q.toLowerCase()) : undefined;
+    if (exact) return { lang: exact.code, explicit: true };
+  }
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && LANGS.some((l) => l.code === saved)) return saved as Lang;
+    if (saved && LANGS.some((l) => l.code === saved)) return { lang: saved as Lang, explicit: false };
   } catch {
     /* プライベートモード等。ブラウザ検出へ */
   }
@@ -31,15 +36,15 @@ function detectLang(): Lang {
   const prefs = [...(navigator.languages ?? []), navigator.language].filter(Boolean);
   for (const raw of prefs) {
     const tag = raw.toLowerCase();
-    if (tag.startsWith('ja')) return 'ja';
-    if (tag.startsWith('ko')) return 'ko';
-    if (tag.startsWith('en')) return 'en';
+    if (tag.startsWith('ja')) return { lang: 'ja', explicit: false };
+    if (tag.startsWith('ko')) return { lang: 'ko', explicit: false };
+    if (tag.startsWith('en')) return { lang: 'en', explicit: false };
     if (tag.startsWith('zh')) {
       // 繁体は指定(Hant)か地域(台湾・香港・マカオ)で判る。それ以外の zh は簡体
-      return /hant|tw|hk|mo/.test(tag) ? 'zh-TW' : 'zh-CN';
+      return { lang: /hant|tw|hk|mo/.test(tag) ? 'zh-TW' : 'zh-CN', explicit: false };
     }
   }
-  return 'en';
+  return { lang: 'ja', explicit: false };
 }
 
 const LangContext = createContext<{ lang: Lang; setLang: (lang: Lang) => void }>({
@@ -48,19 +53,39 @@ const LangContext = createContext<{ lang: Lang; setLang: (lang: Lang) => void }>
 });
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(detectLang);
+  const [{ lang, explicit }, setState] = useState(detectLang);
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+  useEffect(() => {
+    if (!explicit) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      /* 保存できなくてもセッション内は切り替わる */
+    }
+  }, [explicit, lang]);
   const setLang = (next: Lang) => {
-    setLangState(next);
+    setState({ lang: next, explicit: false });
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
       /* 保存できなくてもセッション内は切り替わる */
     }
+    if (typeof location !== 'undefined' && typeof history !== 'undefined') {
+      const url = new URL(location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', next);
+        history.replaceState(null, '', url.toString());
+      }
+    }
   };
   return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;
+}
+
+/** Pro ライセンスページへのリンクに現在の言語を引き継ぐ */
+export function proUrl(lang: Lang, hash = ''): string {
+  return `https://pro.mirika.dev/?lang=${lang}${hash}`;
 }
 
 export function useLang() {

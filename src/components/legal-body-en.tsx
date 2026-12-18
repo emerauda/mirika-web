@@ -1,4 +1,4 @@
-import { A, B, H2, H3, Note, P, Ul } from './legal-ui';
+import { A, B, C, H2, H3, Note, P, Ul } from './legal-ui';
 
 /** 法務文書の本文(英語)。正文は legal-body-ja.tsx —— 構成はそのファイルに揃える。 */
 
@@ -41,11 +41,11 @@ export function PrivacyBodyEn() {
 
       <H3>A cloud brain (optional)</H3>
       <P>
-        If you pick ChatGPT, Claude, Gemini, or another such service as the brain,{' '}
+        If you pick ChatGPT, Claude, Gemini, Grok, OpenRouter, a custom OpenAI-compatible LLM, or a subscription CLI (Claude Code, Antigravity, Codex) as the brain,{' '}
         <B>
           what you say, along with its context, is sent to that provider
-        </B>
-        . How it is handled follows that provider's terms. The default is a local brain, and this
+        </B>{' '}
+        (screen captures are only sent externally if you explicitly enable <C>/screen cloud on</C>). How it is handled follows that provider's terms. The default is a local brain, and this
         feature runs only when you explicitly choose it.
       </P>
 
@@ -91,9 +91,13 @@ export function PrivacyBodyEn() {
 
       <H3>Connecting external services (optional)</H3>
       <P>
-        When you connect Gmail, Calendar, Drive, and the like, your machine accesses that
-        provider directly. The credentials are stored encrypted on your machine and do not pass
+        When you connect Gmail, Calendar, Drive, remote MCP servers, and the like, your machine accesses that
+        endpoint directly. The credentials are stored encrypted on your machine and do not pass
         through our servers.
+      </P>
+      <P>
+        If you link the Discord Bot operated by Mirika Project (optional), it stores a fingerprint of your key, server settings, conversation memories (only if you turn them on), and TODOs on Cloudflare (Workers KV / Vectorize). You can delete stored conversation memories at any time with the "Forget everything" button, and voice-channel audio is discarded immediately after transcription.
+        VRChat integration (<C>/vrchat on</C>) communicates over local UDP (OSC) with VRChat on your PC and only passes captions or voice to VRChat when sharing is enabled (anything sent may be shown or played to other participants in the room under VRChat's terms).
       </P>
 
       <H2 id="org">If you use Mirika in an organization</H2>
@@ -196,6 +200,7 @@ export function TermsBodyEn() {
       <Note>
         For matters that call for professional judgment — medical, legal, financial, and the like
         — do not use the Software's responses as advice.
+        The support helpline card shown when distress is detected lists public support and emergency contacts; it is not medical or counseling advice and cannot detect every expression.
       </Note>
 
       <H2 id="prohibited">3. Prohibited conduct</H2>
@@ -208,8 +213,8 @@ export function TermsBodyEn() {
 
       <H2 id="assets">4. About materials you bring in</H2>
       <P>
-        For VRM and Live2D models, character cards, voices, music, and any other materials you
-        bring in, follow the conditions set by each one's provider.{' '}
+        For VRM, Live2D, and MMD (.pmx / .vmd) models, Ukagaka shells / .nar archives, character cards, voices, music, and any other materials you
+        bring in, follow the conditions set by each one's provider (note that the bundled Komane and Chise are for the desktop app only).{' '}
         <B>
           That a material works in the Software does not mean you are free to use it.
         </B>{' '}

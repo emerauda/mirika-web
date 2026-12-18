@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import { motion, useReducedMotion, type Variants } from 'motion/react';
-import { Smile, Brain, Database, Mail, Mic, Feather, Package, RefreshCw, Users, FileText, MessageCircle } from 'lucide-react';
+import { Smile, Brain, Database, Mail, Mic, Feather, Package, RefreshCw, Users, FileText, MessageCircle, Globe } from 'lucide-react';
 import { Section, TitleBar } from './ui';
 import { EASE, Reveal, StaggerGroup, StaggerItem } from './primitives';
 import { t5, useT } from '../i18n';
@@ -125,6 +125,22 @@ function buildFeatures(t: ReturnType<typeof useT>): Feature[] {
         '在 Discord 上用 /talk 提问即可获得附官方文档链接的回答。通过 /verify 绑定个人 Pro 密钥，再在桌面版运行 /todo sync on 即可同步任务和期限。服务器管理员还可以启用 VOICEVOX 朗读和语音对话。',
         '在 Discord 上用 /talk 提問即可獲得附官方文件連結的回答。透過 /verify 綁定個人 Pro 金鑰，再於桌面版執行 /todo sync on 即可同步任務和期限。伺服器管理員也能啟用 VOICEVOX 朗讀和語音對話。',
         'Discord에서 /talk로 사용법을 물으면 공식 문서 링크와 함께 답합니다. /verify로 개인 Pro 키를 연결하고 데스크톱에서 /todo sync on을 실행하면 할 일과 기한이 동기화됩니다. 서버 관리자는 VOICEVOX 읽어주기와 음성 대화도 켤 수 있습니다.',
+      ),
+    },
+    {
+      Icon: Globe,
+      num: '12',
+      title: t('VRChat アバター連携 (β)', 'VRChat avatar link (β)', {
+        'zh-CN': 'VRChat 化身联动 (β)',
+        'zh-TW': 'VRChat 虛擬化身連動 (β)',
+        ko: 'VRChat 아바타 연동 (β)',
+      }),
+      desc: t5(t)(
+        '0.6.9-beta から実験導入。VRChat の公式 VPM リポジトリ(vpm.mirika.dev)からアバター側にプレハブを載せ、/vrchat on で連携。OSC Chatbox・字幕共有・マイク音声・おやすみモード・おでかけ日記に対応し、起動中は内蔵 LLM を自動解放します(無料)。',
+        'Experimental from 0.6.9-beta. Add the prefab from the official VPM repository (vpm.mirika.dev) to your avatar and run /vrchat on. Supports OSC Chatbox, captions, mic voice, sleep mode, and an outing diary, automatically unloading the embedded LLM while active (Free).',
+        '自 0.6.9-beta 起实验性引入。从官方 VPM 仓库(vpm.mirika.dev)将预制体装入化身，运行 /vrchat on 即可联动。支持 OSC Chatbox、字幕共享、麦克风语音、睡眠模式与外出日记，并在运行期间自动释放内置 LLM 显存(免费)。',
+        '自 0.6.9-beta 起實驗性引入。從官方 VPM 套件庫(vpm.mirika.dev)將預製體裝入虛擬化身，執行 /vrchat on 即可連動。支援 OSC Chatbox、字幕共用、麥克風語音、睡眠模式與外出日記，並在執行期間自動釋放內建 LLM 顯存(免費)。',
+        '0.6.9-beta부터 실험 도입. 공식 VPM 저장소(vpm.mirika.dev)에서 아바타에 프리팹을 올리고 /vrchat on으로 연동합니다. OSC Chatbox·자막 공유·마이크 음성·취침 모드·외출 일기를 지원하며 실행 중 내장 LLM을 자동 해제합니다(무료).',
       ),
     },
   ];

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState, type ComponentType, type 
 import { Search } from 'lucide-react';
 import { buildCommandGroups } from './docs-commands';
 import { Reveal } from './primitives';
-import { pickByLang, t5, useLang, useT, type Lang } from '../i18n';
+import { pickByLang, proUrl, t5, useLang, useT, type Lang } from '../i18n';
 import { C, Since } from './docs-ui';
 import { LangSwitch } from './Nav';
 import { useActiveSection } from '../hooks/useActiveSection';
@@ -32,6 +32,7 @@ const SECTION_IDS = [
   'body',
   'persona',
   'secretary',
+  'writer',
   'ukagaka',
   'card',
   'play',
@@ -55,6 +56,7 @@ function buildSections(
     { id: 'body', title: T('身体(シェル)', 'Body (shells)', '身体(外壳)', '身體(外殼)', '몸(셸)') },
     { id: 'persona', title: T('人格と記憶', 'Persona & memory', '人格与记忆', '人格與記憶', '인격과 기억') },
     { id: 'secretary', title: T('AI秘書', 'AI secretary', 'AI 秘书', 'AI 秘書', 'AI 비서') },
+    { id: 'writer', title: T('シナリオライター', 'Scenario writer', '剧本写手', '劇本寫手', '시나리오 라이터') },
     { id: 'ukagaka', title: T('伺か互換', 'Ukagaka compat', '伺か兼容', '伺か相容', '우카가카 호환') },
     { id: 'card', title: T('キャラクターカード', 'Character cards', '角色卡', '角色卡', '캐릭터 카드') },
     { id: 'play', title: T('歌とお絵かき', 'Singing & drawing', '唱歌与画画', '唱歌與畫畫', '노래와 그림') },
@@ -237,7 +239,7 @@ export function Docs() {
                 {t('ダウンロード / リリースノート', 'Download / release notes', { 'zh-CN': '下载 / 更新日志', 'zh-TW': '下載 / 更新日誌', ko: '다운로드 / 릴리스 노트' })}
               </a>
               <a
-                href="https://pro.mirika.dev/"
+                href={proUrl(lang)}
                 className="font-mono text-xs text-mist hover:text-sakura transition-colors"
               >
                 {t('Pro について', 'About Pro', { 'zh-CN': '关于 Pro', 'zh-TW': '關於 Pro', ko: 'Pro 안내' })}

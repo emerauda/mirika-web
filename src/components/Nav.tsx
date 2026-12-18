@@ -10,24 +10,30 @@ import { Ghost, Menu, X, Crown, Globe } from 'lucide-react';
 import { GitHubMark, NAV_ITEMS } from './ui';
 import { EASE, MagneticLink } from './primitives';
 import { useActiveSection } from '../hooks/useActiveSection';
-import { LANGS, useLang, useT, type Lang } from '../i18n';
+import { LANGS, proUrl, useLang, useT, type Lang } from '../i18n';
 
 /** 閉じているときの言語表示。フル名だとヘッダー幅が溢れる(実際に折り返しが出た)ので短く */
 const LANG_SHORT: Record<Lang, string> = {
   ja: 'JA',
   en: 'EN',
-  'zh-CN': '简',
-  'zh-TW': '繁',
+  'zh-CN': '简中',
+  'zh-TW': '繁中',
   ko: 'KO',
 };
 
 /** 言語の切替。見た目は短い表示、実体は上に重ねた透明の select(開けばフル名の5言語)。
  *  Docs・法務ページのヘッダーからも使う */
-export function LangSwitch({ className }: { className?: string }) {
+export function LangSwitch({
+  className,
+  display = 'inline-flex',
+}: {
+  className?: string;
+  display?: string;
+}) {
   const { lang, setLang } = useLang();
   return (
     <label
-      className={`relative inline-flex items-center gap-1.5 text-mist hover:text-sakura focus-within:text-sakura transition-colors cursor-pointer ${className ?? ''}`}
+      className={`relative ${display} items-center gap-1.5 rounded text-mist hover:text-sakura focus-within:text-sakura has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sakura transition-colors cursor-pointer ${className ?? ''}`}
     >
       <Globe className="w-3.5 h-3.5" aria-hidden="true" />
       <span className="font-mono text-xs whitespace-nowrap">{LANG_SHORT[lang]}</span>
@@ -35,7 +41,7 @@ export function LangSwitch({ className }: { className?: string }) {
         value={lang}
         onChange={(e) => setLang(e.target.value as Lang)}
         aria-label="Language"
-        className="absolute inset-0 w-full opacity-0 cursor-pointer [&>option]:bg-night [&>option]:text-cream"
+        className="absolute inset-0 h-full w-full opacity-0 cursor-pointer [&>option]:bg-night [&>option]:text-cream"
       >
         {LANGS.map((l) => (
           <option key={l.code} value={l.code}>
@@ -52,6 +58,7 @@ const SECTION_IDS = NAV_ITEMS.map((i) => i.id);
 const DESKTOP_ITEMS = NAV_ITEMS.filter((i) => !i.mobileOnly);
 
 export function Nav() {
+  const { lang } = useLang();
   const t = useT();
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
@@ -122,7 +129,7 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <LangSwitch className="hidden md:inline-flex" />
+          <LangSwitch display="hidden md:inline-flex" />
           <a
             href="/docs"
             className="hidden sm:inline-flex items-center font-mono text-xs text-mist hover:text-sakura transition-colors whitespace-nowrap"
@@ -130,7 +137,7 @@ export function Nav() {
             {t('使い方', 'Docs', { 'zh-CN': '使用指南', 'zh-TW': '使用指南', ko: '사용법' })}
           </a>
           <MagneticLink
-            href="https://pro.mirika.dev/"
+            href={proUrl(lang)}
             target="_blank"
             rel="noopener"
             className="hidden sm:inline-flex btn-hard items-center gap-1.5 bg-gradient-to-r from-sakura-lite to-iris text-plum px-4 py-2 font-mono text-xs font-bold"
@@ -195,9 +202,9 @@ export function Nav() {
               >
                 {t('使い方', 'Docs', { 'zh-CN': '使用指南', 'zh-TW': '使用指南', ko: '사용법' })}
               </a>
-              <LangSwitch className="py-1" />
+              <LangSwitch className="py-1 justify-self-start" />
               <a
-                href="https://pro.mirika.dev/"
+                href={proUrl(lang)}
                 target="_blank"
                 rel="noopener"
                 onClick={() => setOpen(false)}

@@ -154,7 +154,7 @@ export function Hero() {
             </MagneticLink>
           </motion.div>
           <motion.p className="font-mono text-[11px] text-mist/80 pt-2" {...itemProps}>
-            &gt; brain: qwen3:8b (local) ・ shell: vrm / live2d / mmd / classic ・ memory: day 397 ・ api cost: ¥0
+            &gt; brain: gemma-4-12b-qat (local) ・ shell: vrm / live2d / mmd / classic / vrchat(β) ・ memory: day 397 ・ api cost: ¥0
           </motion.p>
         </motion.div>
 

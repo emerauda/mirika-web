@@ -181,7 +181,10 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               <C>/summon</C> brings the partner to stand alongside, and it becomes banter between the two. Send her home with <C>/dismiss</C>.
               The partner's body is chosen separately with <C>/partner shell</C> (VRM / Live2D / MMD).
             </P>
-            <H3>Setting up the VRChat prefab (test build 0.1.0)</H3>
+            <H3>
+              Setting up the VRChat prefab (test build 0.1.0)
+              <Since v="0.6.9" />
+            </H3>
             <P>
               Mirika VRChat Shell starts with a standard Unity sphere.
               <B>Komane and Chise are bundled exclusively with the desktop app.</B> Do not include them in VRChat packages or redistribute them as standalone models or assets.
@@ -213,6 +216,10 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             <P>
               When sharing captions in VRChat, she displays a thinking caption while generating a reply and automatically adds voice credits for VOICEVOX / AivisSpeech (normalized to each voice's terms). Avatars with the dedicated credit line show them as a 2-row strip outside the main bubble with a <B>Mirika → Credit Right</B> side toggle.
             </P>
+            <Note>
+              While VRChat integration is active, <C>vram-guard</C> immediately unloads the embedded LLM (23–27 ms measured) and pauses the 3D render loop.
+              As a known limit, Electron’s <C>gpu-process</C> (~2,047.4 MB) and <C>VideoCaptureService</C> (~16.3 MB) remain resident on the same GPU.
+            </Note>
           </section>
 
           {/* --- 人格と記憶 --- */}
@@ -274,7 +281,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <Note>
               Automatic sync can save your passphrase locally. Version 0.6.9-beta.11 may store it in plain text if the OS keyring is unavailable.
-              In the unreleased build, a passphrase that cannot be encrypted lasts only until you quit the app.
+              In 0.6.9-beta.13+, a passphrase that cannot be encrypted lasts only until you quit the app.
             </Note>
             <Shot src="/shots/settings-sync.webp" alt="Memory sync in the advanced settings: the passphrase, export and import, and where memories are kept" caption={<>"Memory sync" in the advanced settings. Export, import, and choosing where memories are kept can also be done from here</>} />
           </section>
@@ -562,8 +569,8 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
           <section className="mb-16">
             <H2 id="pro">Pro and licensing</H2>
             <P>
-              The app itself is free to use (freeware under its own license).
-              Pro is a one-time purchase that unlocks <B>streamer mode, the scenario writer, internet radio, Spotify integration, multi-ghost, smart home, the Discord server features, and a hosted home for memory sync</B> (what each includes is at <A href="https://pro.mirika.dev/">pro.mirika.dev</A>).
+              The app itself is free to use (freeware under its own license; always-on screen watching <C>/screen watch</C> is also Free and local by default, sending to a cloud brain only if you enable <C>/screen cloud on</C>).
+              Pro is a one-time purchase that unlocks <B>streamer mode, the scenario writer, internet radio, Spotify integration, multi-ghost, smart home, remote MCP servers, the Discord server features, and a hosted home for memory sync</B> (what each includes is at <A href="https://pro.mirika.dev/?lang=en">pro.mirika.dev</A>).
             </P>
             <Steps
               items={[
@@ -574,7 +581,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
                   is where you purchase Pro
                 </>,
                 <>
-                  <A href="https://pro.mirika.dev/">
+                  <A href="https://pro.mirika.dev/?lang=en">
                     pro.mirika.dev
                   </A>{' '}
                   takes your order number and order date and hands you the license key
@@ -593,7 +600,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               Registration issues a device key for your seat and applies your organization’s policy. Use <C>/org leave</C> to return the seat.
             </P>
             <Note>
-              <B>In the unreleased build,</B> cloud sync for an organization stops once Mirika confirms that a seat has been revoked, returned, or expired.
+              <B>In 0.6.9-beta.13+,</B> cloud sync for an organization stops once Mirika confirms that a seat has been revoked, returned, or expired.
               On a registered device, entering a valid personal key with <C>/pro &lt;key&gt;</C> or running <C>/pro off</C> disconnects the device and starts returning the seat.
               Local memories, files already in cloud storage, and folder sync settings stay in place.
               Ask your administrator to check the seat. Once it is active again, confirm the organization and user ID, then re-enter your passphrase under Memory sync.
@@ -639,16 +646,16 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               For two-way sync, use the same personal Pro key in Discord and the desktop app, then run <C>/todo sync on</C> in the app.
               Sync is off by default and sends only tasks. Your conversations and memories stay separate. Use <C>/todo sync off</C> to stop.
             </P>
-            <H3>Relinking an organization or device key on Discord (unreleased bot update)</H3>
+            <H3>Relinking an organization or device key on Discord</H3>
             <P>
-              After the update, run <C>/verify</C> again for existing organization or device links.
+              Existing organization or device key links must run <C>/verify</C> again.
               An admin must also relink in each server activated with your organization's credentials.
               If you register a device again with the same organization and user ID, relink from your original Discord account to keep your previous data.
             </P>
             <P>
-              The updated bot will pause organization features while it cannot confirm a contract or seat.
-              It will accept personal Pro keys and valid device keys for personal TODO sync. Shared organization keys cannot sync personal tasks.
-              The desktop app in 0.6.9-beta.11 requires a personal Pro key for TODO sync.
+              The bot pauses organization features while it cannot confirm a contract or seat.
+              It accepts personal Pro keys and valid device keys for personal TODO sync. Shared organization keys cannot sync personal tasks.
+              The desktop app requires a personal Pro key for TODO sync.
               Existing personal Pro links usually carry over. If the bot cannot confirm an older server link, an admin should relink there.
             </P>
             <H3>Reading messages aloud on Discord</H3>
@@ -684,7 +691,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             <H2 id="dev">For developers</H2>
             <P>
               This is the doorway for people who make and distribute ghosts, and for talking to Mirika from surrounding tools.
-              The details of the specs are also in the repository README.
+              The details of the specs are also in the docs bundled inside <C>mirika-sdk.zip</C> attached to releases.
             </P>
 
             <H3>Making and distributing a ghost (.mirika)</H3>
@@ -695,7 +702,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <Note>
               The <C>mirika-sdk.zip</C> archives for v0.6.8 and v0.6.9-beta.11 omit <C>ghost-package.ts</C>,
-              so <C>mirika-package.mjs</C> cannot run from those archives alone. The steps below use the unreleased fix with that code built in.
+              so <C>mirika-package.mjs</C> cannot run from those archives alone. The steps below apply to 0.6.9-beta.13+ with that code built in.
             </Note>
             <Steps
               items={[

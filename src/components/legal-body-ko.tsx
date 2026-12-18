@@ -1,4 +1,4 @@
-import { A, B, H2, H3, Note, P, Ul } from './legal-ui';
+import { A, B, C, H2, H3, Note, P, Ul } from './legal-ui';
 
 /** 法務文書の本文(韓国語)。正文は legal-body-ja.tsx —— 構成はそのファイルに揃える。 */
 
@@ -37,8 +37,8 @@ export function PrivacyBodyKo() {
 
       <H3>클라우드 두뇌(선택)</H3>
       <P>
-        ChatGPT, Claude, Gemini 등을 두뇌로 선택한 경우,{' '}
-        <B>해당 제공자에게 여러분의 발언과 맥락이 전송됩니다</B>.
+        ChatGPT, Claude, Gemini, Grok, OpenRouter, 커스텀 OpenAI 호환 LLM 또는 구독 CLI(Claude Code, Antigravity, Codex)를 두뇌로 선택한 경우,{' '}
+        <B>해당 제공자에게 여러분의 발언과 맥락이 전송됩니다</B>(화면 캡처의 외부 전송은 <C>/screen cloud on</C>을 명시적으로 켠 경우에만 이루어집니다).
         취급은 해당 제공자의 약관을 따릅니다. 기본값은 로컬 두뇌이며, 이 기능은 여러분이
         명시적으로 선택했을 때만 동작합니다.
       </P>
@@ -79,8 +79,12 @@ export function PrivacyBodyKo() {
 
       <H3>외부 서비스 연동(선택)</H3>
       <P>
-        Gmail, 캘린더, Drive 등을 연결하면 여러분의 기기에서 해당 제공자에 직접 접근합니다. 인증
+        Gmail, 캘린더, Drive, 원격 MCP 서버 등을 연결하면 여러분의 기기에서 해당 연결 대상에 직접 접근합니다. 인증
         정보는 기기 안에 암호화되어 저장되며, 저희 서버를 거치지 않습니다.
+      </P>
+      <P>
+        Mirika Project가 운영하는 Discord 봇을 연동한 경우(선택), 봇은 키의 지문, 서버 설정, 대화 기억(켠 경우에만)과 TODO를 Cloudflare(Workers KV / Vectorize)에 저장합니다. 대화 기억은 「기억을 전부 잊기」 버튼으로 언제든 삭제할 수 있으며, 음성 채널 음성은 텍스트로 변환한 즉시 폐기됩니다.
+        VRChat 연동(<C>/vrchat on</C>)은 기기 내 로컬 UDP(OSC)로 VRChat과 통신하며, 공유를 켠 경우에만 자막이나 음성을 VRChat으로 보냅니다(전송된 내용은 VRChat 약관에 따라 같은 공간의 다른 참가자에게도 표시·재생됩니다).
       </P>
 
       <H2 id="org">조직에서 사용하시는 경우</H2>
@@ -171,6 +175,7 @@ export function TermsBodyKo() {
       <Note>
         의료·법률·금융 등 전문적인 판단이 필요한 사항에 대해서는 본 소프트웨어의 응답을 조언으로
         사용하지 마세요.
+        어려운 감정이 감지되어 표시되는 상담 창구 카드 역시 공공 기관이나 긴급 연락처 안내를 위한 것이며, 의료·상담 등의 전문 조언이 아니고 모든 표현을 감지할 수 있는 것은 아닙니다.
       </Note>
 
       <H2 id="prohibited">3. 금지 사항</H2>
@@ -183,8 +188,8 @@ export function TermsBodyKo() {
 
       <H2 id="assets">4. 가져온 소재에 관하여</H2>
       <P>
-        VRM·Live2D 모델, 캐릭터 카드, 음성, 악곡 등 여러분이 가져온 소재의 이용 조건은 각각의
-        제공자가 정한 바를 따라 주세요.{' '}
+        VRM·Live2D·MMD(.pmx / .vmd) 모델, 우카가카 셸 / .nar, 캐릭터 카드, 음성, 악곡 등 여러분이 가져온 소재의 이용 조건은 각각의
+        제공자가 정한 바를 따라 주세요(동봉된 Komane와 Chise는 데스크톱 판 전용입니다).{' '}
         <B>
           본 소프트웨어에서 사용할 수 있다는 것이, 그 소재를 자유롭게 사용해도 된다는 뜻은
           아닙니다.

@@ -187,7 +187,10 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               <C>/summon</C> で相方が並び、二人の掛け合いになります。帰すのは <C>/dismiss</C>。
               相方の身体は <C>/partner shell</C> で別に選べます(VRM / Live2D / MMD)。
             </P>
-            <H3>VRChat 用プレハブの配置（検証版 0.1.0）</H3>
+            <H3>
+              VRChat 用プレハブの配置（検証版 0.1.0）
+              <Since v="0.6.9" />
+            </H3>
             <P>
               Mirika VRChat Shell の初期表示は Unity 標準の球です。
               <B>コマネとチセはデスクトップ版専用です。</B>VRChat 用パッケージへの同梱や、モデル単体・素材としての再配布はできません。
@@ -219,6 +222,10 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             <P>
               発話公開時は返事待ちのあいだ「考え中…」を出し、VOICEVOX・AivisSpeech の声ではクレジットも表示します（規約表記に合わせて自動補正）。クレジット行対応アバターでは吹き出し外の 2 段表示と <B>Mirika → Credit Right</B> による左右切替に対応します。
             </P>
+            <Note>
+              VRChat 連携中の <C>vram-guard</C> は内蔵 LLM を即座に解放（23〜27 ms 実測）し、3D 描画ループを一時停止します。
+              ただし既知の制約として、同じ GPU 上に Electron の <C>gpu-process</C>（約 2,047.4 MB）と <C>VideoCaptureService</C>（約 16.3 MB）の常駐メモリが残る点にご留意ください。
+            </Note>
           </section>
 
           {/* --- 人格と記憶 --- */}
@@ -278,7 +285,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <Note>
               自動同期の合言葉は端末に保存されることがあります。0.6.9-beta.11 では OS の鍵輪が使えないと平文で残る場合があります。
-              未公開の開発版では、暗号化できない合言葉を保持するのはアプリを終了するまでです。
+              0.6.9-beta.13 以降では、暗号化できない合言葉を保持するのはアプリを終了するまでです。
             </Note>
             <Shot src="/shots/settings-sync.webp" alt="詳細設定の記憶の同期。合言葉、書き出しと取り込み、記憶の置き場" caption={<>詳細設定の「記憶の同期」。書き出し・取り込み・置き場の選択は、ここからも操作できます</>} />
           </section>
@@ -561,8 +568,8 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
           <section className="mb-16">
             <H2 id="pro">Pro とライセンス</H2>
             <P>
-              本体は無料で使えます(専用ライセンスのフリーウェア)。
-              Pro は買い切りで、<B>配信者モード・シナリオライター・ネットラジオ・Spotify 連携・マルチゴースト・スマートホーム・Discord のサーバー機能・記憶の預かり棚</B>がアンロックされます(それぞれの中身は <A href="https://pro.mirika.dev/">pro.mirika.dev</A> に)。
+              本体は無料で使えます(専用ライセンスのフリーウェア。画面の常時見守り <C>/screen watch</C> も無料・既定ローカルで、<C>/screen cloud on</C> を有効にした場合のみクラウド頭脳へ送られます)。
+              Pro は買い切りで、<B>配信者モード・シナリオライター・ネットラジオ・Spotify 連携・マルチゴースト・スマートホーム・リモート MCP 接続・Discord のサーバー機能・記憶の預かり棚</B>がアンロックされます(それぞれの中身は <A href="https://pro.mirika.dev/?lang=ja">pro.mirika.dev</A> に)。
             </P>
             <Steps
               items={[
@@ -573,7 +580,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
                   で Pro を購入する
                 </>,
                 <>
-                  <A href="https://pro.mirika.dev/">
+                  <A href="https://pro.mirika.dev/?lang=ja">
                     pro.mirika.dev
                   </A>{' '}
                   に注文番号と注文日を入れてライセンスキーを受け取る
@@ -592,7 +599,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               登録した席に端末キーが発行され、管理方針が適用されます。席を返すときは <C>/org leave</C> を使います。
             </P>
             <Note>
-              <B>未公開の開発版</B>では、席の失効・返却・期限切れを確認すると組織のクラウド同期を停止します。
+              <B>0.6.9-beta.13 以降</B>では、席の失効・返却・期限切れを確認すると組織のクラウド同期を停止します。
               組織に登録した端末で <C>/pro &lt;個人 Pro キー&gt;</C> または <C>/pro off</C> を実行すると、端末の登録を解除して席の返却を開始します。
               端末の記憶、預かり済みのファイル、フォルダ同期の設定は残ります。
               管理者に席の状態を確認し、復旧後は組織名と利用者 ID を確かめて「記憶の同期」で合言葉を入れ直してください。
@@ -638,16 +645,16 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               デスクトップと双方向で同期するには、両方で同じ個人 Pro キーを使い、アプリで <C>/todo sync on</C> を実行します。
               既定はオフです。同期するのはタスクだけで、会話や記憶は送りません。<C>/todo sync off</C> で停止できます。
             </P>
-            <H3>組織・端末キーでの Discord 再連携（未公開の Bot 更新内容）</H3>
+            <H3>組織・端末キーでの Discord 再連携</H3>
             <P>
-              更新後、以前の組織・端末キーの連携は本人が <C>/verify</C> をやり直してください。
+              以前の組織・端末キーで連携していた場合は本人が <C>/verify</C> をやり直してください。
               組織のキーで有効にしたサーバーでは管理者もそのサーバー内で再連携します。
               端末を再登録した場合は、同じ組織・利用者 ID で元の Discord アカウントから再連携すると以前のデータを引き継げます。
             </P>
             <P>
-              更新後の Bot は組織の契約や席を確認できない間、組織向けの機能を保留します。
+              Bot は組織の契約や席を確認できない間、組織向けの機能を保留します。
               個人 TODO の同期には個人 Pro キーと有効な端末キーを受け付け、共有の組織キーは使えません。
-              デスクトップ版 0.6.9-beta.11 の TODO 同期には個人 Pro キーが必要です。
+              デスクトップ版の TODO 同期には個人 Pro キーが必要です。
               個人 Pro の連携は原則そのまま使えます。旧サーバー設定の連携を確認できない場合は、管理者が再連携してください。
             </P>
             <H3>Discord での読み上げ</H3>
@@ -683,7 +690,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             <H2 id="dev">開発者向け</H2>
             <P>
               ゴーストを作って配る人・周辺ツールから Mirika に話しかけたい人のための入口です。
-              仕様の詳細はリポジトリの README にもあります。
+              仕様の詳細はリリース添付の <C>mirika-sdk.zip</C> 同梱ドキュメントにもあります。
             </P>
 
             <H3>ゴーストを作って配る(.mirika)</H3>
@@ -694,7 +701,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             </P>
             <Note>
               v0.6.8 と v0.6.9-beta.11 の <C>mirika-sdk.zip</C> には <C>ghost-package.ts</C> が欠けており、
-              ZIP の中身だけでは <C>mirika-package.mjs</C> が動きません。次の手順は必要な処理を組み込んだ未公開の修正版向けです。
+              ZIP の中身だけでは <C>mirika-package.mjs</C> が動きません。次の手順は必要な処理を組み込んだ 0.6.9-beta.13 以降の版向けです。
             </Note>
             <Steps
               items={[

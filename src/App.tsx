@@ -1,7 +1,7 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { ScrollProgress } from './components/ScrollProgress';
 import { BackgroundFX } from './components/BackgroundFX';
-import { Nav } from './components/Nav';
+import { LangSwitch, Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Marquee } from './components/Marquee';
 import { Concept } from './components/Concept';
@@ -31,6 +31,9 @@ function NotFound() {
   const t = useT();
   return (
     <main className="relative z-10 mx-auto max-w-3xl px-6 pt-40 pb-24 text-center">
+      <div className="mb-8 flex justify-end">
+        <LangSwitch />
+      </div>
       <p className="font-mono text-sm text-sakura">404</p>
       <h1 className="mt-3 font-mincho text-3xl font-bold">
         {t('このページは見つかりませんでした', 'Page not found', {
@@ -60,6 +63,20 @@ export default function App() {
   // /docs は同じアプリの別画面として出す(ルータは入れず、配信側の SPA
   // フォールバック(public/_redirects)で直リンクも開けるようにしてある)
   const path = typeof location !== 'undefined' ? location.pathname.replace(/\/+$/, '') : '';
+  const t = useT();
+  const pageTitle =
+    path === '/docs'
+      ? `${t('使い方', 'How to use', { 'zh-CN': '使用指南', 'zh-TW': '使用指南', ko: '사용법' })} | Mirika`
+      : path === '/privacy'
+        ? `${t('プライバシーポリシー', 'Privacy Policy', { 'zh-CN': '隐私政策', 'zh-TW': '隱私政策', ko: '개인정보 처리방침' })} | Mirika`
+        : path === '/terms'
+          ? `${t('利用規約', 'Terms of Use', { 'zh-CN': '使用条款', 'zh-TW': '使用條款', ko: '이용약관' })} | Mirika`
+          : path !== '' && path !== '/index.html'
+            ? `404 | Mirika`
+            : 'Mirika - 3D AI Desktop Ghost';
+  useEffect(() => {
+    document.title = pageTitle;
+  }, [pageTitle]);
   if (path === '/docs') {
     return (
       <>

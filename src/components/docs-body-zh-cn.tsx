@@ -175,7 +175,10 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               用 <C>/summon</C> 让搭档并肩站好,变成两人你一言我一语的互动。送她回去用 <C>/dismiss</C>。
               搭档的身体可用 <C>/partner shell</C> 另行选择(VRM / Live2D / MMD)。
             </P>
-            <H3>安装 VRChat 预制体（测试版 0.1.0）</H3>
+            <H3>
+              安装 VRChat 预制体（测试版 0.1.0）
+              <Since v="0.6.9" />
+            </H3>
             <P>
               Mirika VRChat Shell 默认显示 Unity 自带的球体。
               <B>Komane 和 Chise 仅随桌面版提供。</B>请勿将它们打包进 VRChat 软件包，也不得将其作为独立模型或素材再分发。
@@ -207,6 +210,10 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             <P>
               在 VRChat 中公开字幕时,等待回复期间会显示「思考中…」,使用 VOICEVOX / AivisSpeech 声音时也会自动显示署名(已按各自使用条款规范写法)。支持独立署名行的虚拟形象会在气泡外分两行常驻显示,并可通过 <B>Mirika → Credit Right</B> 切换左右位置。
             </P>
+            <Note>
+              VRChat 联动期间，<C>vram-guard</C> 会立即卸载内置 LLM（实测 23–27 ms）并暂停 3D 渲染循环。
+              但作为已知限制，同一 GPU 上仍会保留 Electron 的 <C>gpu-process</C>（约 2,047.4 MB）和 <C>VideoCaptureService</C>（约 16.3 MB）的常驻显存。
+            </Note>
           </section>
 
           {/* --- 人格と記憶 --- */}
@@ -265,7 +272,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             </P>
             <Note>
               自动同步可能会在本机保存口令。系统密钥环不可用时，0.6.9-beta.11 可能会以明文保存口令。
-              在尚未发布的开发版中，无法加密的口令仅在本次运行期间有效。
+              在 0.6.9-beta.13 及之后版本中，无法加密的口令仅在本次运行期间有效。
             </Note>
             <Shot src="/shots/settings-sync.webp" alt="详细设置中的记忆同步。口令、导出与导入、记忆的存放处" caption={<>详细设置的「记忆同步」。导出・导入・存放处的选择,也都能在这里操作</>} />
           </section>
@@ -385,9 +392,11 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               <B>选项(◇)以按钮呈现,名字输入在聊天栏回答。</B>
               脚本的回调(embed / raise)也会执行,故事与手续因此真正推进,
               <B>它的记忆不会被清除</B>(退出时由它自己的辞书保存,重新导入发布包也会保留)。
+            </P>
+            <H3>切换到 AI 大脑(不可逆)</H3>
+            <P>
               <C>/classic ai &lt;名字&gt;</C> 是<B>切换到 AI 大脑的不可逆仪式</B> —
               有两步确认,执行后即使重新导入 .nar 也不会复原(辞书文件不删除,只是不再使用)。
-            
               还会<B>从辞书里蒸馏出说话腔调与自称并继承</B>,切换后口吻仍是它自己。确认为按钮点击。
             </P>
             <H3>幽灵间交流</H3>
@@ -530,8 +539,8 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
           <section className="mb-16">
             <H2 id="pro">Pro 与许可证</H2>
             <P>
-              本体免费使用(采用专用许可证的免费软件)。
-              Pro 为买断制,解锁<B>主播模式・剧本作家・网络电台・Spotify 联动・多重幽灵・智能家居・Discord 的服务器功能・由我们托管的记忆存放处</B>(各自的详情见 <A href="https://pro.mirika.dev/">pro.mirika.dev</A>)。
+              本体免费使用(采用专用许可证的免费软件。屏幕常驻守望 <C>/screen watch</C> 也免费且默认仅限本地，仅在开启 <C>/screen cloud on</C> 时发往云端头脑)。
+              Pro 为买断制,解锁<B>主播模式・剧本作家・网络电台・Spotify 联动・多重幽灵・智能家居・远程 MCP 连接・Discord 的服务器功能・由我们托管的记忆存放处</B>(各自的详情见 <A href="https://pro.mirika.dev/?lang=zh-CN">pro.mirika.dev</A>)。
             </P>
             <Steps
               items={[
@@ -544,7 +553,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
                 </>,
                 <>
                   在{' '}
-                  <A href="https://pro.mirika.dev/">
+                  <A href="https://pro.mirika.dev/?lang=zh-CN">
                     pro.mirika.dev
                   </A>{' '}
                   填入订单号和下单日期,领取许可证密钥
@@ -563,7 +572,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               注册后，系统会为该席位签发设备密钥并应用组织策略。用 <C>/org leave</C> 归还席位。
             </P>
             <Note>
-              <B>尚未发布的开发版</B>在确认席位被撤销、归还或到期后，会停止组织的云同步。
+              <B>0.6.9-beta.13 及之后版本</B>在确认席位被撤销、归还或到期后，会停止组织的云同步。
               在已注册的设备上执行 <C>/pro &lt;有效的个人 Pro 密钥&gt;</C> 或 <C>/pro off</C> 会解除设备注册并开始归还席位。
               本机记忆、已保存在云端的文件和文件夹同步设置都会保留。
               请联系管理员确认席位状态。席位恢复后，核对组织名称和用户 ID，然后在「记忆同步」中重新输入口令。
@@ -609,16 +618,16 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               如需双向同步，请在两边使用相同的个人 Pro 密钥，然后在桌面版执行 <C>/todo sync on</C>。
               此功能默认关闭，仅同步任务，不会发送对话和记忆。执行 <C>/todo sync off</C> 即可停止。
             </P>
-            <H3>在 Discord 上重新绑定组织或设备密钥（尚未发布的 Bot 更新）</H3>
+            <H3>在 Discord 上重新绑定组织或设备密钥</H3>
             <P>
-              更新后，之前已绑定组织或设备密钥的用户需再次执行 <C>/verify</C>。
+              之前已绑定组织或设备密钥的用户请由本人再次执行 <C>/verify</C>。
               使用组织授权开通的服务器，还需管理员在相应服务器内重新绑定。
               如以相同的组织和用户 ID 重新注册设备，请用原来的 Discord 账号重新绑定，以沿用之前的数据。
             </P>
             <P>
-              更新后的 Bot 在无法确认组织合同或席位状态时，会暂停组织功能。
+              Bot 在无法确认组织合同或席位状态时，会暂停组织功能。
               个人 TODO 同步可使用个人 Pro 密钥或有效设备密钥，共用的组织密钥无法直接同步个人任务。
-              桌面版 0.6.9-beta.11 的 TODO 同步需要个人 Pro 密钥。
+              桌面版的 TODO 同步需要个人 Pro 密钥。
               已有的个人 Pro 绑定通常会保留。如果 Bot 无法确认旧版服务器的绑定，请管理员在该服务器内重新绑定。
             </P>
             <H3>在 Discord 上朗读消息</H3>
@@ -653,7 +662,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             <H2 id="dev">面向开发者</H2>
             <P>
               这是为制作并分发幽灵的人・想从周边工具向 Mirika 搭话的人准备的入口。
-              规格详情也可见仓库的 README。
+              规格详情也可见发布页所附 <C>mirika-sdk.zip</C> 内的随附文档。
             </P>
 
             <H3>制作并分发幽灵(.mirika)</H3>
@@ -664,7 +673,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             </P>
             <Note>
               v0.6.8 和 v0.6.9-beta.11 的 <C>mirika-sdk.zip</C> 缺少 <C>ghost-package.ts</C>，
-              仅靠压缩包内的文件无法运行 <C>mirika-package.mjs</C>。以下步骤适用于尚未发布的修正版，所需代码已内置。
+              仅靠压缩包内的文件无法运行 <C>mirika-package.mjs</C>。以下步骤适用于已内置所需代码的 0.6.9-beta.13 及之后版本。
             </Note>
             <Steps
               items={[
