@@ -619,6 +619,18 @@ export function buildCommandGroups(
           ),
         },
         {
+          name: "mission",
+          arg: "list|add|on|off|mode|run|log|pause|resume|stop|remove",
+          help: T(
+            "自律ミッション（単一サーバー固定・権限3段階・日次上限・活動ログ付き。リモート MCP は Pro）",
+            "Autonomous missions (single-server scoped, 3 permission tiers, daily caps, activity log; remote MCP requires Pro)",
+            "自主任务（单服务器隔离・3级权限・每日上限・活动日志；远程 MCP 需 Pro）",
+            "自主任務（單伺服器隔離・3級權限・每日上限・活動日誌；遠端 MCP 需 Pro）",
+            "자율 미션(단일 서버 격리·3단계 권한·일일 상한·활동 로그, 원격 MCP는 Pro)",
+          ),
+          since: "0.7.0",
+        },
+        {
           name: "home",
           arg: T(
             "[remo <トークン>|switchbot <トークン> <シークレット>|list|off]",
