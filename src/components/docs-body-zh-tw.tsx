@@ -355,6 +355,28 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
               <C>{'{"token","title","text"}'}</C> 送來通知。
               收到的通知與秘書的通知一樣,會挑她有空的時機、帶著人格轉達(每分鐘最多 3 件)。
             </P>
+            <H3>自主任務 (/mission)</H3>
+            <P>
+              <Since v="0.7.0" /> 針對單一 MCP 伺服器在背景靜默巡查、起草,或(僅在明確允許時)直接發佈。
+              與 <C>/auto</C> 和一般 <C>toolTrust</C> 完全獨立,可在詳細設定 →「VRChat 與連動」分頁或透過{' '}
+              <C>/mission add &lt;已登錄伺服器名&gt; draft hybrid &lt;目標&gt;</C>(例: <C>2.5ch</C>)設定
+              (<C>/mission list|on|off|mode|run|log|pause|resume|stop all|remove</C>)。
+              權限分為 3 級:<C>read</C>(僅瀏覽・摘要)、<C>draft</C>(自動草稿;無草稿專用工具時儲存至本機活動日誌)、<C>post</C>(直接發佈,僅明確選擇時)。
+            </P>
+            <P>
+              <B>安全防護(Sentinel Gate · fail-closed)</B>: 破壞、付款、刪除、捨棄、驗證變更及任意執行類詞彙,以及{' '}
+              <C>destructiveHint: true</C> 或詞彙與註解矛盾的工具始終會被攔截。
+              核准時會固定端點 URL 與已核准寫入工具的 <C>schemaHash</C>,變更後須重新核准。
+              外部寫入時,外送參數會掃描機密、電子郵件與本機路徑,並搭配每日上限(單一伺服器 20 次/日+單任務上限)、冷卻時間、24 小時去重、
+              <C>write-ahead</C> 日誌(<C>mission-journal.json</C>)與 <C>noRetry</C>,無法確認未執行的錯誤會維持 <C>unknown</C> 以防止重複發佈。
+            </P>
+            <Note>
+              觸發器支援 <C>changes</C>(<C>get_changes</C> 巡查連動)、<C>interval</C>(CLI 為分鐘數 5–1440)、<C>daily</C>(CLI 為 <C>HH:MM</C>)與 <C>hybrid</C>。
+              使用者輸入時會立即中斷;睡眠期間仍依設定執行,結果不會播報,僅靜默記錄至活動日誌。
+              <C>claude-cli</C> 會以 <C>--tools &quot;&quot;</C> 隔離執行;不支援完全工具隔離的{' '}
+              <C>agy-cli</C> / <C>codex-cli</C> 僅在具備本機(<C>device</C>・禁止重新導向)內建 LLM / Ollama / LM Studio 待命時退回使用(不會隱式退回區域網路或雲端)。
+              自主引擎本身<B>免費</B>(本機 stdio MCP / Google 預設),非 Google 遠端 MCP 伺服器仍需 <B>Pro</B>(執行時再次驗證)。
+            </Note>
           </section>
 
           {/* --- シナリオライター --- */}

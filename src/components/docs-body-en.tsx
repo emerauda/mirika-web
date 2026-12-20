@@ -365,6 +365,25 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               <C>{'{"token","title","text"}'}</C>.
               Like the secretary's notices, they are passed along through her persona at a quiet moment (up to 3 per minute).
             </P>
+            <H3>Autonomous Missions (/mission)</H3>
+            <P>
+              <Since v="0.7.0" /> Runs quietly in the background against a single MCP server to monitor, draft, or (only when explicitly allowed) post directly.
+              Completely independent of <C>/auto</C> and normal <C>toolTrust</C>. Configure it from Settings → &ldquo;VRChat &amp; Links&rdquo; or via{' '}
+              <C>/mission add &lt;registered-server&gt; draft hybrid &lt;goal&gt;</C> (e.g. <C>2.5ch</C>){' '}
+              (<C>/mission list|on|off|mode|run|log|pause|resume|stop all|remove</C>).
+              Three permission tiers are supported: <C>read</C> (read &amp; summary only), <C>draft</C> (auto-draft; falls back to Mirika&apos;s local activity log if the server has no draft tool), and <C>post</C> (direct posting, explicit opt-in only).
+            </P>
+            <P>
+              <B>Safety guardrails (Sentinel Gate, fail-closed)</B>: Destructive, payment, delete, discard, auth, and arbitrary-execution verbs, as well as{' '}
+              <C>destructiveHint: true</C> and contradictory verb/annotation pairs, are always blocked.
+              Approval pins the endpoint URL and each approved write tool&apos;s <C>schemaHash</C> (requiring re-approval if changed). For external writes, outbound arguments are scanned for secrets, email addresses, and local paths, backed by per-mission and server-wide (20/day) daily caps, cooldown, 24-hour dedup, a write-ahead journal (<C>mission-journal.json</C>), and <C>noRetry</C> so uncertain errors remain <C>unknown</C> to prevent double posting.
+            </P>
+            <Note>
+              Triggers support <C>changes</C> (via <C>get_changes</C> patrol), <C>interval</C> (CLI takes minutes 5–1440), <C>daily</C> (CLI takes <C>HH:MM</C>), and <C>hybrid</C>.
+              User input aborts any active run immediately; while sleeping, missions still run according to their settings and record silently to the activity log without speaking.
+              <C>claude-cli</C> runs with <C>--tools &quot;&quot;</C>; <C>agy-cli</C> / <C>codex-cli</C> fall back strictly to on-device (<C>device</C>, no-redirect) embedded LLM / Ollama / LM Studio standby and refuse otherwise (never falling back to LAN or cloud).
+              The autonomous engine itself is <B>Free</B> (local stdio MCP / Google presets); remote non-Google MCP servers remain <B>Pro</B> (re-checked at runtime).
+            </Note>
           </section>
 
           {/* --- シナリオライター --- */}

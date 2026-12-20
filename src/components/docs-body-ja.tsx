@@ -368,6 +368,28 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               <C>{'{"token","title","text"}'}</C> で知らせを届けられます。
               届いた知らせは秘書の知らせと同じく、手すきのタイミングで人格ごしに伝えます(1分に3件まで)。
             </P>
+            <H3>自律ミッション(/mission)</H3>
+            <P>
+              <Since v="0.7.0" /> 単一の MCP サーバーを対象に、裏で静かに見回り・下書き・（明示許可時のみ）直接投稿を行う仕組みです。
+              <C>/auto</C> や通常の <C>toolTrust</C> とは完全に独立しており、詳細設定 →「VRChat・連携」タブまたは{' '}
+              <C>/mission add &lt;登録サーバー名&gt; draft hybrid &lt;目標&gt;</C>（例: <C>2.5ch</C>）から設定できます
+              （<C>/mission list|on|off|mode|run|log|pause|resume|stop all|remove</C>）。
+              権限は <C>read</C>（閲覧・要約のみ）・<C>draft</C>（下書きまで自動。下書き専用ツールが無いサーバーはローカル活動ログへ保存）・<C>post</C>（直接投稿・明示選択時のみ）の 3 段階です。
+            </P>
+            <P>
+              <B>安全ガード(Sentinel Gate・fail-closed)</B>: 破壊・送金・削除・破棄・認証変更・任意実行系の語彙や{' '}
+              <C>destructiveHint: true</C>、語彙と注釈が矛盾するツールは常にブロックされます。
+              承認時にエンドポイント URL と承認済み書き込みツールの <C>schemaHash</C> を固定し、変更があれば実行を止めて再承認を求めます。
+              外部書き込み時は、送信引数の秘密情報・メール・ローカルパスを検査し、日次上限（サーバー全体 20 件/日＋ミッション別）・クールダウン・24 時間重複排除と、
+              <C>write-ahead</C> ジャーナル（<C>mission-journal.json</C>）・<C>noRetry</C> により、未実行を確定できないエラーは <C>unknown</C> として二重投稿を防ぎます。
+            </P>
+            <Note>
+              トリガーは <C>changes</C>（<C>get_changes</C> 見回り連動）・<C>interval</C>（CLI は分数指定 5〜1440）・<C>daily</C>（CLI は <C>HH:MM</C>）・<C>hybrid</C> の 4 種です。
+              ユーザー入力時は即座に中断し、睡眠中も設定に応じて実行したうえで、結果は読み上げず活動ログへの無音記録のみにします。
+              <C>claude-cli</C> は <C>--tools &quot;&quot;</C> で隔離実行し、ツール完全隔離に未対応の{' '}
+              <C>agy-cli</C> / <C>codex-cli</C> は端末内（<C>device</C>・リダイレクト禁止）の内蔵 LLM / Ollama / LM Studio 待機がある時のみフォールバックします（LAN・クラウドへの暗黙退避はしません）。
+              自律実行エンジン自体は<B>無料</B>（ローカル stdio MCP / Google プリセット）で使え、Google 以外のリモート MCP サーバーは引き続き <B>Pro</B> です（実行時にも再確認します）。
+            </Note>
           </section>
 
           {/* --- シナリオライター --- */}

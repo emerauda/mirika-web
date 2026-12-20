@@ -355,6 +355,28 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               <C>{'{"token","title","text"}'}</C> 형태로 알림을 보낼 수 있습니다.
               도착한 알림은 비서의 알림과 마찬가지로, 한가한 타이밍에 인격을 거쳐 전합니다(1분에 3건까지).
             </P>
+            <H3>자율 미션 (/mission)</H3>
+            <P>
+              <Since v="0.7.0" /> 단일 MCP 서버를 대상으로 백그라운드에서 조용히 순찰·초안 작성·(명시 허용 시에만) 직접 게시를 수행합니다.
+              <C>/auto</C> 및 일반 <C>toolTrust</C>와 완전히 분리되어 있으며, 상세 설정 → &ldquo;VRChat · 연동&rdquo; 탭 또는{' '}
+              <C>/mission add &lt;등록 서버명&gt; draft hybrid &lt;목표&gt;</C>(예: <C>2.5ch</C>)로 설정합니다
+              (<C>/mission list|on|off|mode|run|log|pause|resume|stop all|remove</C>).
+              권한은 <C>read</C>(열람·요약만)·<C>draft</C>(초안 자동 작성, 초안 도구가 없으면 로컬 활동 로그에 저장)·<C>post</C>(직접 게시, 명시 선택 시에만) 3단계입니다.
+            </P>
+            <P>
+              <B>안전 장치(Sentinel Gate · fail-closed)</B>: 파괴·결제·삭제·폐기·인증 변경·임의 실행 계열 어휘와{' '}
+              <C>destructiveHint: true</C>, 어휘와 주석이 모순되는 도구는 항상 차단됩니다.
+              승인 시 엔드포인트 URL과 승인된 쓰기 도구의 <C>schemaHash</C>를 고정하며 변경 시 재승인을 요구합니다.
+              외부 쓰기 시 전송 인수의 비밀 정보·이메일·로컬 경로를 검사하고, 일일 상한(서버 전체 20건/일+미션별)·쿨다운·24시간 중복 방지 및{' '}
+              <C>write-ahead</C> 저널(<C>mission-journal.json</C>)·<C>noRetry</C>로 미실행이 확정되지 않은 오류를 <C>unknown</C>으로 유지해 중복 게시를 막습니다.
+            </P>
+            <Note>
+              트리거는 <C>changes</C>(<C>get_changes</C> 순찰 연동)·<C>interval</C>(CLI는 분 단위 5~1440)·<C>daily</C>(CLI는 <C>HH:MM</C>)·<C>hybrid</C>를 지원합니다.
+              사용자 입력 시 즉시 중단되며, 수면 중에도 설정에 따라 실행하고 결과는 읽지 않고 활동 로그에만 조용히 기록합니다.
+              <C>claude-cli</C>는 <C>--tools &quot;&quot;</C>로 격리 실행하고, 완전 도구 격리가 미지원인{' '}
+              <C>agy-cli</C> / <C>codex-cli</C>는 기기 내(<C>device</C>·리다이렉트 금지) 내장 LLM / Ollama / LM Studio 대기가 있을 때만 폴백합니다(LAN·클라우드 암묵 전환 없음).
+              자율 엔진 자체는 <B>무료</B>(로컬 stdio MCP / Google 프리셋)이며, Google 외 원격 MCP 서버는 계속 <B>Pro</B>입니다(실행 시 재확인).
+            </Note>
           </section>
 
           {/* --- シナリオライター --- */}
