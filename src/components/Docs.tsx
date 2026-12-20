@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react';
 import { Search } from 'lucide-react';
 import { buildCommandGroups } from './docs-commands';
 import { Reveal } from './primitives';
@@ -83,6 +83,7 @@ export function Docs() {
   const COMMAND_GROUPS = useMemo(() => buildCommandGroups(t), [t]);
   const [query, setQuery] = useState('');
   const [bodyReady, setBodyReady] = useState(0);
+  const handleBodyReady = useCallback(() => setBodyReady((n) => n + 1), []);
   // 「読み始めた節」を指したいので、既定(画面中央)より上寄りの帯で見る
   const active = useActiveSection(SECTION_IDS, '-20% 0px -70% 0px', bodyReady);
 
@@ -224,7 +225,7 @@ export function Docs() {
         <article className="min-w-0">
           <Suspense fallback={<div className="min-h-[70vh]" aria-busy="true" />}>
             <Body commands={commands} commandCount={commandCount} />
-            <BodyReady onReady={() => setBodyReady((n) => n + 1)} />
+            <BodyReady key={lang} onReady={handleBodyReady} />
           </Suspense>
 
           <Reveal>

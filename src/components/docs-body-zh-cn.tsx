@@ -59,9 +59,10 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             <P>
               用 <C>/brain embedded</C> 或右键菜单开启。只在应用内部运行。
               模型会<B>按你的 PC 装得下的大小自动选择</B> —— VRAM
-              8GB 级选 Gemma 4 12B(4bit・约 6.7GB),不够则依次降到 E4B(约 5GB)、E2B(约 3GB)。
+              8GB 级选 Gemma 4 E4B(约 5GB),12GB 级以上选 12B(4bit・约 6.7GB),不够则降到 E2B(约 3GB)。
               如果你有 16GB・24GB 级的 GPU,<B>会先问你要不要下载更大的模型</B>(26B-A4B / 31B)。
               选择的理由会留在运行日志里。手头有 GGUF 的话,可用「打开 GGUF…」直接使用。
+              在右键 → 内置引擎菜单中,可以查看并切换当前后端(CUDA / Vulkan / CPU)和 GPU 显存占用。
             </P>
             <H3>本地运行时(推荐)</H3>
             <P>
@@ -209,6 +210,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             />
             <P>
               在 VRChat 中公开字幕时,等待回复期间会显示「思考中…」,使用 VOICEVOX / AivisSpeech 声音时也会自动显示署名(已按各自使用条款规范写法)。支持独立署名行的虚拟形象会在气泡外分两行常驻显示,并可通过 <B>Mirika → Credit Right</B> 切换左右位置。
+              此外还支持 <C>/vrchat share voice</C>(语音共享)、<C>/vrchat chatbox on|off</C>(标准 Chatbox)、<C>/vrchat diary</C>(外出日记),以及通过本地 OSCQuery 的 <B>OyasumiVR 睡眠状态联动</B>。
             </P>
             <Note>
               VRChat 联动期间，<C>vram-guard</C> 会立即卸载内置 LLM（实测 23–27 ms）并暂停 3D 渲染循环。
@@ -222,6 +224,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             <P>
               名字用 <C>/name</C>,自称用 <C>/first</C>,性格用 <C>/persona &lt;说明&gt;</C> 改写。
               想从示例里挑,用 <C>/persona sample</C>(元气青梅竹马・傲娇・管家风等)。
+              日常闲聊与自言自语的风格可用 <C>/talk otaku</C> / <C>/talk general</C> 切换。
               搭档一侧分别是 <C>/partner</C> <C>/partner first</C> <C>/partner persona</C>。
             </P>
             <P>
@@ -283,6 +286,11 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
             <P>
               通过 MCP 连接后,她就成了经由人格传达的秘书。Gmail・日历・Drive 只需像
               <C>/mcp add gmail</C> 这样报出预设名即可连接(首次会在浏览器打开 Google 的同意画面)。
+              远程 MCP 服务器支持<B>通用 OAuth 2.1(DCR + PKCE S256)</B>,可在详细设置 →「VRChat・连接」标签页的自定义连接器 UI 中添加、重新认证或删除。
+              若已连接服务器提供 <C>get_changes</C>(须含 <C>readOnlyHint: true</C>,可选 <C>get_rules</C> / <C>get_my_status</C>),秘书会自动定期巡查并在禁用工具的隔离回合中播报通知。
+            </P>
+            <P>
+              睡眠模式可用 <C>/sleep on|off</C>,睡眠期间的进出房低声播报可用 <C>/sleep presence on|off</C> 切换。
             </P>
             <P>
               <B>会影响到外部的操作,执行前先确认</B>
@@ -479,7 +487,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               <Pro />
             </H2>
             <P>
-              用 <C>/stream on</C> 进入「任意ラヂヲ」风的电台节目模式,<C>/stream start</C> 开播节目。
+              用 <C>/stream host</C> 进入「任意ラヂヲ」风的电台节目模式,<C>/stream start</C> 开播节目。
               收尾用 <C>/stream end</C>(以口令「えんいー(En-ii)」结束并转入待机)。
             </P>
             <P>

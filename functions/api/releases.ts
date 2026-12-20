@@ -20,6 +20,7 @@ function reply(body: string, source: 'github' | 'cache' | 'stale') {
   return new Response(body, {
     headers: {
       'content-type': 'application/json; charset=utf-8',
+      'x-content-type-options': 'nosniff',
       'cache-control': stale ? 'public, max-age=60, s-maxage=120' : 'public, max-age=60, s-maxage=300',
       'x-mirika-source': source,
       ...(stale ? { 'x-mirika-stale': '1' } : {}),
@@ -43,7 +44,10 @@ export const onRequestGet = async (context: {
   } catch {
     const stale = await cache.match(backup);
     if (stale) return reply(await stale.text(), 'stale');
-    return Response.json({ error: 'upstream' }, { status: 502, headers: { 'cache-control': 'no-store' } });
+    return Response.json(
+      { error: 'upstream' },
+      { status: 502, headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } },
+    );
   }
   const response = reply(body, 'github');
   context.waitUntil(cache.put(key, response.clone()));

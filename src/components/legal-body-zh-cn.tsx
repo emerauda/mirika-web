@@ -71,7 +71,7 @@ export function PrivacyBodyZhCn() {
         连接 Gmail・日历・Drive・远程 MCP 服务器等服务后,会从你的设备直接访问该目标地址。认证信息在设备内加密保存,不经过我们的服务器。
       </P>
       <P>
-        如果绑定了由 Mirika Project 运营的 Discord Bot(可选),Bot 会将密钥指纹、服务器设置、对话记忆(仅在你开启时)与 TODO 保存在 Cloudflare(Workers KV / Vectorize)中。对话记忆可随时通过「全部忘记」按钮删除,语音频道音频会在转写为文字后立即丢弃。
+        如果绑定了由 Mirika Project 运营的 Discord Bot(可选),Bot 会将密钥指纹、服务器设置、短期对话历史(按私信・服务器・语音分别隔离,自最后一次互动起保留24小时)、对话记忆(仅在你开启时)与 TODO 保存在 Cloudflare(Workers KV / Vectorize)中。对话记忆与短期历史可随时通过「全部忘记」按钮一并删除,语音频道音频会在转写为文字后立即丢弃。
         VRChat 联动(<C>/vrchat on</C>)通过设备本地 UDP(OSC)与 VRChat 通信,仅在开启共享时将字幕或语音发送给 VRChat(发送的内容将依 VRChat 条款展示或播放给同房间的其他参与者)。
       </P>
 

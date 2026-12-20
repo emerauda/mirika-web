@@ -222,12 +222,12 @@ export function Faq() {
     {
       q: t('動作に必要なスペックは?', 'What specs do I need?', { 'zh-CN': '需要什么配置?', 'zh-TW': '需要什麼配置?', ko: '필요한 사양은?' }),
       a: t(
-        '推奨は VRAM 8GB 級の GPU、または Apple Silicon(メモリ16GB)です。この場合、内蔵エンジンは Gemma 4 12B(4bit・約6.7GB)を自動で選びます。器が足りない端末では E4B(約5GB)→ E2B(約3GB)へ自動で下げるので、非力な環境でも動き続けます。Ollama や LM Studio を使えば、好きなモデルに差し替えられます。',
-        'Recommended: a GPU with ~8 GB VRAM, or Apple Silicon with 16 GB RAM — the built-in engine then picks Gemma 4 12B (4-bit, ~6.7 GB) automatically. On smaller machines it steps down to E4B (~5 GB) then E2B (~3 GB), so weak hardware keeps working. Ollama or LM Studio lets you swap in any model you like.',
+        '推奨は VRAM 8GB 級の GPU、または Apple Silicon(メモリ16GB)です。この場合、内蔵エンジンは Gemma 4 E4B(約5GB)を自動で選びます(12B は 12GB 級以上、4GB 級は E2B 約3GB に自動調整)。Ollama や LM Studio を使えば、好きなモデルに差し替えられます。',
+        'Recommended: a GPU with ~8 GB VRAM, or Apple Silicon with 16 GB RAM — the built-in engine then picks Gemma 4 E4B (~5 GB) automatically (12B is selected on 12 GB+ GPUs, and smaller machines step down to E2B ~3 GB). Ollama or LM Studio lets you swap in any model you like.',
         {
-          'zh-CN': '推荐 8GB 显存级 GPU,或 16GB 内存的 Apple Silicon——此时内置引擎自动选 Gemma 4 12B(4bit・约 6.7GB)。配置不够的机器会自动降到 E4B(约 5GB)→ E2B(约 3GB),弱机也能一直用。用 Ollama 或 LM Studio 可以换成任何你喜欢的模型。',
-          'zh-TW': '推薦 8GB 顯存級 GPU,或 16GB 記憶體的 Apple Silicon——此時內建引擎自動選 Gemma 4 12B(4bit・約 6.7GB)。配置不夠的機器會自動降到 E4B(約 5GB)→ E2B(約 3GB),弱機也能一直用。用 Ollama 或 LM Studio 可以換成任何你喜歡的模型。',
-          ko: '권장은 VRAM 8GB급 GPU 또는 Apple Silicon(메모리 16GB)입니다. 이때 내장 엔진은 Gemma 4 12B(4bit·약 6.7GB)를 자동으로 고릅니다. 사양이 부족한 기기는 E4B(약 5GB)→E2B(약 3GB)로 자동으로 낮추므로 저사양에서도 계속 돌아갑니다. Ollama나 LM Studio를 쓰면 원하는 모델로 바꿀 수 있습니다.',
+          'zh-CN': '推荐 8GB 显存级 GPU,或 16GB 内存的 Apple Silicon——此时内置引擎自动选 Gemma 4 E4B(约 5GB;12GB 级以上选 12B,较小配置降到 E2B 约 3GB)。用 Ollama 或 LM Studio 可以换成任何你喜欢的模型。',
+          'zh-TW': '推薦 8GB 顯存級 GPU,或 16GB 記憶體的 Apple Silicon——此時內建引擎自動選 Gemma 4 E4B(約 5GB;12GB 級以上選 12B,較小配置降到 E2B 約 3GB)。用 Ollama 或 LM Studio 可以換成任何你喜歡的模型。',
+          ko: '권장은 VRAM 8GB급 GPU 또는 Apple Silicon(메모리 16GB)입니다. 이때 내장 엔진은 Gemma 4 E4B(약 5GB)를 자동으로 고릅니다(12B는 12GB급 이상에서 선택되며, 저사양은 E2B 약 3GB로 자동 조정). Ollama나 LM Studio를 쓰면 원하는 모델로 바꿀 수 있습니다.',
         },
       ),
     },

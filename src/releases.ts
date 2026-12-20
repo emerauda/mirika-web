@@ -76,17 +76,17 @@ function readList(raw: unknown): Release[] {
     .sort((a, b) => compare(version(b.tag_name)!, version(a.tag_name)!));
 }
 
-// 先行版は正式版より新しい系列だけ。配布中の版の添付がまだ空なら正常な控えを保つ。
+function hasDesktopAssets(r: Release): boolean {
+  return Boolean(assetIn(r, 'win') || assetIn(r, 'cuda') || assetIn(r, 'linux'));
+}
+
+// 先行版は正式版より新しい系列かつデスクトップ添付が揃ったものだけ。配布準備中のプレリリースで正式版を落とさない。
 function catalog(latest: Release | null, list: Release[]): Catalog {
-  const preview = list.find((r) => r.prerelease);
+  if (latest && !hasDesktopAssets(latest)) throw new Error('Missing desktop assets');
+  const preview = list.find((r) => r.prerelease && hasDesktopAssets(r));
   const beta = preview && (!latest || compare(version(preview.tag_name)!, version(latest.tag_name)!) > 0)
     ? preview : null;
   if (!latest && !beta) throw new Error('No published release');
-  for (const r of [latest, beta]) {
-    if (r && !assetIn(r, 'win') && !assetIn(r, 'cuda') && !assetIn(r, 'linux')) {
-      throw new Error('Missing desktop assets');
-    }
-  }
   return { latest, preview: beta };
 }
 

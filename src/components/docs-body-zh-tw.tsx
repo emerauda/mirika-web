@@ -59,9 +59,10 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
             <P>
               用 <C>/brain embedded</C> 或從滑鼠右鍵選單啟用,只在應用程式內部運作。
               模型會<B>自動挑選裝得進你電腦的大小</B> —— VRAM
-              8GB 等級是 Gemma 4 12B(4bit・約6.7GB),不夠的話依序降為 E4B(約5GB)、E2B(約3GB)。
+              8GB 等級是 Gemma 4 E4B(約5GB),12GB 等級以上選 12B(4bit・約6.7GB),不夠的話降為 E2B(約3GB)。
               若你擁有 16GB・24GB 等級的 GPU,<B>會先詢問要不要下載更大的模型</B>(26B-A4B / 31B)。
               挑選的理由會留在運作記錄裡。手邊有 GGUF 的話,可用「開啟 GGUF…」直接使用。
+              在滑鼠右鍵 → 內建引擎選單中,可以檢視並切換目前的後端(CUDA / Vulkan / CPU)與 GPU 顯存使用量。
             </P>
             <H3>本地執行環境(推薦)</H3>
             <P>
@@ -209,6 +210,7 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
             />
             <P>
               在 VRChat 中公開字幕時,等待回覆期間會顯示「思考中…」,使用 VOICEVOX / AivisSpeech 聲音時也會自動顯示署名(已依各自使用條款規範寫法)。支援獨立署名列的虛擬形象會在氣泡外分兩列常駐顯示,並可透過 <B>Mirika → Credit Right</B> 切換左右位置。
+              此外也支援 <C>/vrchat share voice</C>(語音共用)、<C>/vrchat chatbox on|off</C>(標準 Chatbox)、<C>/vrchat diary</C>(外出日記),以及透過本機 OSCQuery 的 <B>OyasumiVR 睡眠狀態連動</B>。
             </P>
             <Note>
               VRChat 連動期間，<C>vram-guard</C> 會立即卸載內建 LLM（實測 23–27 ms）並暫停 3D 渲染迴圈。
@@ -222,6 +224,7 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
             <P>
               名字用 <C>/name</C>,自稱用 <C>/first</C>,性格用 <C>/persona &lt;說明&gt;</C> 改寫。
               想從範本挑選就用 <C>/persona sample</C>(活潑的青梅竹馬・傲嬌・執事風等)。
+              日常閒聊與自言自語的風格可用 <C>/talk otaku</C> / <C>/talk general</C> 切換。
               搭檔那側分別是 <C>/partner</C> <C>/partner first</C> <C>/partner persona</C>。
             </P>
             <P>
@@ -283,6 +286,11 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
             <P>
               透過 MCP 連接後,就成了帶著人格的秘書。Gmail・日曆・Drive 只要像
               <C>/mcp add gmail</C> 這樣輸入預設集名稱即可連上(第一次會在瀏覽器開啟 Google 的同意畫面)。
+              遠端 MCP 伺服器支援<B>通用 OAuth 2.1(DCR + PKCE S256)</B>,可在詳細設定 →「VRChat・連線」分頁的自訂連接器 UI 中新增、重新驗證或刪除。
+              若已連線伺服器提供 <C>get_changes</C>(須含 <C>readOnlyHint: true</C>,可選 <C>get_rules</C> / <C>get_my_status</C>),秘書會自動定期巡查並於停用工具的隔離回合中播報通知。
+            </P>
+            <P>
+              睡眠模式可用 <C>/sleep on|off</C>,睡眠期間的進出房低聲播報可用 <C>/sleep presence on|off</C> 切換。
             </P>
             <P>
               <B>會影響到外部的操作,執行前先確認</B>
@@ -479,7 +487,7 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
               <Pro />
             </H2>
             <P>
-              用 <C>/stream on</C> 進入「任意ラヂヲ」風格的廣播節目模式,<C>/stream start</C> 開始節目。
+              用 <C>/stream host</C> 進入「任意ラヂヲ」風格的廣播節目模式,<C>/stream start</C> 開始節目。
               收尾用 <C>/stream end</C>(以口令「えんいー(En-ii)」結束並回到待機)。
             </P>
             <P>

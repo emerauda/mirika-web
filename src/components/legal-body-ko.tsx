@@ -83,7 +83,7 @@ export function PrivacyBodyKo() {
         정보는 기기 안에 암호화되어 저장되며, 저희 서버를 거치지 않습니다.
       </P>
       <P>
-        Mirika Project가 운영하는 Discord 봇을 연동한 경우(선택), 봇은 키의 지문, 서버 설정, 대화 기억(켠 경우에만)과 TODO를 Cloudflare(Workers KV / Vectorize)에 저장합니다. 대화 기억은 「기억을 전부 잊기」 버튼으로 언제든 삭제할 수 있으며, 음성 채널 음성은 텍스트로 변환한 즉시 폐기됩니다.
+        Mirika Project가 운영하는 Discord 봇을 연동한 경우(선택), 봇은 키의 지문, 서버 설정, 단기 대화 기록(DM·서버·음성별로 분리하여 마지막 대화 후 24시간 보관), 대화 기억(켠 경우에만)과 TODO를 Cloudflare(Workers KV / Vectorize)에 저장합니다. 대화 기억과 단기 대화 기록은 「기억을 전부 잊기」 버튼으로 언제든 함께 삭제할 수 있으며, 음성 채널 음성은 텍스트로 변환한 즉시 폐기됩니다.
         VRChat 연동(<C>/vrchat on</C>)은 기기 내 로컬 UDP(OSC)로 VRChat과 통신하며, 공유를 켠 경우에만 자막이나 음성을 VRChat으로 보냅니다(전송된 내용은 VRChat 약관에 따라 같은 공간의 다른 참가자에게도 표시·재생됩니다).
       </P>
 

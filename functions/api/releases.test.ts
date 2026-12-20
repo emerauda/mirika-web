@@ -77,6 +77,12 @@ test('壊れた一覧、下書き、正式版と誤記された先行版、添�
   }
 });
 
+test('添付が揃っていない先行版は無視し、正式版カタログを 502 で落とさない', () => {
+  const incompleteBeta = { ...release('0.6.9-beta.99'), assets: [] };
+  const result = readCatalog({ latest: stable, list: [incompleteBeta, preview, stable] });
+  assert.deepEqual(result, selected);
+});
+
 // Cache API と localStorage はそれぞれのテストだけで差し替える。外部通信は行わない。
 function substitute(t: TestContext, name: string, value: unknown) {
   const old = Object.getOwnPropertyDescriptor(globalThis, name);

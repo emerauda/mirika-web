@@ -62,7 +62,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             <P>
               <C>/brain embedded</C>, or use the right-click menu. It runs entirely inside the app.{' '}
               <B>A model sized to fit your PC is chosen automatically</B> — an 8 GB VRAM
-              class gets Gemma 4 12B (4-bit, about 6.7 GB); with less, it steps down to E4B (about 5 GB), then E2B (about 3 GB).
+              class gets Gemma 4 E4B (about 5 GB), 12 GB+ gets 12B (4-bit, about 6.7 GB), and smaller machines step down to E2B (about 3 GB).
               If you have a 16 GB or 24 GB class GPU, <B>she asks whether to download something bigger</B> (26B-A4B / 31B).
               The reason for the choice is recorded in the activity log. If you already have a GGUF, "Open GGUF…" lets you use it.
               The current backend (CUDA / Vulkan / CPU) and the GPU usage are visible and adjustable
@@ -215,6 +215,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             />
             <P>
               When sharing captions in VRChat, she displays a thinking caption while generating a reply and automatically adds voice credits for VOICEVOX / AivisSpeech (normalized to each voice's terms). Avatars with the dedicated credit line show them as a 2-row strip outside the main bubble with a <B>Mirika → Credit Right</B> side toggle.
+              It also supports <C>/vrchat share voice</C>, <C>/vrchat chatbox on|off</C> (standard Chatbox), <C>/vrchat diary</C> (outing diary), and read-only <B>OyasumiVR sleep sync</B> via local OSCQuery.
             </P>
             <Note>
               While VRChat integration is active, <C>vram-guard</C> immediately unloads the embedded LLM (23–27 ms measured) and pauses the 3D render loop.
@@ -228,6 +229,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             <P>
               Rewrite her name with <C>/name</C>, her first-person pronoun with <C>/first</C>, and her personality with <C>/persona &lt;description&gt;</C>.
               To pick from samples, <C>/persona sample</C> (cheerful childhood friend, tsundere, butler-style, and more).
+              Switch everyday small-talk flavor between <C>/talk otaku</C> and <C>/talk general</C>.
               For the partner it is <C>/partner</C> <C>/partner first</C> <C>/partner persona</C> respectively.
             </P>
             <P>
@@ -292,6 +294,11 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             <P>
               Connect over MCP and she becomes a secretary who speaks through her persona. Gmail, Calendar, and Drive connect
               with just a preset name, like <C>/mcp add gmail</C> (the first time opens Google's consent screen in your browser).
+              Remote MCP servers support <B>generic OAuth 2.1 (DCR + PKCE S256)</B> and can be added, re-authenticated, or removed from Settings → "VRChat & Integrations".
+              Any connected server exposing <C>get_changes</C> (<C>readOnlyHint: true</C> required; optional <C>get_rules</C> / <C>get_my_status</C>) is automatically polled by the secretary using an isolated, tool-disabled notification turn.
+            </P>
+            <P>
+              Control sleep mode with <C>/sleep on|off</C> and toggle join/leave whispers during sleep with <C>/sleep presence on|off</C>.
             </P>
             <P>
               <B>Anything that reaches outside is confirmed before it runs</B>
@@ -509,7 +516,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               <Pro />
             </H2>
             <P>
-              <C>/stream on</C> enters the radio-show style program mode, and <C>/stream start</C> opens the show.
+              <C>/stream host</C> enters the radio-show style program mode, and <C>/stream start</C> opens the show.
               Close with <C>/stream end</C> (she ends on the sign-off "En-ii" and goes to standby).
             </P>
             <P>

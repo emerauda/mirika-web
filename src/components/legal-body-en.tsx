@@ -96,7 +96,7 @@ export function PrivacyBodyEn() {
         through our servers.
       </P>
       <P>
-        If you link the Discord Bot operated by Mirika Project (optional), it stores a fingerprint of your key, server settings, conversation memories (only if you turn them on), and TODOs on Cloudflare (Workers KV / Vectorize). You can delete stored conversation memories at any time with the "Forget everything" button, and voice-channel audio is discarded immediately after transcription.
+        If you link the Discord Bot operated by Mirika Project (optional), it stores a fingerprint of your key, server settings, short-term conversation history (isolated per DM / server / voice room and kept for 24 hours after the last exchange), conversation memories (only if you turn them on), and TODOs on Cloudflare (Workers KV / Vectorize). You can delete stored conversation memories and short-term history together at any time with the "Forget everything" button, and voice-channel audio is discarded immediately after transcription.
         VRChat integration (<C>/vrchat on</C>) communicates over local UDP (OSC) with VRChat on your PC and only passes captions or voice to VRChat when sharing is enabled (anything sent may be shown or played to other participants in the room under VRChat's terms).
       </P>
 

@@ -68,7 +68,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             <P>
               <C>/brain embedded</C> か右クリックメニューから。アプリの中だけで動きます。
               モデルは<B>お使いの PC に載る大きさが自動で選ばれます</B> —— VRAM
-              8GB 級なら Gemma 4 12B(4bit・約6.7GB)、そこまで無ければ E4B(約5GB)、E2B(約3GB)と下がります。
+              8GB 級なら Gemma 4 E4B(約5GB)、12GB 級以上なら 12B(4bit・約6.7GB)、そこまで無ければ E2B(約3GB)に下がります。
               16GB・24GB 級の GPU をお持ちなら、<B>もっと大きいものを落とすかどうかお尋ねします</B>(26B-A4B / 31B)。
               選んだ理由は動作ログに残ります。GGUF をお持ちなら「GGUF を開く…」でそれを使えます。
               いまのバックエンド(CUDA / Vulkan / CPU)と GPU の使い方は、右クリック →
@@ -221,6 +221,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             />
             <P>
               発話公開時は返事待ちのあいだ「考え中…」を出し、VOICEVOX・AivisSpeech の声ではクレジットも表示します（規約表記に合わせて自動補正）。クレジット行対応アバターでは吹き出し外の 2 段表示と <B>Mirika → Credit Right</B> による左右切替に対応します。
+              さらに <C>/vrchat share voice</C>（音声共有）、<C>/vrchat chatbox on|off</C>（標準 Chatbox）、<C>/vrchat diary</C>（お出かけ日記）と、ローカル OSCQuery による <B>OyasumiVR 睡眠状態連動</B>に対応しています。
             </P>
             <Note>
               VRChat 連携中の <C>vram-guard</C> は内蔵 LLM を即座に解放（23〜27 ms 実測）し、3D 描画ループを一時停止します。
@@ -234,6 +235,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             <P>
               名前は <C>/name</C>、一人称は <C>/first</C>、性格は <C>/persona &lt;説明&gt;</C> で書き換えます。
               サンプルから選ぶなら <C>/persona sample</C>(元気な幼なじみ・ツンデレ・執事風など)。
+              普段の雑談や独り言の味付けは <C>/talk otaku</C> / <C>/talk general</C> で切り替えられます。
               相方側はそれぞれ <C>/partner</C> <C>/partner first</C> <C>/partner persona</C>。
             </P>
             <P>
@@ -296,6 +298,11 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             <P>
               MCP でつなぐと、人格を通した秘書になります。Gmail・カレンダー・Drive は
               <C>/mcp add gmail</C> のようにプリセット名だけで繋がります(初回はブラウザで Google の同意画面)。
+              リモート MCP サーバーは<B>汎用 OAuth 2.1(DCR + PKCE S256)</B>に対応し、詳細設定 →「VRChat・連携」タブのカスタムコネクタ UI から追加・再認証・削除できます。
+              接続中サーバーが <C>get_changes</C>(<C>readOnlyHint: true</C> 必須・任意で <C>get_rules</C> / <C>get_my_status</C>)を公開していれば、サーバー名に依存せず自動で定期見回りを行います(取得した未信頼テキストはツール無効の隔離ターンで処理)。
+            </P>
+            <P>
+              おやすみモードは <C>/sleep on|off</C>、睡眠中の入退室耳打ちの切替は <C>/sleep presence on|off</C> で制御できます。
             </P>
             <P>
               <B>外に影響する操作は、実行の前に確かめます</B>
@@ -508,7 +515,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               <Pro />
             </H2>
             <P>
-              <C>/stream on</C> で任意ラヂヲ風のラジオ番組モードに入り、<C>/stream start</C> で番組が開きます。
+              <C>/stream host</C> で任意ラヂヲ風のラジオ番組モードに入り、<C>/stream start</C> で番組が開きます。
               締めは <C>/stream end</C>(合言葉「えんいー」で終わってスタンバイへ)。
             </P>
             <P>

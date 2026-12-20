@@ -59,9 +59,10 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             <P>
               <C>/brain embedded</C> 또는 우클릭 메뉴에서. 앱 안에서만 동작합니다.
               모델은 <B>쓰시는 PC에 올라가는 크기가 자동으로 선택됩니다</B> —— VRAM
-              8GB급이면 Gemma 4 12B(4bit·약 6.7GB), 거기까지는 안 되면 E4B(약 5GB), E2B(약 3GB)로 내려갑니다.
+              8GB급이면 Gemma 4 E4B(약 5GB), 12GB급 이상이면 12B(4bit·약 6.7GB), 거기까지는 안 되면 E2B(약 3GB)로 내려갑니다.
               16GB·24GB급 GPU를 갖고 계시다면 <B>더 큰 것을 내려받을지 여쭤봅니다</B>(26B-A4B / 31B).
               선택한 이유는 동작 로그에 남습니다. GGUF를 갖고 계시다면 "GGUF 열기…"로 그것을 쓸 수 있습니다.
+              우클릭 → 내장 엔진 메뉴에서 현재 백엔드(CUDA / Vulkan / CPU)와 GPU 사용량을 확인·변경할 수 있습니다.
             </P>
             <H3>로컬 런타임(권장)</H3>
             <P>
@@ -209,6 +210,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             />
             <P>
               VRChat에서 자막을 공개할 때는 답변을 기다리는 동안 「생각 중…」을 띄우고, VOICEVOX·AivisSpeech 목소리에는 크레딧도 함께 표시합니다(각 약관 표기에 맞게 자동 보정). 전용 크레딧 줄을 지원하는 아바타에서는 말풍선 바깥 2단 표시와 <B>Mirika → Credit Right</B> 좌우 전환을 지원합니다.
+              또한 <C>/vrchat share voice</C>(음성 공유), <C>/vrchat chatbox on|off</C>(표준 Chatbox), <C>/vrchat diary</C>(외출 일기), 로컬 OSCQuery를 통한 <B>OyasumiVR 수면 상태 연동</B>을 지원합니다.
             </P>
             <Note>
               VRChat 연동 중 <C>vram-guard</C>가 내장 LLM을 즉시 해제(실측 23~27 ms)하고 3D 렌더 루프를 일시 중지합니다.
@@ -222,6 +224,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             <P>
               이름은 <C>/name</C>, 1인칭은 <C>/first</C>, 성격은 <C>/persona &lt;설명&gt;</C>으로 다시 씁니다.
               샘플에서 고르려면 <C>/persona sample</C>(발랄한 소꿉친구·츤데레·집사풍 등).
+              평소 잡담·혼잣말의 분위기는 <C>/talk otaku</C> / <C>/talk general</C>로 전환할 수 있습니다.
               파트너 쪽은 각각 <C>/partner</C> <C>/partner first</C> <C>/partner persona</C>.
             </P>
             <P>
@@ -284,6 +287,11 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             <P>
               MCP로 연결하면 인격을 거친 비서가 됩니다. Gmail·캘린더·Drive는 <C>/mcp add gmail</C>처럼
               프리셋 이름만으로 연결됩니다(첫 회에는 브라우저에서 Google 동의 화면이 열립니다).
+              원격 MCP 서버는 <B>범용 OAuth 2.1(DCR + PKCE S256)</B>을 지원하며, 상세 설정 → 「VRChat·연동」 탭의 커스텀 커넥터 UI에서 추가·재인증·삭제할 수 있습니다.
+              연결된 서버가 <C>get_changes</C>(<C>readOnlyHint: true</C> 필수, 선택으로 <C>get_rules</C> / <C>get_my_status</C>)를 제공하면 비서가 자동으로 정기 순찰하며, 도구가 비활성화된 격리 턴으로 알림을 전합니다.
+            </P>
+            <P>
+              수면 모드는 <C>/sleep on|off</C>, 수면 중 입퇴장 귓속말은 <C>/sleep presence on|off</C>로 전환할 수 있습니다.
             </P>
             <P>
               <B>밖에 영향을 주는 작업은 실행 전에 확인합니다</B>
@@ -479,7 +487,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               <Pro />
             </H2>
             <P>
-              <C>/stream on</C>으로 任意ラヂヲ풍의 라디오 방송 모드에 들어가고, <C>/stream start</C>로 방송이 열립니다.
+              <C>/stream host</C>로 任意ラヂヲ풍의 라디오 방송 모드에 들어가고, <C>/stream start</C>로 방송이 열립니다.
               마무리는 <C>/stream end</C>(맺음말 "엔이-(En-ii)"로 끝나고 스탠바이로).
             </P>
             <P>
