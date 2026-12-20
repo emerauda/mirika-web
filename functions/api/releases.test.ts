@@ -202,12 +202,26 @@ test('GitHub API 制限時は raw releases.json へフォールバックし、�
   assert.deepEqual(await kept.json(), feed);
 });
 
-test('HEAD /api/releases は JSON ヘッダと nosniff を伴う空ボディ 200 を返す', async (t) => {
+test('HEAD /api/releases は JSON ヘッダとセキュリティヘッダを伴う空ボディ 200 を返す', async (t) => {
   const edge = proxy(t);
   const res = await edge.head(Response.json([stable, preview]));
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('content-type'), 'application/json; charset=utf-8');
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(res.headers.get('x-frame-options'), 'DENY');
+  assert.equal(res.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+  assert.equal(
+    res.headers.get('permissions-policy'),
+    'camera=(), microphone=(), geolocation=(), payment=()',
+  );
+  assert.equal(
+    res.headers.get('strict-transport-security'),
+    'max-age=31536000; includeSubDomains',
+  );
+  assert.equal(
+    res.headers.get('content-security-policy'),
+    "default-src 'none'; frame-ancestors 'none'",
+  );
   assert.equal(await res.text(), '');
 });
 
@@ -216,6 +230,21 @@ test('控えなしの制限時は再試行やキャッシュをせずブラウ�
   const unavailable = await edge.request(new Response(null, { status: 429 }), new Response(null, { status: 404 }));
   assert.equal(unavailable.status, 502);
   assert.equal(unavailable.headers.get('cache-control'), 'no-store');
+  assert.equal(unavailable.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(unavailable.headers.get('x-frame-options'), 'DENY');
+  assert.equal(unavailable.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+  assert.equal(
+    unavailable.headers.get('permissions-policy'),
+    'camera=(), microphone=(), geolocation=(), payment=()',
+  );
+  assert.equal(
+    unavailable.headers.get('strict-transport-security'),
+    'max-age=31536000; includeSubDomains',
+  );
+  assert.equal(
+    unavailable.headers.get('content-security-policy'),
+    "default-src 'none'; frame-ancestors 'none'",
+  );
   assert.deepEqual(edge.stats(), [2, 0]);
 });
 

@@ -40,6 +40,11 @@ function reply(body: string, source: Source) {
     headers: {
       'content-type': 'application/json; charset=utf-8',
       'x-content-type-options': 'nosniff',
+      'x-frame-options': 'DENY',
+      'referrer-policy': 'strict-origin-when-cross-origin',
+      'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+      'strict-transport-security': 'max-age=31536000; includeSubDomains',
+      'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
       'cache-control': stale ? 'public, max-age=60, s-maxage=60' : 'public, max-age=60, s-maxage=300',
       'x-mirika-source': source,
       ...(stale ? { 'x-mirika-stale': '1' } : {}),
@@ -119,7 +124,18 @@ export const onRequestGet = async (context: {
 
   return Response.json(
     { error: 'upstream' },
-    { status: 502, headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } },
+    {
+      status: 502,
+      headers: {
+        'cache-control': 'no-store',
+        'x-content-type-options': 'nosniff',
+        'x-frame-options': 'DENY',
+        'referrer-policy': 'strict-origin-when-cross-origin',
+        'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+        'strict-transport-security': 'max-age=31536000; includeSubDomains',
+        'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+      },
+    },
   );
 };
 
