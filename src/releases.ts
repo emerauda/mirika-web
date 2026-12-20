@@ -90,13 +90,34 @@ function catalog(latest: Release | null, list: Release[]): Catalog {
   return { latest, preview: beta };
 }
 
-export function readCatalog(raw: unknown): Catalog {
+export function readFeed(raw: unknown): Feed {
   if (!record(raw) || !Array.isArray(raw.list)) throw new Error('Invalid release response');
   const latest = readRelease(raw.latest);
   if (raw.latest !== null && (!latest || latest.prerelease)) throw new Error('Invalid stable release');
   const list = readList(raw.list);
   if (raw.list.length && !list.length) throw new Error('Invalid release list');
-  return catalog(latest ?? list.find((r) => !r.prerelease) ?? null, list);
+  const resolved = latest ?? list.find((r) => !r.prerelease) ?? null;
+  catalog(resolved, list);
+  return { latest: resolved, list };
+}
+
+export function isFeedNewer(candidate: Feed, baseline: Feed): boolean {
+  const rank = (f: Feed): [number[], number[]] => {
+    const c = catalog(f.latest, f.list);
+    const stable = c.latest ? version(c.latest.tag_name) ?? [] : [];
+    const preview = c.preview ? version(c.preview.tag_name) ?? [] : [];
+    return [stable, preview];
+  };
+  const [cs, cp] = rank(candidate);
+  const [bs, bp] = rank(baseline);
+  const sCmp = compare(cs.length ? cs : [0], bs.length ? bs : [0]);
+  if (sCmp !== 0) return sCmp > 0;
+  return compare(cp.length ? cp : [0], bp.length ? bp : [0]) > 0;
+}
+
+export function readCatalog(raw: unknown): Catalog {
+  const feed = readFeed(raw);
+  return catalog(feed.latest, feed.list);
 }
 
 async function fetchStable(request: (url: string) => Promise<Response>): Promise<Release | null> {

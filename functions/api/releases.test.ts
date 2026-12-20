@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test, type TestContext } from 'node:test';
 import { assetIn, fetchMirror, readCatalog, RELEASES } from '../../src/releases.ts';
 import { cachedDownloads, refreshDownloads } from '../../src/downloads.ts';
-import { onRequestGet } from './releases.ts';
+import { onRequestGet, onRequestHead } from './releases.ts';
 
 function release(v: string, docs = false) {
   const tag_name = 'v' + v;
@@ -120,6 +120,17 @@ function proxy(t: TestContext) {
       assert.equal(queue.length, 0);
       return result;
     },
+    async head(...responses: Response[]) {
+      queue.push(...responses);
+      const tasks: Promise<unknown>[] = [];
+      const result = await onRequestHead({
+        request: new Request('https://mirika.dev/api/releases', { method: 'HEAD' }),
+        waitUntil: (p) => { tasks.push(p); },
+      });
+      await Promise.all(tasks);
+      assert.equal(queue.length, 0);
+      return result;
+    },
   };
 }
 
@@ -130,28 +141,82 @@ test('正常応答を共有し、一時障害で控えを上書きせず、復�
   assert.deepEqual(await ok.json(), feed);
   assert.equal((await edge.request()).headers.get('x-mirika-source'), 'cache');
   assert.deepEqual(edge.stats(), [1, 2]);
-  edge.expire();
   for (const responses of [
-    [new Response(null, { status: 403 })], [new Response('<html>')], [Response.json({})],
-    [Response.json([{ ...stable, assets: [] }])], [Response.json(onlyPreviews), new Response(null, { status: 429 })],
-    [Response.json(onlyPreviews), Response.json(preview)],
+    [new Response(null, { status: 403 }), new Response(null, { status: 404 })],
+    [new Response('<html>'), new Response(null, { status: 404 })],
+    [Response.json({}), new Response(null, { status: 404 })],
+    [Response.json([{ ...stable, assets: [] }]), new Response(null, { status: 404 })],
+    [Response.json(onlyPreviews), new Response(null, { status: 429 }), new Response(null, { status: 404 })],
+    [Response.json(onlyPreviews), Response.json(preview), new Response(null, { status: 404 })],
   ]) {
+    edge.expire();
     const stale = await edge.request(...responses);
     assert.equal(stale.headers.get('x-mirika-stale'), '1');
     assert.deepEqual(await stale.json(), feed);
+    // 障害時も 60 秒控えが key に入り、次のアクセスで上流を連打しない
+    const cachedStale = await edge.request();
+    assert.equal(cachedStale.headers.get('x-mirika-source'), 'stale');
+    assert.equal(cachedStale.headers.get('x-mirika-stale'), '1');
   }
-  assert.deepEqual(edge.stats(), [9, 2]);
+  // 1 (ok) + 4*2 + 2*3 = 15 reads; 2 (ok writes) + 6*1 (key stale cache, backup unchanged) = 8 writes
+  assert.deepEqual(edge.stats(), [15, 8]);
+  edge.expire();
   const next = release('0.6.9');
   assert.deepEqual(readCatalog(await (await edge.request(Response.json([preview, next]))).json()), { latest: next, preview: null });
-  assert.deepEqual(edge.stats(), [10, 4]);
+  assert.deepEqual(edge.stats(), [16, 10]);
+});
+
+test('GitHub API 制限時は raw releases.json へフォールバックし、改ざん・古いフィードは拒否して backup を守る', async (t) => {
+  const edge = proxy(t);
+  // 初回で raw から取得できること（backup は未保存のまま）
+  const fromRaw = await edge.request(new Response(null, { status: 403 }), Response.json(feed));
+  assert.equal(fromRaw.status, 200);
+  assert.equal(fromRaw.headers.get('x-mirika-source'), 'raw');
+  assert.deepEqual(await fromRaw.json(), feed);
+  assert.equal((await edge.request()).headers.get('x-mirika-source'), 'cache');
+
+  // 正常な GitHub API 応答で backup を作成する
+  edge.expire();
+  const fromGh = await edge.request(Response.json([stable, preview]));
+  assert.equal(fromGh.headers.get('x-mirika-source'), 'github');
+
+  // 改ざんされた raw フィード（外部 URL / 空の安定版添付）は拒否し stale へ落とす
+  edge.expire();
+  const evil = {
+    latest: {
+      ...stable,
+      assets: [{ name: 'Mirika-Setup-0.6.8.exe', browser_download_url: 'https://evil.example/a.exe' }],
+    },
+    list: [preview],
+  };
+  const rejected = await edge.request(new Response(null, { status: 429 }), Response.json(evil));
+  assert.equal(rejected.headers.get('x-mirika-source'), 'stale');
+  assert.deepEqual(await rejected.json(), feed);
+
+  // 古い raw フィードは新しい backup を巻き戻さず、backup も上書きしない
+  edge.expire();
+  const older = release('0.6.9-beta.10', true);
+  const olderFeed = { latest: stable, list: [older, stable] };
+  const kept = await edge.request(new Response(null, { status: 429 }), Response.json(olderFeed));
+  assert.equal(kept.headers.get('x-mirika-source'), 'stale');
+  assert.deepEqual(await kept.json(), feed);
+});
+
+test('HEAD /api/releases は JSON ヘッダと nosniff を伴う空ボディ 200 を返す', async (t) => {
+  const edge = proxy(t);
+  const res = await edge.head(Response.json([stable, preview]));
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'application/json; charset=utf-8');
+  assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(await res.text(), '');
 });
 
 test('控えなしの制限時は再試行やキャッシュをせずブラウザへ通知', async (t) => {
   const edge = proxy(t);
-  const unavailable = await edge.request(new Response(null, { status: 429 }));
+  const unavailable = await edge.request(new Response(null, { status: 429 }), new Response(null, { status: 404 }));
   assert.equal(unavailable.status, 502);
   assert.equal(unavailable.headers.get('cache-control'), 'no-store');
-  assert.deepEqual(edge.stats(), [1, 0]);
+  assert.deepEqual(edge.stats(), [2, 0]);
 });
 
 test('先行版のみの正常応答もキャッシュし、5xx は一度だけ再試行', async (t) => {
