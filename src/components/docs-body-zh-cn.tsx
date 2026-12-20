@@ -299,6 +299,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               <C>/mcp add gmail</C> 这样报出预设名即可连接(首次会在浏览器打开 Google 的同意画面)。
               远程 MCP 服务器支持<B>通用 OAuth 2.1(DCR + PKCE S256)</B>,可在详细设置 →「VRChat・连接」标签页的自定义连接器 UI 中添加、重新认证或删除。
               若已连接服务器提供 <C>get_changes</C>(须含 <C>readOnlyHint: true</C>,可选 <C>get_rules</C> / <C>get_my_status</C>),秘书会自动定期巡查并在禁用工具的隔离回合中播报通知。
+              因临时故障或中途断线而离线的 MCP 服务器会通过指数退避(约 30 秒 → 约 60 秒 → … → 上限 10 分钟,±15% 抖动)与 60 秒周期看门狗自动重连(遇认证错误、永久错误或策略禁止时停止,且不会擅自打开浏览器 OAuth 同意页面)。
             </P>
             <P>
               睡眠模式可用 <C>/sleep on|off</C>,睡眠期间的进出房低声播报可用 <C>/sleep presence on|off</C> 切换。
@@ -375,6 +376,7 @@ export function DocsBodyZhCn({ commands, commandCount }: { commands: ReactNode; 
               用户输入时会立即中断;睡眠期间仍按设置执行,结果不会播报,仅静默记录到活动日志。
               <C>claude-cli</C> 通过 <C>--tools &quot;&quot;</C> 隔离运行;不支持完全工具隔离的{' '}
               <C>agy-cli</C> / <C>codex-cli</C> 仅在存在本机(<C>device</C>・禁止重定向)内置 LLM / Ollama / LM Studio 待机时回退(不会隐式回退至局域网或云端)。
+              若在 VRChat 运行等显存(VRAM)不足的情况下大型本地模型(Ollama / LM Studio)加载失败,会排除嵌入、语音、OCR 及云端变体,优先尝试轻量模型(含首次在内最多 4 个候选),并在当前会话中记住可用模型。
               自主引擎本身<B>免费</B>(本地 stdio MCP / Google 预设),非 Google 远程 MCP 服务器仍需 <B>Pro</B>(运行时再次校验)。
             </Note>
           </section>

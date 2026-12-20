@@ -300,6 +300,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               프리셋 이름만으로 연결됩니다(첫 회에는 브라우저에서 Google 동의 화면이 열립니다).
               원격 MCP 서버는 <B>범용 OAuth 2.1(DCR + PKCE S256)</B>을 지원하며, 상세 설정 → 「VRChat·연동」 탭의 커스텀 커넥터 UI에서 추가·재인증·삭제할 수 있습니다.
               연결된 서버가 <C>get_changes</C>(<C>readOnlyHint: true</C> 필수, 선택으로 <C>get_rules</C> / <C>get_my_status</C>)를 제공하면 비서가 자동으로 정기 순찰하며, 도구가 비활성화된 격리 턴으로 알림을 전합니다.
+              일시적 오류나 도중 연결 해제로 오프라인이 된 MCP 서버는 지수 백오프(약 30초 → 약 60초 → … → 최대 10분, ±15% 지터)와 60초 주기 감시로 자동 재연결합니다(인증 오류·영구 오류·정책 비허용 시에는 중지하며, 브라우저 OAuth 동의 화면을 임의로 열지 않습니다).
             </P>
             <P>
               수면 모드는 <C>/sleep on|off</C>, 수면 중 입퇴장 귓속말은 <C>/sleep presence on|off</C>로 전환할 수 있습니다.
@@ -375,6 +376,7 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
               사용자 입력 시 즉시 중단되며, 수면 중에도 설정에 따라 실행하고 결과는 읽지 않고 활동 로그에만 조용히 기록합니다.
               <C>claude-cli</C>는 <C>--tools &quot;&quot;</C>로 격리 실행하고, 완전 도구 격리가 미지원인{' '}
               <C>agy-cli</C> / <C>codex-cli</C>는 기기 내(<C>device</C>·리다이렉트 금지) 내장 LLM / Ollama / LM Studio 대기가 있을 때만 폴백합니다(LAN·클라우드 암묵 전환 없음).
+              VRChat 실행 중 등 VRAM 부족으로 대형 로컬 모델(Ollama / LM Studio) 로드에 실패하면 임베딩·음성·OCR·클라우드 계열을 제외하고 경량 모델을 우선으로 첫 시도를 포함해 최대 4개 후보를 순서대로 시도하며, 성공한 모델을 세션 중 기억합니다.
               자율 엔진 자체는 <B>무료</B>(로컬 stdio MCP / Google 프리셋)이며, Google 외 원격 MCP 서버는 계속 <B>Pro</B>입니다(실행 시 재확인).
             </Note>
           </section>

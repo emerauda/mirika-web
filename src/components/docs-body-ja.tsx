@@ -311,6 +311,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               <C>/mcp add gmail</C> のようにプリセット名だけで繋がります(初回はブラウザで Google の同意画面)。
               リモート MCP サーバーは<B>汎用 OAuth 2.1(DCR + PKCE S256)</B>に対応し、詳細設定 →「VRChat・連携」タブのカスタムコネクタ UI から追加・再認証・削除できます。
               接続中サーバーが <C>get_changes</C>(<C>readOnlyHint: true</C> 必須・任意で <C>get_rules</C> / <C>get_my_status</C>)を公開していれば、サーバー名に依存せず自動で定期見回りを行います(取得した未信頼テキストはツール無効の隔離ターンで処理)。
+              一時障害や途中切断でオフラインになった MCP サーバーは、指数バックオフ（約 30 秒 → 約 60 秒 → … → 上限 10 分・±15% ジッター付き）と 60 秒周期のウォッチドッグで自動再接続します（認証エラー・恒久エラー・ポリシー不許可時は停止し、ブラウザの OAuth 同意画面を勝手に開くことはありません）。
             </P>
             <P>
               おやすみモードは <C>/sleep on|off</C>、睡眠中の入退室耳打ちの切替は <C>/sleep presence on|off</C> で制御できます。
@@ -388,6 +389,7 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
               ユーザー入力時は即座に中断し、睡眠中も設定に応じて実行したうえで、結果は読み上げず活動ログへの無音記録のみにします。
               <C>claude-cli</C> は <C>--tools &quot;&quot;</C> で隔離実行し、ツール完全隔離に未対応の{' '}
               <C>agy-cli</C> / <C>codex-cli</C> は端末内（<C>device</C>・リダイレクト禁止）の内蔵 LLM / Ollama / LM Studio 待機がある時のみフォールバックします（LAN・クラウドへの暗黙退避はしません）。
+              VRChat 稼働中などの空き VRAM 不足で大型ローカルモデル（Ollama / LM Studio）の読み込みに失敗した場合は、埋め込み・音声・OCR・クラウド系を除外し、軽量モデルを優先しながら初回を含め最大 4 候補を順に試して、成功したモデルをセッション中に記憶します。
               自律実行エンジン自体は<B>無料</B>（ローカル stdio MCP / Google プリセット）で使え、Google 以外のリモート MCP サーバーは引き続き <B>Pro</B> です（実行時にも再確認します）。
             </Note>
           </section>

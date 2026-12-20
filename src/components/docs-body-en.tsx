@@ -307,6 +307,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               with just a preset name, like <C>/mcp add gmail</C> (the first time opens Google's consent screen in your browser).
               Remote MCP servers support <B>generic OAuth 2.1 (DCR + PKCE S256)</B> and can be added, re-authenticated, or removed from Settings → "VRChat & Integrations".
               Any connected server exposing <C>get_changes</C> (<C>readOnlyHint: true</C> required; optional <C>get_rules</C> / <C>get_my_status</C>) is automatically polled by the secretary using an isolated, tool-disabled notification turn.
+              If an MCP server drops due to a transient error or mid-session disconnect, Mirika automatically reconnects using exponential backoff (~30 s → ~60 s → … → max 10 min, ±15% jitter) and a 60-second watchdog (stopping on auth, permanent, or policy errors, and never opening the browser OAuth consent screen unattended).
             </P>
             <P>
               Control sleep mode with <C>/sleep on|off</C> and toggle join/leave whispers during sleep with <C>/sleep presence on|off</C>.
@@ -382,6 +383,7 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
               Triggers support <C>changes</C> (via <C>get_changes</C> patrol), <C>interval</C> (CLI takes minutes 5–1440), <C>daily</C> (CLI takes <C>HH:MM</C>), and <C>hybrid</C>.
               User input aborts any active run immediately; while sleeping, missions still run according to their settings and record silently to the activity log without speaking.
               <C>claude-cli</C> runs with <C>--tools &quot;&quot;</C>; <C>agy-cli</C> / <C>codex-cli</C> fall back strictly to on-device (<C>device</C>, no-redirect) embedded LLM / Ollama / LM Studio standby and refuse otherwise (never falling back to LAN or cloud).
+              If a large local Ollama / LM Studio model fails to load due to low VRAM (such as while VRChat is running), Mirika excludes embedding, speech, OCR, and cloud variants, prioritizes lighter on-device models, tries up to 4 candidates in order (including the initial attempt), and remembers the working model for the session.
               The autonomous engine itself is <B>Free</B> (local stdio MCP / Google presets); remote non-Google MCP servers remain <B>Pro</B> (re-checked at runtime).
             </Note>
           </section>
