@@ -190,6 +190,23 @@ export function buildCommandGroups(
           ),
         },
         {
+          name: "talk",
+          arg: T(
+            "otaku|general",
+            "otaku|general",
+            "otaku|general",
+            "otaku|general",
+            "otaku|general",
+          ),
+          help: T(
+            "普段のトークの味付け(otaku でアニメ・ゲーム・VRChat・ネット文化の話題と解像度が乗る)",
+            "Everyday talk flavor (otaku adds anime, gaming, VRChat, and classic net-culture topics and depth)",
+            "日常对话风格(otaku 会加入动画、游戏、VRChat 及网络文化话题与深度)",
+            "日常對話風格(otaku 會加入動畫、遊戲、VRChat 及網路文化話題與深度)",
+            "평소 토크 스타일(otaku 는 애니·게임·VRChat·인터넷 문화 화제와 깊이를 더함)",
+          ),
+        },
+        {
           name: "package",
           arg: T(
             "export|import|list|use <名前>",
