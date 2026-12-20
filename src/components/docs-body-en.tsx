@@ -215,12 +215,23 @@ export function DocsBodyEn({ commands, commandCount }: { commands: ReactNode; co
             />
             <P>
               When sharing captions in VRChat, she displays a thinking caption while generating a reply and automatically adds voice credits for VOICEVOX / AivisSpeech (normalized to each voice's terms). Avatars with the dedicated credit line show them as a 2-row strip outside the main bubble with a <B>Mirika → Credit Right</B> side toggle.
-              It also supports <C>/vrchat share voice</C>, <C>/vrchat chatbox on|off</C> (standard Chatbox), <C>/vrchat diary</C> (outing diary), and read-only <B>OyasumiVR sleep sync</B> via local OSCQuery.
+              It also supports <C>/vrchat share voice</C>, <C>/vrchat chatbox on|off</C> (standard Chatbox), and <C>/vrchat diary</C> (outing diary).
             </P>
             <Note>
               While VRChat integration is active, <C>vram-guard</C> immediately unloads the embedded LLM (23–27 ms measured) and pauses the 3D render loop.
               As a known limit, Electron’s <C>gpu-process</C> (~2,047.4 MB) and <C>VideoCaptureService</C> (~16.3 MB) remain resident on the same GPU.
             </Note>
+            <H3>
+              OyasumiVR sleep sync &amp; sleep mode <Since v="0.6.9" />
+            </H3>
+            <P>
+              While VRChat integration is enabled, Mirika watches OyasumiVR’s local OSCQuery endpoint (<C>/OyasumiVR/SleepMode</C>) read-only and automatically mirrors its Sleep Mode state (toggleable via <B>Sync sleep state from OyasumiVR</B> under <B>VRChat &amp; Links</B> in Settings).
+              It never reads OyasumiVR’s internal config files, and sleep-state polling stays strictly on localhost (<C>127.0.0.1</C>) on the same PC (local mDNS is used only for port discovery).
+            </P>
+            <P>
+              When woken with a wake phrase (such as “good morning”), temporary OyasumiVR disconnects or reconnects will not put her back to sleep until OyasumiVR reports awake once.
+              You can also toggle sleep mode manually with <C>/sleep on|off</C>, and control VRChat join/leave whispers during sleep with <C>/sleep presence on|off</C> or <B>Whisper join/leave while sleeping</B> in Settings.
+            </P>
           </section>
 
           {/* --- 人格と記憶 --- */}

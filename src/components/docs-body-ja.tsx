@@ -221,12 +221,23 @@ export function DocsBodyJa({ commands, commandCount }: { commands: ReactNode; co
             />
             <P>
               発話公開時は返事待ちのあいだ「考え中…」を出し、VOICEVOX・AivisSpeech の声ではクレジットも表示します（規約表記に合わせて自動補正）。クレジット行対応アバターでは吹き出し外の 2 段表示と <B>Mirika → Credit Right</B> による左右切替に対応します。
-              さらに <C>/vrchat share voice</C>（音声共有）、<C>/vrchat chatbox on|off</C>（標準 Chatbox）、<C>/vrchat diary</C>（お出かけ日記）と、ローカル OSCQuery による <B>OyasumiVR 睡眠状態連動</B>に対応しています。
+              さらに <C>/vrchat share voice</C>（音声共有）、<C>/vrchat chatbox on|off</C>（標準 Chatbox）、<C>/vrchat diary</C>（お出かけ日記）に対応しています。
             </P>
             <Note>
               VRChat 連携中の <C>vram-guard</C> は内蔵 LLM を即座に解放（23〜27 ms 実測）し、3D 描画ループを一時停止します。
               ただし既知の制約として、同じ GPU 上に Electron の <C>gpu-process</C>（約 2,047.4 MB）と <C>VideoCaptureService</C>（約 16.3 MB）の常駐メモリが残る点にご留意ください。
             </Note>
+            <H3>
+              OyasumiVR との睡眠状態連動とおやすみモード <Since v="0.6.9" />
+            </H3>
+            <P>
+              VRChat 連携が有効なあいだ、OyasumiVR のローカル OSCQuery（<C>/OyasumiVR/SleepMode</C>）を読み取り専用で監視し、睡眠状態（Sleep Mode）に自動で連動します（詳細設定の「<B>VRChat・連携</B>」タブにある「<B>OyasumiVR の睡眠状態に連動する</B>」からオン・オフ可能）。
+              OyasumiVR の内部設定ファイルを直接読むことはなく、睡眠状態の取得先は同一 PC 内（<C>127.0.0.1</C>）に限定されます（ポート探索のみローカル mDNS を使用）。
+            </P>
+            <P>
+              「おはよう」などの起床フレーズで起こした場合は、OyasumiVR が一時切断・再接続しても勝手に眠り直すことはなく、OyasumiVR 側が一度「起床」を報告するまで起床状態を維持します。
+              おやすみモード自体の手動切替は <C>/sleep on|off</C>、睡眠中の VRChat 入退室読み上げ（耳打ち）の切替は <C>/sleep presence on|off</C> または詳細設定の「<B>おやすみ中も入退室を読み上げる</B>」から変更できます。
+            </P>
           </section>
 
           {/* --- 人格と記憶 --- */}

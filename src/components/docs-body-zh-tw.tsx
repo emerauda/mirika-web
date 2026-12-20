@@ -210,12 +210,23 @@ export function DocsBodyZhTw({ commands, commandCount }: { commands: ReactNode; 
             />
             <P>
               在 VRChat 中公開字幕時,等待回覆期間會顯示「思考中…」,使用 VOICEVOX / AivisSpeech 聲音時也會自動顯示署名(已依各自使用條款規範寫法)。支援獨立署名列的虛擬形象會在氣泡外分兩列常駐顯示,並可透過 <B>Mirika → Credit Right</B> 切換左右位置。
-              此外也支援 <C>/vrchat share voice</C>(語音共用)、<C>/vrchat chatbox on|off</C>(標準 Chatbox)、<C>/vrchat diary</C>(外出日記),以及透過本機 OSCQuery 的 <B>OyasumiVR 睡眠狀態連動</B>。
+              此外也支援 <C>/vrchat share voice</C>(語音共用)、<C>/vrchat chatbox on|off</C>(標準 Chatbox) 與 <C>/vrchat diary</C>(外出日記)。
             </P>
             <Note>
               VRChat 連動期間，<C>vram-guard</C> 會立即卸載內建 LLM（實測 23–27 ms）並暫停 3D 渲染迴圈。
               但作為已知限制，同一 GPU 上仍會保留 Electron 的 <C>gpu-process</C>（約 2,047.4 MB）與 <C>VideoCaptureService</C>（約 16.3 MB）的常駐顯存。
             </Note>
+            <H3>
+              OyasumiVR 睡眠狀態連動與休眠模式 <Since v="0.6.9" />
+            </H3>
+            <P>
+              啟用 VRChat 連動期間，Mirika 會透過本機 OSCQuery（<C>/OyasumiVR/SleepMode</C>）唯讀監測 OyasumiVR 的睡眠狀態（Sleep Mode）並自動同步（可在詳細設定的「<B>VRChat 與連動</B>」分頁中透過「<B>同步 OyasumiVR 睡眠狀態</B>」開關）。
+              它不會直接讀取 OyasumiVR 的內部設定檔，睡眠狀態取得僅限同一台 PC 本機（<C>127.0.0.1</C>；僅在連接埠探索時使用本機 mDNS）。
+            </P>
+            <P>
+              透過「早安」等喚醒語句喚醒後，即使 OyasumiVR 暫時中斷並重新連線也不會擅自重新入睡，而是維持清醒狀態直到 OyasumiVR 回報一次「清醒」。
+              休眠模式本身可透過 <C>/sleep on|off</C> 手動切換，睡眠期間的 VRChat 進出房輕聲播報可透過 <C>/sleep presence on|off</C> 或詳細設定中的「<B>睡眠時輕聲播報進出房</B>」控制。
+            </P>
           </section>
 
           {/* --- 人格と記憶 --- */}

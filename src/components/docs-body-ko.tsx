@@ -210,12 +210,23 @@ export function DocsBodyKo({ commands, commandCount }: { commands: ReactNode; co
             />
             <P>
               VRChat에서 자막을 공개할 때는 답변을 기다리는 동안 「생각 중…」을 띄우고, VOICEVOX·AivisSpeech 목소리에는 크레딧도 함께 표시합니다(각 약관 표기에 맞게 자동 보정). 전용 크레딧 줄을 지원하는 아바타에서는 말풍선 바깥 2단 표시와 <B>Mirika → Credit Right</B> 좌우 전환을 지원합니다.
-              또한 <C>/vrchat share voice</C>(음성 공유), <C>/vrchat chatbox on|off</C>(표준 Chatbox), <C>/vrchat diary</C>(외출 일기), 로컬 OSCQuery를 통한 <B>OyasumiVR 수면 상태 연동</B>을 지원합니다.
+              또한 <C>/vrchat share voice</C>(음성 공유), <C>/vrchat chatbox on|off</C>(표준 Chatbox), <C>/vrchat diary</C>(외출 일기)를 지원합니다.
             </P>
             <Note>
               VRChat 연동 중 <C>vram-guard</C>가 내장 LLM을 즉시 해제(실측 23~27 ms)하고 3D 렌더 루프를 일시 중지합니다.
               다만 알려진 제약으로 같은 GPU 위에 Electron의 <C>gpu-process</C>(약 2,047.4 MB)와 <C>VideoCaptureService</C>(약 16.3 MB)의 상주 메모리가 남습니다.
             </Note>
+            <H3>
+              OyasumiVR 수면 상태 연동과 수면 모드 <Since v="0.6.9" />
+            </H3>
+            <P>
+              VRChat 연동이 켜져 있는 동안 OyasumiVR의 로컬 OSCQuery(<C>/OyasumiVR/SleepMode</C>)를 읽기 전용으로 감시해 수면 상태(Sleep Mode)와 자동으로 연동합니다(상세 설정의 <B>VRChat · 연동</B> 탭 <B>OyasumiVR 수면 상태 연동</B>에서 켜고 끌 수 있습니다).
+              OyasumiVR 내부 설정 파일은 직접 읽지 않으며, 수면 상태 조회 대상은 같은 PC 내부(<C>127.0.0.1</C>)로 한정됩니다(포트 탐색에만 로컬 mDNS를 사용합니다).
+            </P>
+            <P>
+              「좋은 아침」 같은 기상 문구로 깨운 경우, OyasumiVR이 일시적으로 끊겼다가 다시 연결되어도 자동으로 다시 잠들지 않으며 OyasumiVR 쪽에서 한 번 「기상」을 보고할 때까지 기상 상태를 유지합니다.
+              수면 모드 자체의 수동 전환은 <C>/sleep on|off</C>, 수면 중 VRChat 입퇴장 읽어주기(귓속말) 전환은 <C>/sleep presence on|off</C> 또는 상세 설정의 <B>수면 중에도 입퇴장 읽어주기</B>에서 바꿀 수 있습니다.
+            </P>
           </section>
 
           {/* --- 人格と記憶 --- */}
